@@ -180,6 +180,11 @@ test("Radar exposes official sector resources and the recorded weekly stars acro
   assert.ok(weekly.length >= 80);
   assert.equal(weekly.length, catalogRows(skills).length);
   assert.deepEqual(weekly, weekly.toSorted((a, b) => b - a));
+  const cloudflare = await read("/radar/p/cloudflare-security-audit-skill");
+  assert.match(cloudflare, /Security Audit Skill · Cloudflare/);
+  assert.match(cloudflare, /github\.com\/cloudflare\/security-audit-skill/);
+  const securitySkills = await read("/radar/ciberseguranca/skills");
+  assert.match(securitySkills, /cloudflare-security-audit-skill/);
   for (const [area, framework, report] of [
     ["ia", "llamaindex-framework-rag", "google-agents-whitepaper-radar"],
     ["ciberseguranca", "nist-csf-governanca", "kaspersky-security-bulletin"],

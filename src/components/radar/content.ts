@@ -84,7 +84,7 @@ export const communitySelection = library.filter(item => item.tags.includes("Com
 
 const preferredSkills: Record<Area, string[]> = {
   ia: ["last30days-skill", "hf-avaliar-modelos", "hf-escolher-modelo-local", "hf-examinar-datasets", "anthropic-mcp-builder", "anthropic-skill-creator"],
-  ciberseguranca: ["security-best-practices", "dependabot-skill", "secret-scanning-skill", "security-ownership-map", "security-threat-model"],
+  ciberseguranca: ["cloudflare-security-audit-skill", "security-best-practices", "dependabot-skill", "secret-scanning-skill", "security-ownership-map", "security-threat-model"],
   "design-desenvolvimento": ["modern-web-guidance", "stitch-skills", "impeccable", "vercel-react-best-practices", "lottiefiles-motion-design", "frontend-design-skill"],
 };
 

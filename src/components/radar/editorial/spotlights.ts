@@ -32,6 +32,22 @@ const codexSkill = (name: string) => creator("OpenAI", "openai", `skills/tree/ma
 const copilotSkill = (name: string) => ({ ...creator("Awesome Copilot", "github", `awesome-copilot/tree/main/skills/${name}`), remoteAvatar: true });
 export const verifiedSecuritySkills = [
   {
+    slug: "cloudflare-security-audit-skill", area: "ciberseguranca", kind: "skills", title: "Security Audit Skill · Cloudflare",
+    summary: "Referência de auditoria defensiva por fases, com inventário de cobertura, verificação dos achados e relatórios estruturados.",
+    creator: { ...creator("Cloudflare", "cloudflare", "security-audit-skill"), remoteAvatar: true }, license: "MIT",
+    tags: ["Segurança de aplicações", "Evidência de auditoria", "Skills"],
+    sources: sources(
+      ["Repositório oficial da Cloudflare", "https://github.com/cloudflare/security-audit-skill"],
+      ["Licença MIT", "https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE"],
+      ["Auditoria defensiva na minha biblioteca de skills", "https://github.com/emanuelmaraujo/skills/tree/main/skills/security-audit"],
+    ),
+    sections: [
+      { title: "O que acrescenta", body: "Organiza o trabalho por fronteira de confiança e registra o que foi revisado, o que precisa de confirmação e quais partes ficaram bloqueadas. O relatório estruturado ajuda a comparar rodadas." },
+      { title: "Como explorar na prática", body: "Em um repositório autorizado, fixe a revisão e selecione controle, superfície e evidência esperada. Peça uma segunda leitura dos achados que afetam autorização, dados pessoais ou release. Preserve as limitações da evidência no relatório final." },
+      { title: "Na biblioteca própria", body: "A adaptação defensiva usa contrato de evidência e validador próprios. Ela integra revisões de API, frontend, agentes e CI conforme o escopo e mantém a análise estática como caminho quando a execução segura está indisponível." },
+    ],
+  },
+  {
     slug: "dependabot-skill", area: "ciberseguranca", kind: "skills", title: "Dependabot · Awesome Copilot",
     summary: "Skill para configurar atualização defensiva de dependências, agrupamento e triagem de propostas do Dependabot.",
     creator: copilotSkill("dependabot"), tags: ["Cadeia de suprimentos", "GitHub Actions", "Skills"],
