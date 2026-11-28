@@ -42,6 +42,7 @@ export function filterRecords(items: SearchItem[], filters: Filters) {
   const meaningful = wordsInQuery.filter(term => !connectors.has(term));
   const terms = [...new Set((meaningful.length ? meaningful : wordsInQuery).map(term => aliases[term] ?? term))];
   const matches = items.flatMap(item => {
+    if (filters.ordenar === "crescimento" && item.repository?.weekly === undefined) return [];
     if ((filters.area && item.area !== filters.area) || (filters.tipo && item.kind !== filters.tipo && !(filters.tipo === "projetos" && item.openSource)) || (filters.tema && !item.tags.includes(filters.tema)) || (filters.colecao && item.catalogOrigin !== filters.colecao) || (filters.subarea && !item.subareas.includes(filters.subarea))) return [];
     if (terms.length === 0) return [{ item, score: 0 }];
     const title = normalize(item.title);
