@@ -15,17 +15,14 @@ IDs de organização e canais ficam em `config/perfil.json` → `canais`. Se est
 - Datas em ISO 8601 com o fuso do perfil (ex.: `-03:00`). Pegue o horário atual com `get_account` (`currentTime`); nunca agende no passado.
 
 ## 2. Hospedar o vídeo
-O Buffer baixa a mídia na hora de publicar: o link precisa ser público, permanente e responder a `HEAD` com 200.
+O Buffer baixa a mídia na hora de publicar: o link precisa ser público, permanente e responder a `HEAD` com 200. **Um lugar só: a pasta de mídia do portfólio.** Não crie projetos, buckets ou deploys novos por post.
 
-**Opção recomendada — pasta de mídia do site do autor**: commit do MP4 em `public/midia/AAAA-MM-DD-slug.mp4` no repositório do site e use a URL publicada depois do deploy.
+1. Copie o MP4 final para `public/midia/AAAA-MM-DD-slug.mp4` no repositório do portfólio (o `render.sh` já comprime com CRF 26, ~0,5–0,8 MB por vídeo).
+2. Faça um commit só com os arquivos de `public/midia/` na `main` (ou num PR com merge, se a main estiver protegida). O deploy do site já existente publica o arquivo.
+3. Espere 200 em `https://emanuelaraujo.com.br/midia/AAAA-MM-DD-slug.mp4` e confira o md5 baixado contra o arquivo local.
+4. Use essa URL no Buffer. Não apague o arquivo depois: ele vira o acervo dos posts.
 
-**Opção alternativa — projeto Vercel por post**:
-1. Suba o MP4 ao Creative Cloud (`asset_initialize_file_upload` → `curl -X PUT --data-binary @arquivo` no link de transferência → `asset_finalize_file_upload`). O `presignedAssetUrl` vale ~4 h.
-2. `create_deployment` com um `build.py` que baixa esse link, confere o md5 e grava em `public/<nome>.mp4` (vercel.json: `buildCommand: python3 build.py`, `outputDirectory: public`, `installCommand: echo skip`, `framework: null`).
-3. Espere 200 em `https://<projeto>.vercel.app/<nome>.mp4` e confira o md5 baixado.
-4. Mantenha o projeto no ar até o post ficar `sent`; depois ele pode ser apagado (pergunte antes).
-
-**Não servem**: link temporário da Adobe (expira e recusa HEAD), link de visualização do Drive ou do Express.
+**Não servem**: link temporário da Adobe (expira em poucas horas e recusa HEAD), link de visualização do Drive ou do Express, e projetos avulsos na Vercel (geram lixo e foram descartados).
 
 ## 3. Criar os posts
 LinkedIn (vídeo):
