@@ -60,7 +60,7 @@ bash $SK/scripts/render.sh post.html . <slug>             # MP4 + GIF
 Mande o GIF (anexo), a legenda, o peso, as fontes e a data/hora sugerida. Ele aprova, pede ajuste ou descarta.
 
 ### 5. Publicação
-`references/publicacao.md`: MP4 hospedado em link permanente; LinkedIn como vídeo com link na legenda; Instagram como Reel com `thumbnailOffset: 1000`; conferir status e duplicatas depois.
+`references/publicacao.md`: MP4 na pasta `public/midia/` do portfólio (link `emanuelaraujo.com.br/midia/…`, um lugar só, nada de projeto novo por post); LinkedIn como vídeo com link na legenda; Instagram como Reel com `thumbnailOffset: 1000`; conferir status e duplicatas depois.
 
 ### 6. Histórico
 Registre cada post em `historico.md` (é o que garante a alternância e evita repetir tema):
@@ -71,7 +71,7 @@ Registre cada post em `historico.md` (é o que garante a alternância e evita re
 Cerca de 3 dias depois, complete as métricas com `list_posts` (`includeMetrics`) ou `get_aggregated_post_metrics`.
 
 ## Tarefa agendada (diária)
-Escolha os dois temas do dia (um leve, um aprofundado, assuntos diferentes) → produza os dois → hospede os vídeos → crie no Buffer como **rascunho** (`saveToDraft: true`) com `dueAt` 09:30 e 14:30 do dia nos dois canais → avise com o GIF, a legenda e as fontes de cada um. Nada é publicado sem a aprovação dele; se a aprovação chegar depois do horário, proponha o próximo horário livre.
+Escolha os dois temas do dia (um leve, um aprofundado, assuntos diferentes) → produza os dois → coloque os vídeos em `public/midia/` do portfólio e confira o link → crie no Buffer como **rascunho** (`saveToDraft: true`) com `dueAt` 09:30 e 14:30 do dia nos dois canais → avise com o GIF, a legenda e as fontes de cada um. Nada é publicado sem a aprovação dele; se a aprovação chegar depois do horário, proponha o próximo horário livre.
 
 ## Onde guardar
 No repositório do portfólio, se disponível: `conteudo/pauta.md`, `conteudo/historico.md`, `conteudo/edicoes/AAAA-MM-DD-slug/`. Sem ele, numa pasta de trabalho — e diga onde ficou.

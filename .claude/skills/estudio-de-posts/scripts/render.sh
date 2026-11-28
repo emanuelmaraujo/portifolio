@@ -39,7 +39,7 @@ mkdir -p "$TMP/f"
 node "$DIR/capture.cjs" "$HTML" "$TMP/f" all "$FPS" 1
 
 # 3) MP4 (vai para LinkedIn e Instagram)
-ffmpeg -y -loglevel error -framerate "$FPS" -i "$TMP/f/f%04d.png" -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT/${NOME}.mp4"
+ffmpeg -y -loglevel error -framerate "$FPS" -i "$TMP/f/f%04d.png" -c:v libx264 -preset slow -pix_fmt yuv420p -crf 26 -movflags +faststart "$OUT/${NOME}.mp4"
 # 4) GIF de prévia (para revisão humana; NÃO usar como mídia no LinkedIn)
 ffmpeg -y -loglevel error -framerate "$FPS" -i "$TMP/f/f%04d.png" -vf "palettegen=max_colors=128:stats_mode=diff" "$TMP/pal.png"
 ffmpeg -y -loglevel error -framerate "$FPS" -i "$TMP/f/f%04d.png" -i "$TMP/pal.png" -lavfi "[0:v][1:v]paletteuse=dither=none:diff_mode=rectangle" -loop 0 "$OUT/${NOME}.gif"

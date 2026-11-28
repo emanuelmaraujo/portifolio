@@ -105,8 +105,11 @@
     ]
   },
   "hospedagem": {
-    "modo": "vercel-projeto",
-    "observacao": "Hoje cada post usa um projeto Vercel. Recomendado migrar para pasta de mídia do site (repositório emanuelmaraujo/portifolio, public/midia/)."
+    "modo": "pasta-do-site",
+    "repositorio": "emanuelmaraujo/portifolio",
+    "pasta": "public/midia",
+    "url_base": "https://emanuelaraujo.com.br/midia/",
+    "observacao": "Um lugar só. Não criar projetos avulsos na Vercel nem em outro serviço."
   },
   "projetos_proprios": [
     {
