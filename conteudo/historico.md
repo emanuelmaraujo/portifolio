@@ -9,7 +9,7 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-11-25 14:30 | Uma skill, vários agentes (experiência própria) | aprofundado | ia | LinkedIn, Instagram (aguardando aprovação) | | | |
 | 2026-11-27 11:30 | Vazaram só seu nome e CPF? O golpe vem depois. | leve | ciber | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
 | 2026-11-27 14:30 | A aposta de Scott Aaronson sobre IA e criptografia | aprofundado | ia | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
-| 2026-11-28 | Novembro dos apagões: quase nada foi ataque | leve | infra | não publicado (pronto, aguardando decisão) | | | |
-| 2026-11-28 | ARTEX: o pentest com IA nas mãos dos atacantes | aprofundado | ciber | não publicado (pronto, aguardando decisão) | | | |
+| 2026-11-29 01:03 (LinkedIn) / 08:00 (Instagram) | Novembro dos apagões: quase nada foi ataque | leve | infra | LinkedIn, Instagram | | | |
+| 2026-11-29 19:00 | ARTEX: o pentest com IA nas mãos dos atacantes | aprofundado | ciber | LinkedIn, Instagram | | | |
 
 Temas já publicados antes deste registro (evitar repetir sem ângulo novo): senhas fortes e MFA (carrossel), golpes com IA (deepfake e voz clonada), como funciona um agente de IA (skills, RAG, MCP e workflows), por onde os ataques entram em 2026 (relatórios Verizon DBIR e ENISA).
