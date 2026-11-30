@@ -11,5 +11,7 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-11-27 14:30 | A aposta de Scott Aaronson sobre IA e criptografia | aprofundado | ia | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
 | 2026-11-29 01:03 (LinkedIn) / 08:00 (Instagram) | Novembro dos apagões: quase nada foi ataque | leve | infra | LinkedIn, Instagram | | | |
 | 2026-11-29 19:00 | ARTEX: o pentest com IA nas mãos dos atacantes | aprofundado | ciber | LinkedIn, Instagram | | | |
+| 2026-11-30 17:30 | Modelos de IA também têm data de aposentadoria | leve | ia | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
+| 2026-11-30 14:30 | O que o seu agente de código manda para fora | aprofundado | ciber | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
 
 Temas já publicados antes deste registro (evitar repetir sem ângulo novo): senhas fortes e MFA (carrossel), golpes com IA (deepfake e voz clonada), como funciona um agente de IA (skills, RAG, MCP e workflows), por onde os ataques entram em 2026 (relatórios Verizon DBIR e ENISA).
