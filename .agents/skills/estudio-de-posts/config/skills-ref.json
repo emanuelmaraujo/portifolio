@@ -3,7 +3,7 @@
   "central_library": {
     "repository": "https://github.com/emanuelmaraujo/skills",
     "default_branch": "main",
-    "tracked_evolution_branch": "feat/creative-craft-v5",
+    "tracked_evolution_branch": "feat/creative-excellence-v4",
     "update_policy": "manual_review_via_pr_no_auto_pull"
   },
   "portable_resolution_order": [
@@ -49,7 +49,8 @@
     },
     "motion_avancado_ao_vivo": {
       "when": "Lançamentos, demos de software/UI, motion branding e vídeos de alto impacto percebido.",
-      "tools": ["Live Chromium capture / Remotion / HyperFrames", "FFmpeg + ebur128 + loudnorm", "Audio synthesis/mix"],
+      "tools": ["Live Chromium capture", "FFmpeg + ebur128 + loudnorm", "Audio synthesis/mix", "HyperFrames ou Remotion (somente com autorização explícita)"],
+      "tool_licensing_note": "Remotion usa licença source-available / empresarial (não OSI open source); confirmar licença e pedir autorização explícita antes de instalar qualquer motor ausente.",
       "central_skills": [
         "code-driven-motion-storytelling",
         "video-delivery-qa",

@@ -36,12 +36,12 @@
       <div>
         <div class="top"><span><b>FONTE EXTERNA</b> · AgentsORG/design-engineering</span><span>02 / 05</span></div>
         <h2>O que o estudo de ablação realmente mediu</h2>
-        <p class="src">219 execuções totais (13 braços) · Comparação principal: Skill completa (55 runs) vs. Sem skill (55 runs)</p>
+        <p class="src">219 execuções totais (13 braços, Claude Opus) · Regras determinísticas de código (must_match / must_not_match) em 23 fixtures — não avaliou qualidade visual final</p>
       </div>
 
       <div class="metrics">
         <div class="m-card">
-          <div class="m-head"><span class="m-title">Custo médio por execução</span><span class="m-delta">~3,1× mais caro</span></div>
+          <div class="m-head"><span class="m-title">Custo médio por execução (n=55 vs. n=55)</span><span class="m-delta">~3,1× mais caro</span></div>
           <div class="bar-row"><span class="bar-lbl">Skill completa</span><div class="track"><div class="fill-full" style="width:94%;"></div></div><span class="val">US$ 0,34</span></div>
           <div class="bar-row"><span class="bar-lbl">Sem skill</span><div class="track"><div class="fill-none" style="width:30%;"></div></div><span class="val">US$ 0,11</span></div>
         </div>
@@ -53,7 +53,7 @@
         </div>
 
         <div class="m-card">
-          <div class="m-head"><span class="m-title">Nota média de avaliação</span><span class="m-delta neutral">+4,6 pp (inconclusivo)</span></div>
+          <div class="m-head"><span class="m-title">Conformidade nas regras de código</span><span class="m-delta neutral">+4,6 pp (inconclusivo)</span></div>
           <div class="bar-row"><span class="bar-lbl">Skill completa</span><div class="track"><div class="fill-score" style="width:91.4%;"></div></div><span class="val">91,4%</span></div>
           <div class="bar-row"><span class="bar-lbl">Sem skill</span><div class="track"><div class="fill-none" style="width:86.8%;"></div></div><span class="val">86,8%</span></div>
           <p class="ci-note">IC 95%: -1,9 a +11,1 pp · MDD 9,2 pp → diferença dentro da faixa de ruído estatístico.</p>
@@ -61,6 +61,6 @@
       </div>
 
       <div class="honesty">
-        <strong>Leitura honesta:</strong> o estudo não prova que regras sempre pioram modelos fortes — mostra que custo e latência disparam antes de o ganho de nota superar o ruído.
+        <strong>Limite do estudo:</strong> não avaliou o render visual nem prova que regras sempre pioram modelos — mostra, nessas condições, que custo e tempo disparam antes de o ganho superar o ruído.
       </div>
     </body></html>
