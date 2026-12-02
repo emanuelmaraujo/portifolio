@@ -31,42 +31,43 @@ Soar como um profissional experiente conversando com um colega: direto, concreto
 
 **Ajuste pelo peso**: no leve, todo termo técnico é explicado na mesma frase. No aprofundado, use o vocabulário técnico sem explicar o básico — a profundidade é o valor do post.
 
-## 2. Estrutura do roteiro e formatos
+## 2. Escolha de formato e estrutura
 
-Leve: 5–7 cenas (30–40 s). Aprofundado: 8–10 cenas (50–70 s). Regras para todas as cenas:
-- Uma ideia por cena.
-- Kicker (assunto), título curto (até 3 linhas), **um** elemento visual, uma linha de apoio.
-- Ordem de entrada: título → visual → apoio. Uma coisa chamando atenção por vez.
-- Primeira cena: `capa_reel` estática (vira capa do Reel e miniatura). Última: `fechamento` com pergunta, assinatura e fontes ou link.
+Escolha o formato que comunica melhor a ideia — **não force tudo em vídeo de 5–10 slides**:
+- **Peça estática / comparação antes-depois:** 1 imagem forte com tese imediata ou prova lado a lado + contexto objetivo na legenda.
+- **Carrossel técnico (4–7 telas, 4:5):** capa com promessa clara → problema/evidência real → 2–4 descobertas concretas (uma ideia por tela, alternando visual e respiro) → síntese útil e convite leve. No LinkedIn vai como PDF (documento); no Instagram, como sequência JPG.
+- **Diagrama / infográfico editorial:** conclusão no topo + fluxo limpo e legível em celular.
+- **Demo real de projeto / motion autoral:** abra já no movimento ou resultado real (sem introdução longa) e termine com o link/repositório verificável.
+- **Vídeo rápido (`estudio.py`):** 5–7 cenas (~30–40 s) no leve ou 8–10 cenas (~50–70 s) no aprofundado, com abertura `capa_reel` legível no grid quando publicado via Buffer.
 
-Entregue o roteiro como uma tabela curta antes de produzir quando o pedido for aberto:
+Entregue o roteiro/esboço como uma tabela curta antes de produzir quando o pedido for aberto:
 
-| # | Kicker | Título | Visual | Apoio |
-|---|---|---|---|---|
+| # | Papel | Manchete / Texto | Visual / Prova |
+|---|---|---|---|
 
-**Formatos** (modelos em `assets/modelos/`; no aprofundado, acrescente cenas de mecanismo e limitação):
+**Espinhas narrativas** (modelos em `assets/modelos/`):
 - **novidade** — o que aconteceu → por que importa → como funciona → o que o dado não diz → o que fazer.
 - **explicador** — problema → conceito com analogia → como funciona → o que fazer.
-- **comparativo** — dilema → opção A → opção B → critérios lado a lado → quando usar cada uma.
-- **checklist** — por que agora → itens → como conferir.
-- **caso** — o que aconteceu (só fatos confirmados) → linha do tempo → causa conhecida → o controle que teria evitado.
+- **comparativo / antes-depois** — dilema ou baseline real → mudança concreta → prova lado a lado → critério prático.
+- **estudo de caso / bastidores** — objetivo real → o que falhou na 1ª tentativa → ajuste técnico → resultado verificável e limite.
+- **lançamento open source** — problema real → demonstração visual imediata → quickstart/como testar → convite aberto a feedback.
 
-## 3. Legenda
+## 3. Legenda e adaptação por canal
 
-Formato (até `tom.legenda_linhas_max` linhas, padrão 7):
+Adapte sempre que elevar o resultado (evite copiar e colar texto idêntico sem ajustar contexto):
+- **LinkedIn:** pode carregar 1–2 parágrafos mais densos de bastidor técnico, link completo (`https://…`) clicável e uma pergunta final direta para colegas da área.
+- **Instagram:** texto mais enxuto e escaneável (até `tom.legenda_linhas_max` linhas quando possível), referência de link sem URL longa (`Acesse: emanuelaraujo.com.br/…` ou `github.com/emanuelmaraujo/skills`) e foco no impacto visual da peça/carrossel.
+
+Esqueleto-base:
 ```
-<situação ou pergunta reconhecível>
-<o que o post mostra — 1 a 2 frases, com o dado principal>
-<convite para ver o vídeo ou acessar>
-<pergunta final>
-<Fontes: … (quando houver dado)>
-<link>
+<situação, prova ou pergunta reconhecível>
+<o que o post mostra — 1 a 2 frases concretas, com dado ou aprendizado real>
+<convite proporcional (ver o carrossel, testar o repo ou comentar)>
+<pergunta final leve>
+<Fontes / Repo: …>
 #Hashtag1 #Hashtag2 #Hashtag3
 ```
-- **Sem @ e sem # no meio do texto**: o Instagram transforma em menção ou hashtag (ex.: uma senha de exemplo com @).
-- Hashtags só na última linha, no máximo `tom.hashtags_max`.
-- LinkedIn: link completo (https://…). Instagram: "Acesse: dominio/caminho" (link na legenda não é clicável lá).
-- No aprofundado, pode ter uma linha a mais de contexto técnico; a profundidade fica no vídeo.
+- **Sem @ e sem # no meio do texto** (evita menções/hashtags acidentais no Instagram); hashtags apenas na última linha (`≤ tom.hashtags_max`).
 
 Rode `scripts/checar_legenda.py legenda.md` antes de mostrar.
 
