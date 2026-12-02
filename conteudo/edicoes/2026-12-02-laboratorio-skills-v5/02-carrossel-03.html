@@ -1,50 +1,56 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body {
-    margin: 0; width: 1080px; height: 1350px; overflow: hidden;
-    font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
-  }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      width:1080px;height:1350px;background:#FAF8F4;color:#111111;font-family:'Inter',sans-serif;
+      padding:58px 66px 52px;display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .top{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:18px;letter-spacing:0.09em;text-transform:uppercase;color:#55504a;}
+    .top b{color:#c93e0c;}
+    h2{font-size:60px;font-weight:800;letter-spacing:-0.038em;line-height:1.02;margin:18px 0 12px;color:#0e0e0e;}
+    .intro{font-size:28px;color:#4e4841;line-height:1.38;}
+    .lessons{display:grid;gap:28px;margin:26px 0;}
+    .lcard{
+      background:#FFFFFF;border:2px solid #141210;border-radius:16px;padding:34px 36px;
+      box-shadow:8px 8px 0 #E6DFD3;
+    }
+    .lnum{
+      display:inline-flex;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;
+      font-size:20px;font-weight:600;color:#c93e0c;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;
+    }
+    .lcard h3{font-size:38px;font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin-bottom:14px;color:#0e0e0e;}
+    .lcard p{font-size:27px;line-height:1.42;color:#3d3832;}
+    .lcard code{font-family:'IBM Plex Mono',monospace;font-size:23px;background:#F3EEE6;padding:3px 9px;border-radius:6px;color:#c93e0c;}
+    .foot{
+      display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1.5px solid rgba(17,17,17,0.16);
+      font-family:'IBM Plex Mono',monospace;font-size:18px;color:#55504a;
+    }
+    </style></head><body>
+      <div>
+        <div class="top"><span><b>NOSSO LABORATÓRIO</b> · LIÇÕES 01 E 02 DE 04</span><span>03 / 05</span></div>
+        <h2>Como reorganizei as 67 Agent Skills</h2>
+        <p class="intro">Separando o que o benchmark externo indicou do que testamos na prática:</p>
+      </div>
 
-    body { background: #0e0e0e; color: #f3eee6; }
-    .s { width: 1080px; height: 1350px; padding: 80px 76px 68px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 28px; }
-    .k { font-family: 'IBM Plex Mono', monospace; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; color: #ff5a1f; }
-    h2 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 80px; line-height: 0.96; }
-    .bot { display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 19px; color: #a8a29a; border-top: 1px solid rgba(243,238,230,0.18); padding-top: 22px; }
-    </style></head><body><div class="s">
-      <span class="k">02 · O que funcionou nas 67 skills</span>
-      <h2>Separar limite inviolável de repertório criativo.</h2>
-      <svg viewBox="0 0 928 740" width="928" height="740" role="img" aria-label="Diagrama de 3 camadas para skills de design">
-        <defs>
-          <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 1 1 L 8 5 L 1 9 z" fill="#ff5a1f"/>
-          </marker>
-        </defs>
-        <!-- Connectors first -->
-        <line x1="464" y1="196" x2="464" y2="256" stroke="#ff5a1f" stroke-width="3" marker-end="url(#a)"/>
-        <line x1="464" y1="454" x2="464" y2="514" stroke="#ff5a1f" stroke-width="3" marker-end="url(#a)"/>
+      <div class="lessons">
+        <div class="lcard">
+          <div class="lnum">APRENDIZADO 01 · CONTEXTO ENXUTO</div>
+          <h3>Limite inviolável no SKILL.md; repertório sob demanda</h3>
+          <p>O <code>SKILL.md</code> agora carrega só o essencial de decisão. Guias profundos vivem em <code>references/</code> e entram apenas quando o problema exige — sem inflar cada turno.</p>
+        </div>
 
-        <!-- Layer 1 -->
-        <rect x="0" y="16" width="928" height="180" rx="10" fill="#171717" stroke="#3a3a3a" stroke-width="2"/>
-        <text x="36" y="64" font-family="IBM Plex Mono, monospace" font-size="20" fill="#ff5a1f">CAMADA 1 · INVIOLÁVEL (SKILL.md ENXUTO)</text>
-        <text x="36" y="114" font-family="Inter, sans-serif" font-size="34" font-weight="700" fill="#f3eee6">Segurança, fatos literais, contraste e direitos</text>
-        <text x="36" y="158" font-family="Inter, sans-serif" font-size="24" fill="#a8a29a">Nunca improvisar preços, métricas, licenças ou acessibilidade.</text>
+        <div class="lcard">
+          <div class="lnum">APRENDIZADO 02 · TOOL INTELLIGENCE</div>
+          <h3>A ferramenta serve à intenção, nunca o contrário</h3>
+          <p>Em vez de cair no atalho mais fácil (como slideshow estático em PNG), o agente descobre o ambiente real — navegador, SVG, FFmpeg, áudio — e pede autorização antes de instalar o que faltar.</p>
+        </div>
+      </div>
 
-        <!-- Layer 2 -->
-        <rect x="0" y="264" width="928" height="190" rx="10" fill="#1c1512" stroke="#ff5a1f" stroke-width="2.5"/>
-        <text x="36" y="312" font-family="IBM Plex Mono, monospace" font-size="20" fill="#ff5a1f">CAMADA 2 · REPERTÓRIO SOB DEMANDA (references/)</text>
-        <text x="36" y="362" font-family="Inter, sans-serif" font-size="34" font-weight="700" fill="#f3eee6">Ofício profundo só quando o problema pede</text>
-        <text x="36" y="406" font-family="Inter, sans-serif" font-size="24" fill="#d8d2c8">Curvas Bézier (Glyphs), física de gesto, motion e diagramas SVG.</text>
-
-        <!-- Layer 3 -->
-        <rect x="0" y="522" width="928" height="188" rx="10" fill="#171717" stroke="#3a3a3a" stroke-width="2"/>
-        <text x="36" y="570" font-family="IBM Plex Mono, monospace" font-size="20" fill="#a8a29a">CAMADA 3 · PROVA RENDERIZADA (ZERO AUTO-CERTIFICAÇÃO)</text>
-        <text x="36" y="620" font-family="Inter, sans-serif" font-size="34" font-weight="700" fill="#f3eee6">Olhar o PNG no desktop, no 390 px e sem mockups</text>
-        <text x="36" y="664" font-family="Inter, sans-serif" font-size="24" fill="#a8a29a">YAML válido prova estrutura — nunca prova qualidade visual.</text>
-      </svg>
-      <div class="bot"><span>Progressive disclosure + crítica visual</span><span>emanuelmaraujo/skills</span></div>
-    </div></body></html>
+      <div class="foot">
+        <span>APLICAÇÃO DIRETA NA BIBLIOTECA · V5 → V5.1</span>
+        <span>PRÓXIMO: PROVA VISUAL →</span>
+      </div>
+    </body></html>

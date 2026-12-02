@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "central_library": {
+    "repository": "https://github.com/emanuelmaraujo/skills",
+    "default_branch": "main",
+    "tracked_evolution_branch": "feat/creative-craft-v5",
+    "update_policy": "manual_review_via_pr_no_auto_pull"
+  },
+  "portable_resolution_order": [
+    {
+      "priority": 1,
+      "method": "env_var",
+      "var": "SKILLS_REPO_PATH",
+      "note": "Prefer explicit local checkout when configured on the active machine."
+    },
+    {
+      "priority": 2,
+      "method": "relative_sibling",
+      "path": "../skills",
+      "note": "Standard workspace sibling checkout without hardcoding OS/drive paths."
+    },
+    {
+      "priority": 3,
+      "method": "github_readonly",
+      "url_template": "https://raw.githubusercontent.com/emanuelmaraujo/skills/{branch}/{rel_path}",
+      "note": "Read-only fallback when local clone is absent and network is available."
+    },
+    {
+      "priority": 4,
+      "method": "offline_local_fallback",
+      "note": "Continue with local estudio-de-posts guidance and disclose explicitly that central skills were unavailable offline."
+    }
+  ],
+  "production_tiers": {
+    "rapido_diario": {
+      "when": "Cadência diária leve ou aviso rápido com tempo restrito.",
+      "tools": ["estudio.py", "cenas.py", "checar_legenda.py"],
+      "central_skills": ["social-content-production", "visual-delivery-qa"]
+    },
+    "editorial_autoral": {
+      "when": "Carrosséis técnicos, peças estáticas, comparações antes/depois reais e diagramas de arquitetura.",
+      "tools": ["HTML/CSS/SVG + Playwright Chromium", "PIL PDF export"],
+      "central_skills": [
+        "social-content-production",
+        "graphic-design-production",
+        "editorial-diagram-design",
+        "visual-delivery-qa"
+      ]
+    },
+    "motion_avancado_ao_vivo": {
+      "when": "Lançamentos, demos de software/UI, motion branding e vídeos de alto impacto percebido.",
+      "tools": ["Live Chromium capture / Remotion / HyperFrames", "FFmpeg + ebur128 + loudnorm", "Audio synthesis/mix"],
+      "central_skills": [
+        "code-driven-motion-storytelling",
+        "video-delivery-qa",
+        "launch-and-adoption-planning"
+      ],
+      "mandatory_references": [
+        "skills/code-driven-motion-storytelling/references/production-workflow.md",
+        "skills/code-driven-motion-storytelling/references/motion-craft.md",
+        "skills/video-delivery-qa/references/media-acceptance.md",
+        "skills/agent-skill-quality-engineer/references/tool-intelligence.md"
+      ],
+      "anti_patterns": [
+        "Never deliver a silent static-PNG slideshow with linear opacity crossfades as a product/motion demo."
+      ]
+    }
+  },
+  "format_routing": {
+    "carrossel_tecnico": [
+      "skills/social-content-production/SKILL.md",
+      "skills/graphic-design-production/SKILL.md",
+      "skills/visual-delivery-qa/SKILL.md"
+    ],
+    "antes_depois_visual": [
+      "skills/social-content-production/SKILL.md",
+      "skills/visual-delivery-qa/SKILL.md"
+    ],
+    "diagrama_tecnico": [
+      "skills/editorial-diagram-design/SKILL.md",
+      "skills/visual-delivery-qa/SKILL.md"
+    ],
+    "demo_software_motion": [
+      "skills/code-driven-motion-storytelling/SKILL.md",
+      "skills/code-driven-motion-storytelling/references/production-workflow.md",
+      "skills/video-delivery-qa/references/media-acceptance.md",
+      "skills/agent-skill-quality-engineer/references/tool-intelligence.md"
+    ],
+    "marca_e_logo": [
+      "skills/logo-design/references/critique-and-redesign.md",
+      "skills/brand-identity-system/references/identity-architecture.md"
+    ]
+  }
+}

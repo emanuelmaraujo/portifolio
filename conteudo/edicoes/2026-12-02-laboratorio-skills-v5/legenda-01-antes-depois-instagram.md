@@ -1,9 +1,9 @@
-Sem overflow horizontal no celular não quer dizer que o mobile ficou bom.
+Zero overflow horizontal no celular não garante bom mobile.
 
-Inspecionando um app das minhas Agent Skills em 390 px, achei uma dica de teclado desktop perdida na tela de toque e um diagrama de 920 px preso em rolagem lateral.
+Inspecionando o app Pulso em 390 px nas minhas Agent Skills, encontrei "Pressione x para selecionar linha" vazando para uma tela de toque.
 
-Corrigi nas skills e no código: cards táteis com bottom sheet, zero atalho de teclado no touch e diagrama em fases verticais.
+Corrigi nas skills e no código: atalhos de teclado só aparecem com mouse/teclado real e a fila virou cards táteis com seleção direta.
 
-Acesse: github.com/emanuelmaraujo/skills
-Você costuma testar seus projetos no celular de verdade ou só redimensionando a janela?
+Veja as capturas e o código público: github.com/emanuelmaraujo/skills
+Você costuma testar suas interfaces no celular de verdade ou só redimensionando a janela?
 #DesignEngineering #Frontend #UXMobile #OpenSource

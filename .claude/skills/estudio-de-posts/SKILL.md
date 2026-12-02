@@ -7,7 +7,7 @@ description: Estúdio editorial e de publicação do Emanuel Araújo para Linked
 
 Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecimento técnico de verdade e resultados reais de projetos**, sem foco em gestão. Identidade aprovada, voz, horários, canais e projetos próprios ficam em `config/perfil.json` (leia no início).
 
-> **Separação de responsabilidades:** esta skill concentra o que é **específico do Emanuel** (identidade, voz, pilares, formatos adequados ao perfil, aprovação, Buffer, hospedagem e histórico). Para direção de arte avançada, carrosséis, diagramas editoriais, motion autoral, design gráfico ou lançamento open source, apoie-se nas skills reutilizáveis da biblioteca central (`social-content-production`, `editorial-diagram-design`, `graphic-design-production`, `code-driven-motion-storytelling`, `launch-and-adoption-planning`, `visual-delivery-qa`, `video-delivery-qa`) — nunca duplique regras genéricas aqui.
+> **Separação de responsabilidades e integração real:** esta skill concentra o que é **específico do Emanuel** (identidade, voz, pilares, formatos adequados ao perfil, aprovação, Buffer, hospedagem e histórico). Para direção de arte avançada, carrosséis, diagramas, motion autoral, design gráfico ou lançamento open source, **consulte `config/skills-ref.json`**, resolva a biblioteca central de forma portável (`SKILLS_REPO_PATH` → `../skills` → GitHub somente leitura → fallback offline explícito) e leia efetivamente o `SKILL.md` e as `references/` mapeadas para o formato escolhido — nunca cite uma skill sem aplicá-la e nunca duplique regras genéricas aqui.
 
 ## Regras de base
 
@@ -42,18 +42,17 @@ python3 $SK/scripts/novo_post.py <pasta-de-edicoes> "<título>" --peso aprofunda
 ```
 Registre dados e links reais em `apuracao.md`. Escreva `roteiro.md` e `legenda.md` (adaptando versão LinkedIn e Instagram quando útil) seguindo `references/editorial.md`, e valide com `python3 $SK/scripts/checar_legenda.py <edicao>/legenda.md`.
 
-### 3. Produção visual (livre conforme o formato)
-Consulte `references/identidade.md` para as **famílias editoriais** da marca do Emanuel (paleta escura/clara + laranja `#ff5a1f`, `Instrument Serif` + `Inter`, marca `A` escalonada):
-- **Carrosséis, peças estáticas, antes/depois e diagramas:** produza em HTML/CSS/SVG de alta direção artística (renderizado em 1080×1350 PNG/JPG ou PDF para LinkedIn) variando escala, polaridade claro/escuro e ritmo — sem repetir um molde único.
-- **Demos de projeto & motion autoral:** grave ou coreografe demonstrações reais de interfaces, logos ou sistemas (`code-driven-motion-storytelling` / Playwright + FFmpeg).
-- **Fluxo rápido automatizado (`cenas.py` / `estudio.py`):** continue usando quando o formato escolhido for vídeo curto padronizado em escala:
+### 3. Produção visual (3 níveis conforme a ambição da peça)
+Consulte `references/identidade.md` para as **famílias editoriais** e `config/skills-ref.json` para os **3 níveis de produção** e o mapeamento de skills centrais:
+- **Nível 1 — Rápido diário (`cenas.py` / `estudio.py`):** use apenas quando a prioridade for cadência diária padronizada em vídeo curto:
   ```bash
   cd <edicao> && python3 cenas.py
   bash $SK/scripts/render.sh post.html . <slug> --revisao
   bash $SK/scripts/render.sh post.html . <slug>
   ```
-  Quando for vídeo/Reel publicado via Buffer (que não aceita capa separada), abra com um quadro de capa legível no grid (`thumbnailOffset: 1000`).
-- **Inspeção visual obrigatória:** revise cada imagem, slide ou folha de quadros em largura de celular (~360 px) antes de submeter para aprovação.
+- **Nível 2 — Editorial autoral (carrosséis, peças estáticas, antes/depois visual-first e diagramas):** produza em HTML/CSS/SVG de alta direção artística (1080×1350 PNG/JPG ou PDF para LinkedIn) variando composição, hierarquia tipográfica, gráficos de dados e polaridade — **nunca** aprisione todos os slides no mesmo molde (`Instrument Serif` itálico + palavra laranja em card escuro/bege).
+- **Nível 3 — Demo ao vivo & motion autoral:** descubra primeiro o ambiente real (`tool-intelligence.md`), grave interações reais no navegador ou use motor de motion dedicado + áudio sincronizado medido via `ebur128` (`code-driven-motion-storytelling` + `video-delivery-qa`). **Jamais entregue slideshow silencioso de PNGs estáticos com fade linear como se fosse demo de motion.** Em vídeo/Reel publicado via Buffer, garanta quadro de capa limpo para `thumbnailOffset: 1000`.
+- **Inspeção visual obrigatória:** revise cada imagem/slide e — em vídeo — **múltiplos quadros intermediários e de transição** (não apenas folha de contato) em largura de celular (~360 px) antes de submeter para aprovação, distinguindo verificação automática, revisão visual do modelo e revisão humana.
 
 ### 4. Aprovação
 Envie a prévia visual (imagens/carrossel/GIF), as legendas (LinkedIn e Instagram), o peso, as fontes e a data/hora sugerida. Nada sai sem aprovação explícita.

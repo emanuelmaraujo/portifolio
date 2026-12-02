@@ -1,31 +1,52 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body {
-    margin: 0; width: 1080px; height: 1350px; overflow: hidden;
-    font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
-  }
-
-    body { background: #0e0e0e; color: #f3eee6; }
-    .s { width: 1080px; height: 1350px; padding: 88px 84px 72px; display: grid; grid-template-rows: auto 1fr auto; }
-    .k { font-family: 'IBM Plex Mono', monospace; font-size: 21px; letter-spacing: 0.1em; text-transform: uppercase; color: #ff5a1f; }
-    .mid { display: grid; align-content: center; gap: 36px; }
-    h1 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 132px; line-height: 0.92; letter-spacing: -0.02em; }
-    h1 em { color: #ff5a1f; font-style: italic; }
-    .lead { margin: 0; font-size: 34px; line-height: 1.42; color: #b8b2a8; max-width: 28ch; }
-    .bot { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; border-top: 1px solid rgba(243,238,230,0.18); font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #a8a29a; }
-    </style></head><body><div class="s">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="k">Laboratório de Agent Skills</span>
-        <svg viewBox="0 0 100 95" width="44" height="42" aria-hidden="true"><polygon points="48.5,10 88.5,87.5 67.5,87.5 38.5,29" fill="#f3eee6"/><polygon points="35,36 42.5,51 27.5,51" fill="#ff5a1f"/><polygon points="23.3,56.7 45.8,56.7 51.7,69 18,69" fill="#ff5a1f"/><polygon points="14.2,75 35.8,75 29.2,87.5 8.3,87.5" fill="#ff5a1f"/></svg>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      width:1080px;height:1350px;background:#F3EEE6;color:#111111;font-family:'Inter',sans-serif;
+      padding:64px 72px 58px;display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:2px solid #111111;}
+    .k{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#111111;}
+    .tag{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:#c93e0c;}
+    .mid{padding:32px 0;}
+    .num-pill{
+      display:inline-block;padding:10px 20px;background:#111111;color:#F3EEE6;
+      font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:34px;
+    }
+    h1{font-size:94px;font-weight:800;letter-spacing:-0.045em;line-height:0.96;color:#0e0e0e;margin-bottom:34px;}
+    h1 span{color:#c93e0c;}
+    .sub{font-size:36px;line-height:1.38;color:#3d3832;max-width:26ch;font-weight:400;}
+    .sub strong{color:#0e0e0e;font-weight:700;}
+    .chapters{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+      border-top:2px solid #111111;padding-top:26px;
+    }
+    .ch{font-family:'IBM Plex Mono',monospace;}
+    .ch b{display:block;font-size:22px;color:#c93e0c;margin-bottom:4px;}
+    .ch span{font-size:17px;color:#3d3832;text-transform:uppercase;letter-spacing:0.04em;}
+    </style></head><body>
+      <div class="top">
+        <div style="display:flex;align-items:center;gap:16px;">
+<svg viewBox="0 0 64 64" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="44" width="16" height="14" fill="#111111"/>
+  <rect x="24" y="26" width="16" height="32" fill="#111111"/>
+  <rect x="42" y="8" width="16" height="50" fill="#ff5a1f"/>
+</svg>
+<span class="k">EMANUEL ARAÚJO · ENGENHARIA DE SKILLS</span></div>
+        <span class="tag">01 / 05</span>
       </div>
       <div class="mid">
-        <h1>Mais regras <em>pioram</em> um agente de design.</h1>
-        <p class="lead">4 aprendizados reais evoluindo 67 Agent Skills open source — e por que cortei checklists em vez de empilhar instruções.</p>
+        <div class="num-pill">ESTUDO EXTERNO + 67 SKILLS PRÓPRIAS</div>
+        <h1>Mais regras <span>não garantem</span> um agente de design melhor.</h1>
+        <p class="sub">O que o benchmark do <strong>AgentsORG</strong> realmente mediu — e <strong>4 aprendizados práticos</strong> que mudaram como organizo minha biblioteca.</p>
       </div>
-      <div class="bot"><span>Emanuel Araújo</span><span>Carrossel técnico · 4 telas</span></div>
-    </div></body></html>
+      <div class="chapters">
+        <div class="ch"><b>01</b><span>Dados reais</span></div>
+        <div class="ch"><b>02</b><span>Arquitetura</span></div>
+        <div class="ch"><b>03</b><span>Prova visual</span></div>
+        <div class="ch"><b>04</b><span>Repositório</span></div>
+      </div>
+    </body></html>
