@@ -11,8 +11,16 @@ Um bom assunto do momento: aconteceu há pouco, afeta muita gente da área e dá
 
 Transforme a notícia em post respondendo: **o que aconteceu → por que importa → como funciona → o que fazer**. No peso leve, foque em "o que muda para mim"; no aprofundado, em "como funciona por dentro e onde falha".
 
-## 1b. Experiência própria (preferida no aprofundado)
-O melhor post aprofundado é sobre algo que o Emanuel fez ou usa de verdade: projetos, skills, agentes, automações, o Radar, ferramentas do dia a dia dele. Olhe o que ele construiu recentemente (commits no portfólio, conversas da semana) e conte como relato: o que fez, como fez, o que aprendeu e o que não funcionou.
+## 1b. Experiência própria e séries editoriais (preferidas no aprofundado)
+O melhor post aprofundado nasce do que o Emanuel construiu, testou ou revisou de verdade: biblioteca `emanuelmaraujo/skills` (Agent Skills), design engineering, frontend, motion, identidade visual, segurança aplicada, automações, o `Radar` e experimentos com agentes. Conte como relato concreto com evidência visual real — o que testou, o que funcionou, o que quebrou e o que mudou — sem autopromoção vazia.
+
+**Séries editoriais opcionais (repertório, não grade fixa):**
+- *Laboratório de Agent Skills* (o que melhora ou piora resultados reais de agentes)
+- *Antes e Depois* (comparação honesta de UI, logo, diagrama ou fluxo)
+- *Uma Skill em Ação* (demonstração real de uma capacidade reproduzível)
+- *O que Aprendi Construindo* / *Erros que Encontrei* (bastidores técnicos sem maquiagem)
+- *Design Engineering na Prática* (microinterações, mobile comportamental, acessibilidade, tipografia)
+- *Ferramentas Open Source* (curadoria comentada a partir do Radar e uso próprio)
 
 ## 2. Tema livre
 Se o Emanuel indicar um tema, ele tem prioridade. Defina o peso do dia, procure um gancho atual que conecte o tema ao momento (se houver) e siga.

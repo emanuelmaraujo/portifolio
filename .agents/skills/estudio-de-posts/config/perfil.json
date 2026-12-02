@@ -116,6 +116,11 @@
       "nome": "Radar do Emanuel",
       "url": "https://emanuelaraujo.com.br/radar",
       "uso": "novidades com fonte oficial, repositórios e skills em alta, acervo por área"
+    },
+    {
+      "nome": "Agent Skills Open Source",
+      "url": "https://github.com/emanuelmaraujo/skills",
+      "uso": "biblioteca open source de 67 Agent Skills para frontend, design engineering, motion, identidade visual, segurança e desenvolvimento"
     }
   ]
 }

@@ -1,42 +1,35 @@
-# Identidade visual e regras de layout
+# Identidade visual e sistema editorial flexível (Emanuel Araújo)
 
-A marca (cores, fontes, logo, assinatura) vem de `config/perfil.json` → `marca`. O motor gera variáveis CSS a partir dela (`--fundo`, `--texto`, `--destaque`, `--card`, `--borda`, `--apoio`, `--apoio-escuro`, `--claro`, `--sobre-destaque`, `--fonte-titulo`, `--fonte-texto`) e expõe as mesmas cores em Python (`FUNDO`, `TEXTO`, `DESTAQUE`, `CARD`, `BORDA`, `APOIO`, `APOIO_ESCURO`, `CLARO`, `SOBRE_DESTAQUE`). Nos roteiros, use sempre essas constantes, nunca um hexadecimal escrito à mão, para que trocar uma cor no perfil atualize todos os posts.
+A identidade aprovada (cores, fontes, marca `A` escalonada e assinatura) vem de `config/perfil.json` → `marca`. **Preserve os pilares de reconhecimento** — contraste entre carvão (`#0e0e0e`) e papel quente (`#ece6dc` / `#f3eee6`), acento laranja racionado (`#ff5a1f`), tensão tipográfica entre `Instrument Serif` (itálico/editorial) e `Inter` (limpa/técnica) e o símbolo geométrico em degraus — **sem aprisionar toda publicação na mesma composição de slides**.
 
-## Sumário
-1. Grade
-2. Ritmo de animação
-3. Capa do Reel
-4. Armadilhas de layout
-5. GIF x vídeo
-6. Ajustar a marca
+## 1. Famílias Editoriais (Variação com Coerência)
 
-## 1. Grade
-- Canvas **1080 × 1350** (4:5). Serve para LinkedIn (vídeo/documento) e Instagram (Reel no feed).
-- Margens laterais de 80 px (conteúdo em 920 px). Kicker em `top:92`, título em `top:160`, rodapé em `top:1260`.
-- Título: fonte de título do perfil, 84 px, até 3 linhas. Texto: fonte de texto, 26–42 px.
-- Destaque (`--destaque`) só para o que deve ser lido primeiro: uma palavra do título, o número, a ação.
+Escolha a família visual que amplifica o assunto, alternando polaridade (escuro vs. papel claro), escala e densidade para que o feed nunca vire repetição mecânica:
 
-## 2. Ritmo de animação
-- Cena de 4,5–6,5 s. Título entra em 0,1 s, visual em 0,6–1,2 s, apoio em ~2 s.
-- Transição automática de 0,35 s entre cenas.
-- Contadores (`numero`) de 1,2 a 1,6 s; texto digitado (`tipo`) de 0,6 a 1,5 s.
+| Família editorial | Polaridade / Composição | Melhor uso |
+| --- | --- | --- |
+| **Editorial tipográfico** | Papel claro `#ece6dc` ou carvão `#0e0e0e`, manchete monumental em `Instrument Serif` + contraste seco em `Inter`, espaço negativo generoso | Teses fortes, aprendizados de engenharia, provocações técnicas, lançamentos |
+| **Antes & Depois / Estudo de caso** | Split assimétrico ou comparativo lado a lado com provas visuais reais (UI, logo, código, render), rótulos enxutos e diferença concreta | Evolução das Agent Skills, redesigns, refatorações, otimizações reais |
+| **Diagrama & Arquitetura** | Fundo calmo (`#0e0e0e` ou `#f3eee6`), diagrama HTML+SVG ortogonal limpo (`editorial-diagram-design`) com 1 acento `#ff5a1f` no gargalo/caminho crítico | Fluxos de agentes, infraestrutura, segurança, arquitetura de sistemas |
+| **Demo de software / projeto real** | Captura real de tela, navegador ou interação gravada em alta nitidez ocupando o protagonismo, com tipografia econômica em espaço planejado | Projetos próprios (`Radar`, `skills`, portfólio), demos de frontend e motion |
+| **Carrossel narrativo (4:5)** | Alterna slides densos (código/prova) e slides de respiro (frase/virada), variando fundo escuro e claro — sem numeração gigante nem moldura fixa | Guias práticos, bastidores de projeto, comparativos técnicos |
+| **Motion / Reel autoral** | Movimento nascido da ideia (morphing, demo viva, ritmo editorial) ou motor rápido `estudio.py` quando a prioridade for cadência diária | Explicadores animados, demos de interação, anúncios curtos |
 
-## 3. Capa do Reel (`capa_reel`)
-- Primeira cena, estática, ~2,2 s. O quadro em 1 s vira a capa no Instagram (`thumbnailOffset: 1000`) e a miniatura no LinkedIn.
-- Título em 120 px: linha principal em **até 2 linhas** (~22 caracteres por linha) e linha de destaque em **1 linha**. Se passar, encurte o texto — não reduza a fonte, porque a capa é lida pequena no grid do perfil.
-- Conteúdo importante entre 80 e 1000 px na horizontal (o grid corta as laterais).
+## 2. Regras de Ouro de Leitura e Acabamento
 
-## 4. Armadilhas de layout
-- **Atributo `class` duplicado**: `build()` já junta `kf` com a classe do elemento; escreva `class` uma vez só.
-- **Título de 3 linhas** termina por volta de `top:420`; nada acima de 450 depois dele.
-- **Número grande com rótulo ao lado**: um número de 3 dígitos em 200–220 px ocupa ~290 px; rótulo em `left:360–390`.
-- **Quebra de linha extra** invadindo o bloco seguinte: reduza a fonte (ex.: 104 → 92) ou desça o bloco.
-- **Vão vazio** entre título e conteúdo: suba o conteúdo (cards a partir de ~350).
-- **Chips empilhados** em card: ≥ 46 px entre eles e altura com folga.
+- **Proporções principais:** **1080 × 1350 (4:5)** atende LinkedIn (imagem/documento/vídeo) e feed do Instagram; **1080 × 1920 (9:16)** para Stories/Reels verticais quando o conteúdo pedir tela cheia.
+- **Legibilidade real em celular (~360 px):** em canvas de 1080 px, evite corpo abaixo de ~34–38 px; manchetes funcionam bem entre 84–140 px conforme a largura da linha. Se não couber, corte texto ou divida o slide — nunca encolha até virar nota de rodapé.
+- **Racionamento do `#ff5a1f`:** use o laranja para o ponto focal (palavra-chave, dado decisivo, acento gráfico ou marca). Em texto pequeno sobre papel claro (`#ece6dc`), lembre-se de que `#ff5a1f` tem contraste insuficiente para corpo miúdo — use `#c93e0c` (ou `#0e0e0e`) para texto funcional pequeno e reserve `#ff5a1f` para display grande, fundos escuros ou detalhes gráficos.
+- **Grade do perfil (Instagram):** garanta que o elemento principal da capa sobreviva ao recorte central (~80–1000 px na horizontal) sem mutilar a manchete.
 
-## 5. GIF x vídeo
-- O GIF serve para revisão e arquivo. Para publicar, use o MP4.
-- O LinkedIn recusa GIF grande (limite de ~250 quadros e ~36 milhões de pixels somados). `scripts/gif_linkedin.py` gera um GIF otimizado, mas vídeo é a escolha segura.
+## 3. Referência do Motor Rápido (`estudio.py`, quando escolhido)
 
-## 6. Ajustar a marca
-Troque cores, fontes ou logo em `config/perfil.json` → `marca` (o logo é SVG com `{principal}` e `{destaque}` no lugar das cores). O `capture.cjs` avisa se alguma fonte listada em `nomes_para_checagem` não carregar.
+Quando o formato escolhido for o vídeo rápido padronizado em `cenas.py`:
+- Use sempre as constantes geradas a partir de `config/perfil.json` (`FUNDO`, `TEXTO`, `DESTAQUE`, `CARD`, `BORDA`, `APOIO`, `CLARO`).
+- Em vídeo/Reel publicado via Buffer (que não aceita capa externa), mantenha um quadro inicial legível (`capa_reel` ou abertura limpa) compatível com `thumbnailOffset: 1000`.
+- Evite as armadilhas clássicas do motor (`class` duplicado com `kf`, título de 3 linhas invadindo o bloco seguinte, chips apertados com menos de 46 px de passo).
+- **GIF x MP4:** use GIF apenas para prévia rápida de aprovação; publique sempre em MP4 (ou PDF/JPG para carrosséis e peças estáticas).
+
+## 4. Evolução da Marca (Governança)
+
+A identidade atual em `config/perfil.json` permanece ativa até aprovação explícita de qualquer alteração. Mudanças de paleta, logo ou fontes devem ser propostas com comparação visual lado a lado antes de editar `config/perfil.json`.
