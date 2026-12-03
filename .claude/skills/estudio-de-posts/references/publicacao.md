@@ -18,11 +18,13 @@ IDs de organização e canais ficam em `config/perfil.json` → `canais`. Se est
 O Buffer baixa a mídia na hora de publicar: o link precisa ser público, permanente e responder a `HEAD` com 200. **Um lugar só: a pasta de mídia do portfólio.** Não crie projetos, buckets ou deploys novos por post.
 
 1. Copie o MP4 final para `public/midia/AAAA-MM-DD-slug.mp4` no repositório do portfólio (o `render.sh` já comprime com CRF 26, ~0,5–0,8 MB por vídeo).
-2. Faça um commit só com os arquivos de `public/midia/` na `main` (ou num PR com merge, se a main estiver protegida). O deploy do site já existente publica o arquivo.
-3. Espere 200 em `https://emanuelaraujo.com.br/midia/AAAA-MM-DD-slug.mp4` e confira o md5 baixado contra o arquivo local.
+2. **Um commit por dia, direto na `main`, sem PR**: junte mídia (`public/midia/`), edições (`conteudo/edicoes/…`) e `historico.md` num só commit e faça push na `main`. O deploy do site já existente publica o arquivo. Ajustes do mesmo dia (horário remarcado, correção de legenda) vão num segundo commit direto, também sem PR. Só se o push na `main` for recusado (proteção de branch), abra **um** PR para o dia e faça o merge na hora.
+3. Espere o deploy de produção ficar `READY` (`list_deployments` da Vercel) e 200 em `https://emanuelaraujo.com.br/midia/AAAA-MM-DD-slug.mp4`. Se o site responder 403 com "Vercel Security Checkpoint" (proteção contra bots), o teste de fora não vale: confira no retorno do `create_post` que o Buffer leu a mídia (largura/altura da imagem, páginas do PDF) e avise o Emanuel se não leu.
 4. Use essa URL no Buffer. Não apague o arquivo depois: ele vira o acervo dos posts.
 
-**Não servem**: link temporário da Adobe (expira em poucas horas e recusa HEAD), link de visualização do Drive ou do Express, e projetos avulsos na Vercel (geram lixo e foram descartados).
+**Não servem para o Buffer**: link temporário da Adobe (expira em poucas horas e recusa HEAD), link de visualização do Drive ou do Express, e projetos avulsos na Vercel (geram lixo e foram descartados).
+
+**Google Drive para compartilhar**: o Emanuel autorizou usar o Drive para mostrar prévias e arquivos a ele (ou a outras pessoas, se ele pedir). Use uma pasta única de posts e não use o link do Drive como mídia do Buffer.
 
 ## 3. Criar os posts
 LinkedIn (vídeo):

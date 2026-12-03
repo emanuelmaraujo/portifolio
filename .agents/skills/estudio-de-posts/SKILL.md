@@ -73,3 +73,4 @@ Escolha os dois temas do dia (leve + aprofundado, assuntos diferentes e formatos
 
 ## Onde guardar
 No repositório do portfólio: `conteudo/pauta.md`, `conteudo/historico.md`, `conteudo/edicoes/AAAA-MM-DD-slug/`.
+Git: **um commit por dia direto na `main`, sem abrir PR** (mídia, edições e histórico juntos); PR só se o push na `main` for recusado, e com merge na hora. Detalhes em `references/publicacao.md`.
