@@ -14,10 +14,11 @@ Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecime
 1. **Nunca publicar sem aprovação explícita** nem alterar horários/frequência aprovados sem autorização.
 2. **Dois posts por dia, intercalando o peso**: **09:30 leve** e **14:30 aprofundado** (`ritmo` no perfil), nos dois canais. Post avulso: peso oposto ao último do `historico.md` (ou o peso pedido por ele).
 3. **Experiência real primeiro no aprofundado**: projetos próprios (`Radar`, `emanuelmaraujo/skills`, portfólio, frontend, design engineering, agentes, segurança) relatados com evidência real; em notícia, relatar com fonte sem pose de especialista (`references/editorial.md`).
-4. **Atualidade ou fundamento forte**: prefira o que está em pauta agora ou aprendizados reais dos projetos recentes (`references/pautas.md`).
-5. **Fontes confiáveis e zero invenção**: confira origem e números em `apuracao.md`. Jamais invente métricas, experiências, depoimentos ou resultados.
-6. **Formato nasce da ideia e do canal**: escolha entre **peça estática editorial**, **comparação visual antes/depois**, **carrossel técnico (PDF no LinkedIn / JPG 4:5 no Instagram)**, **diagrama/infográfico**, **demo real de projeto/motion autoral** ou **vídeo rápido via `estudio.py`**. Não transforme todo assunto em vídeo de slides animados.
-7. **Adaptação LinkedIn vs. Instagram**: preserve fatos e identidade, mas adapte profundidade, legenda, ritmo e formato ao canal sempre que isso elevar o resultado (LinkedIn: profundidade técnica, discussão e link clicável; Instagram: impacto visual, leitura rápida no grid e link adaptado).
+4. **Sempre dentro dos pilares** (IA, cibersegurança, infra, dev/design, projetos), inclusive no leve: variar é mudar ângulo e formato, não sair do tema.
+5. **Atualidade ou fundamento forte**: prefira o que está em pauta agora ou aprendizados reais dos projetos recentes (`references/pautas.md`).
+6. **Fontes confiáveis e zero invenção**: confira origem e números em `apuracao.md`. Jamais invente métricas, experiências, depoimentos ou resultados.
+7. **Formato nasce da ideia e do canal**: escolha entre **peça estática editorial**, **comparação visual antes/depois**, **carrossel técnico (PDF no LinkedIn / JPG 4:5 no Instagram)**, **diagrama/infográfico**, **demo real de projeto/motion autoral** ou **vídeo rápido via `estudio.py`**. Não transforme todo assunto em vídeo de slides animados.
+8. **Adaptação LinkedIn vs. Instagram**: preserve fatos e identidade, mas adapte profundidade, legenda, ritmo e formato ao canal sempre que isso elevar o resultado (LinkedIn: profundidade técnica, discussão e link clicável; Instagram: impacto visual, leitura rápida no grid e link adaptado).
 
 ## Os dois pesos
 

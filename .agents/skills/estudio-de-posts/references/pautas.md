@@ -1,5 +1,7 @@
 # Como encontrar o tema
 
+> **Regra de escopo (vale para o leve também):** todo post precisa caber num pilar do `perfil.json`: IA, cibersegurança, infra/cloud/redes, desenvolvimento/design/motion ou projetos próprios. Novidade de produto de consumo (celular, app, gadget) só entra se o ângulo for de segurança, IA ou técnico de verdade. Para variar, troque o **ângulo e o formato** dentro dos pilares, nunca saia deles. Exemplo rejeitado: "tocar para compartilhar" do Android (03/12), sem relação com segurança nem IA.
+
 ## 1. Assunto do momento (primeira opção)
 Procure o que está sendo discutido agora, nos últimos dias, nos pilares do perfil (IA, cibersegurança, infraestrutura, desenvolvimento/design/motion):
 - lançamentos e mudanças relevantes de ferramentas, modelos e plataformas;
