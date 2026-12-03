@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      width:1080px;height:1350px;background:#111214;color:#F3EEE6;font-family:'Inter',sans-serif;
+      padding:58px 66px 52px;display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .top{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:18px;letter-spacing:0.09em;text-transform:uppercase;color:rgba(243,238,230,0.62);}
+    .top b{color:#ff5a1f;}
+    h2{font-size:58px;font-weight:800;letter-spacing:-0.038em;line-height:1.02;margin:18px 0 12px;}
+    .src{font-family:'IBM Plex Mono',monospace;font-size:21px;color:rgba(243,238,230,0.72);line-height:1.4;}
+    .metrics{display:grid;gap:26px;margin:26px 0;}
+    .m-card{background:#191B1F;border:1.5px solid rgba(243,238,230,0.12);border-radius:16px;padding:26px 30px;}
+    .m-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;}
+    .m-title{font-size:26px;font-weight:700;color:#F3EEE6;}
+    .m-delta{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;color:#ff5a1f;}
+    .m-delta.neutral{color:#EBD957;}
+    .bar-row{display:grid;grid-template-columns:170px 1fr 130px;gap:16px;align-items:center;margin-bottom:12px;}
+    .bar-row:last-child{margin-bottom:0;}
+    .bar-lbl{font-family:'IBM Plex Mono',monospace;font-size:19px;color:rgba(243,238,230,0.76);}
+    .track{height:26px;background:rgba(243,238,230,0.08);border-radius:6px;overflow:hidden;position:relative;}
+    .fill-full{height:100%;background:#ff5a1f;border-radius:6px;}
+    .fill-none{height:100%;background:#6d7480;border-radius:6px;}
+    .fill-score{height:100%;background:#EBD957;border-radius:6px;}
+    .val{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+    .ci-note{margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:18px;color:rgba(243,238,230,0.68);}
+    .honesty{
+      background:rgba(235,217,87,0.10);border-left:5px solid #EBD957;padding:22px 26px;border-radius:0 12px 12px 0;
+      font-size:25px;line-height:1.42;color:#F3EEE6;
+    }
+    .honesty strong{color:#EBD957;}
+    </style></head><body>
+      <div>
+        <div class="top"><span><b>FONTE EXTERNA</b> · AgentsORG/design-engineering</span><span>02 / 05</span></div>
+        <h2>O que o estudo de ablação realmente mediu</h2>
+        <p class="src">219 execuções totais (13 braços, Claude Opus) · Regras determinísticas de código (must_match / must_not_match) em 23 fixtures — não avaliou qualidade visual final</p>
+      </div>
+
+      <div class="metrics">
+        <div class="m-card">
+          <div class="m-head"><span class="m-title">Custo médio por execução (n=55 vs. n=55)</span><span class="m-delta">~3,1× mais caro</span></div>
+          <div class="bar-row"><span class="bar-lbl">Skill completa</span><div class="track"><div class="fill-full" style="width:94%;"></div></div><span class="val">US$ 0,34</span></div>
+          <div class="bar-row"><span class="bar-lbl">Sem skill</span><div class="track"><div class="fill-none" style="width:30%;"></div></div><span class="val">US$ 0,11</span></div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-head"><span class="m-title">Tempo médio de resposta</span><span class="m-delta">~2,15× mais lento</span></div>
+          <div class="bar-row"><span class="bar-lbl">Skill completa</span><div class="track"><div class="fill-full" style="width:92%;"></div></div><span class="val">63,1 s</span></div>
+          <div class="bar-row"><span class="bar-lbl">Sem skill</span><div class="track"><div class="fill-none" style="width:43%;"></div></div><span class="val">29,3 s</span></div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-head"><span class="m-title">Conformidade nas regras de código</span><span class="m-delta neutral">+4,6 pp (inconclusivo)</span></div>
+          <div class="bar-row"><span class="bar-lbl">Skill completa</span><div class="track"><div class="fill-score" style="width:91.4%;"></div></div><span class="val">91,4%</span></div>
+          <div class="bar-row"><span class="bar-lbl">Sem skill</span><div class="track"><div class="fill-none" style="width:86.8%;"></div></div><span class="val">86,8%</span></div>
+          <p class="ci-note">IC 95%: -1,9 a +11,1 pp · MDD 9,2 pp → diferença dentro da faixa de ruído estatístico.</p>
+        </div>
+      </div>
+
+      <div class="honesty">
+        <strong>Limite do estudo:</strong> não avaliou o render visual nem prova que regras sempre pioram modelos — mostra, nessas condições, que custo e tempo disparam antes de o ganho superar o ruído.
+      </div>
+    </body></html>

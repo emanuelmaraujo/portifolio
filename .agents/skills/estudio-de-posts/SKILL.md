@@ -1,77 +1,75 @@
 ---
 name: estudio-de-posts
-description: Estúdio de posts diários do Emanuel Araújo para LinkedIn e Instagram — vídeos animados com capa na identidade dele, sobre assuntos do momento em IA, cibersegurança, infraestrutura e desenvolvimento, alternando posts leves e aprofundados. Cobre sugerir o tema do dia, aceitar um tema livre indicado por ele, apurar em fontes confiáveis, escrever roteiro e legenda, renderizar MP4 + GIF de prévia, hospedar, agendar no Buffer após aprovação e registrar o histórico. Use sempre que ele pedir um post, vídeo, animação, carrossel ou GIF, perguntar o que postar hoje, trouxer um tema, notícia ou relatório para virar conteúdo, quiser divulgar um projeto dele, ou quando a tarefa agendada de conteúdo disparar.
+description: Estúdio editorial e de publicação do Emanuel Araújo para LinkedIn e Instagram — preservando sua identidade, voz, pilares técnicos, aprovação explícita, Buffer e histórico, enquanto combina múltiplos formatos (carrosséis editoriais, peças estáticas, comparações antes/depois, diagramas técnicos, demos reais de software/motion e vídeos rápidos) apoiado pela biblioteca central de Agent Skills. Use sempre que ele pedir um post, carrossel, imagem editorial, vídeo, animação ou GIF, perguntar o que postar hoje, trouxer um tema ou projeto próprio para divulgar, ou quando a tarefa agendada de conteúdo disparar.
 ---
 
 # Estúdio de Posts
 
-Posts diários para o perfil do Emanuel: **conhecimento técnico de verdade sobre o que está acontecendo agora**, sem foco em gestão. Identidade, canais e foco estão em `config/perfil.json` (leia no início).
+Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecimento técnico de verdade e resultados reais de projetos**, sem foco em gestão. Identidade aprovada, voz, horários, canais e projetos próprios ficam em `config/perfil.json` (leia no início).
+
+> **Separação de responsabilidades e integração real:** esta skill concentra o que é **específico do Emanuel** (identidade, voz, pilares, formatos adequados ao perfil, aprovação, Buffer, hospedagem e histórico). Para direção de arte avançada, carrosséis, diagramas, motion autoral, design gráfico ou lançamento open source, **consulte `config/skills-ref.json`**, resolva a biblioteca central de forma portável (`SKILLS_REPO_PATH` → `../skills` → GitHub somente leitura → fallback offline explícito) e leia efetivamente o `SKILL.md` e as `references/` mapeadas para o formato escolhido — nunca cite uma skill sem aplicá-la e nunca duplique regras genéricas aqui.
 
 ## Regras de base
 
-1. **Nunca publicar sem aprovação explícita.**
-2. **Dois posts por dia, intercalando o peso**: **09:30 leve** e **14:30 aprofundado** (horários e pesos em `ritmo` no perfil), nos dois canais. Post avulso fora da rotina: peso oposto ao último do `historico.md`. Se ele pedir um peso, vale o pedido.
-3. **Aprofundado de preferência sobre o que ele conhece por experiência própria**; se for notícia, relatada sem pose de especialista (`references/editorial.md` §1).
-4. **Atualidade primeiro**: o tema vem do que está em discussão agora. Sem assunto forte no momento, use um princípio ou fundamento importante (`references/pautas.md`).
-5. **Tema livre é bem-vindo**: se ele indicar um assunto, use-o — só defina o peso e o ângulo.
-6. **Fontes confiáveis e relevantes**: busque a origem da informação (quem publicou o dado, o anúncio, a pesquisa), confira números e guarde os links. Não invente dados nem citações.
-7. **Voz humana**: situação concreta, sem slogan, sem tom de palestra (`references/editorial.md`).
+1. **Nunca publicar sem aprovação explícita** nem alterar horários/frequência aprovados sem autorização.
+2. **Dois posts por dia, intercalando o peso**: **09:30 leve** e **14:30 aprofundado** (`ritmo` no perfil), nos dois canais. Post avulso: peso oposto ao último do `historico.md` (ou o peso pedido por ele).
+3. **Experiência real primeiro no aprofundado**: projetos próprios (`Radar`, `emanuelmaraujo/skills`, portfólio, frontend, design engineering, agentes, segurança) relatados com evidência real; em notícia, relatar com fonte sem pose de especialista (`references/editorial.md`).
+4. **Atualidade ou fundamento forte**: prefira o que está em pauta agora ou aprendizados reais dos projetos recentes (`references/pautas.md`).
+5. **Fontes confiáveis e zero invenção**: confira origem e números em `apuracao.md`. Jamais invente métricas, experiências, depoimentos ou resultados.
+6. **Formato nasce da ideia e do canal**: escolha entre **peça estática editorial**, **comparação visual antes/depois**, **carrossel técnico (PDF no LinkedIn / JPG 4:5 no Instagram)**, **diagrama/infográfico**, **demo real de projeto/motion autoral** ou **vídeo rápido via `estudio.py`**. Não transforme todo assunto em vídeo de slides animados.
+7. **Adaptação LinkedIn vs. Instagram**: preserve fatos e identidade, mas adapte profundidade, legenda, ritmo e formato ao canal sempre que isso elevar o resultado (LinkedIn: profundidade técnica, discussão e link clicável; Instagram: impacto visual, leitura rápida no grid e link adaptado).
 
 ## Os dois pesos
 
-| | Leve | Aprofundado |
+| | Leve (09:30) | Aprofundado (14:30) |
 |---|---|---|
-| Para quem | Qualquer pessoa interessada em tecnologia | Quem trabalha com tecnologia |
-| Pergunta | "O que é, o que mudou e o que isso muda para mim?" | "Como funciona por dentro, onde falha e o que fazer tecnicamente?" |
-| Conteúdo | Exemplo do dia a dia, 1–3 ações | Mecanismo, trade-offs, limitações, detalhes técnicos |
-| Vocabulário | Termos explicados na hora | Técnico, sem explicar o básico |
-| Duração | 5–7 cenas, 30–40 s | 8–10 cenas, 50–70 s |
+| Para quem | Qualquer pessoa interessada em tecnologia | Quem constrói ou opera tecnologia |
+| Pergunta | "O que é, o que mudou e o que isso muda para mim?" | "Como funciona por dentro, onde falha e o que aprendi na prática?" |
+| Conteúdo | Exemplo concreto, analogia clara, 1–3 ações | Mecanismo, trade-offs, provas visuais reais, limitações |
+| Vocabulário | Termos explicados na hora | Técnico direto, sem explicar o básico |
 
 ## Fluxo
 
-### 1. Tema
-- **Ele indicou um tema** → siga para a apuração.
-- **"O que posto hoje?"** → busque o que está em pauta agora (`references/pautas.md` §1) e entregue **3 opções para cada horário** (leve às 09:30, aprofundado às 14:30), de pilares diferentes e sem os dois posts do dia no mesmo assunto:
-  `Título · peso · pilar · formato · gancho (1 frase) · por que agora · fonte principal`. Recomende uma e espere a escolha.
+### 1. Tema & formato
+- **Tema indicado por ele** → defina peso, canal e o formato que melhor prova a ideia → siga para apuração.
+- **"O que posto hoje?"** → proponha **3 opções por horário** (`references/pautas.md`), de pilares diferentes e sem repetir assunto no mesmo dia:
+  `Título · peso · pilar · formato sugerido · gancho (1 frase) · por que agora · fonte principal`. Recomende uma e espere escolha.
 
-### 2. Apuração e roteiro
+### 2. Apuração, copy e roteiro
 ```bash
 SK=<caminho desta skill>
 python3 $SK/scripts/novo_post.py <pasta-de-edicoes> "<título>" --peso aprofundado --formato novidade
 ```
-Cria a pasta com `apuracao.md`, `roteiro.md`, `legenda.md` e `cenas.py` (modelo do formato: `explicador`, `novidade`, `comparativo`, `checklist`, `caso`).
+Registre dados e links reais em `apuracao.md`. Escreva `roteiro.md` e `legenda.md` (adaptando versão LinkedIn e Instagram quando útil) seguindo `references/editorial.md`, e valide com `python3 $SK/scripts/checar_legenda.py <edicao>/legenda.md`.
 
-Anote cada dado com a fonte em `apuracao.md`. Escreva o roteiro e a legenda seguindo `references/editorial.md`. Pedido aberto → mostre roteiro e legenda antes de renderizar; conteúdo já definido → siga direto. Confira a legenda:
-```bash
-python3 $SK/scripts/checar_legenda.py <edicao>/legenda.md
-```
-
-### 3. Animação
-```bash
-cd <edicao> && python3 cenas.py
-bash $SK/scripts/render.sh post.html . <slug> --revisao   # folha com o fim de cada cena
-bash $SK/scripts/render.sh post.html . <slug>             # MP4 + GIF
-```
-- Abre sempre com `capa_reel` (estática, ~2,2 s): vira a capa do Reel e a miniatura do LinkedIn.
-- Componentes em `scripts/estudio.py`: `capa_reel`, `capa`, `topo`, `titulo`, `legenda`, `numero`, `card`, `pilula`, `lista_check`, `navegador`, `fechamento` + `fade`, `pop`, `kf`, `tipo`, `conta`. Cores pelas constantes (`DESTAQUE`, `CARD`, `TEXTO`…).
-- Revise a folha (texto sobreposto, cortado, vão vazio) e os avisos do `capture.cjs` antes de mostrar. Layout: `references/identidade.md`.
+### 3. Produção visual (3 níveis conforme a ambição da peça)
+Consulte `references/identidade.md` para as **famílias editoriais** e `config/skills-ref.json` para os **3 níveis de produção** e o mapeamento de skills centrais:
+- **Nível 1 — Rápido diário (`cenas.py` / `estudio.py`):** use apenas quando a prioridade for cadência diária padronizada em vídeo curto:
+  ```bash
+  cd <edicao> && python3 cenas.py
+  bash $SK/scripts/render.sh post.html . <slug> --revisao
+  bash $SK/scripts/render.sh post.html . <slug>
+  ```
+- **Nível 2 — Editorial autoral (carrosséis, peças estáticas, antes/depois visual-first e diagramas):** produza em HTML/CSS/SVG de alta direção artística (1080×1350 PNG/JPG ou PDF para LinkedIn) variando composição, hierarquia tipográfica, gráficos de dados e polaridade — **nunca** aprisione todos os slides no mesmo molde (`Instrument Serif` itálico + palavra laranja em card escuro/bege).
+- **Nível 3 — Demo ao vivo & motion autoral:** descubra primeiro o ambiente real (`tool-intelligence.md`), grave interações reais no navegador ou use motor de motion dedicado + áudio sincronizado medido via `ebur128` (`code-driven-motion-storytelling` + `video-delivery-qa`). **Jamais entregue slideshow silencioso de PNGs estáticos com fade linear como se fosse demo de motion.** Em vídeo/Reel publicado via Buffer, garanta quadro de capa limpo para `thumbnailOffset: 1000`.
+- **Inspeção visual obrigatória:** revise cada imagem/slide e — em vídeo — **múltiplos quadros intermediários e de transição** (não apenas folha de contato) em largura de celular (~360 px) antes de submeter para aprovação, distinguindo verificação automática, revisão visual do modelo e revisão humana.
 
 ### 4. Aprovação
-Mande o GIF (anexo), a legenda, o peso, as fontes e a data/hora sugerida. Ele aprova, pede ajuste ou descarta.
+Envie a prévia visual (imagens/carrossel/GIF), as legendas (LinkedIn e Instagram), o peso, as fontes e a data/hora sugerida. Nada sai sem aprovação explícita.
 
 ### 5. Publicação
-`references/publicacao.md`: MP4 na pasta `public/midia/` do portfólio (link `emanuelaraujo.com.br/midia/…`, um lugar só, nada de projeto novo por post); LinkedIn como vídeo com link na legenda; Instagram como Reel com `thumbnailOffset: 1000`; conferir status e duplicatas depois.
+Siga `references/publicacao.md`: mídia permanente em `public/midia/` (`emanuelaraujo.com.br/midia/…`), Buffer respeitando o tipo real da peça (vídeo/Reel, documento PDF no LinkedIn, carrossel JPG ou imagem estática), checagem de status e duplicatas após agendar.
 
-### 6. Histórico
-Registre cada post em `historico.md` (é o que garante a alternância e evita repetir tema):
+### 6. Histórico e aprendizado contínuo
+Registre cada post em `historico.md`:
 
-| Data | Título | Peso | Pilar | Canais | Alcance | Reações | Comentários |
-|---|---|---|---|---|---|---|---|
+| Data | Título | Peso | Pilar | Formato | Canais | Alcance | Reações | Comentários |
+|---|---|---|---|---|---|---|---|---|
 
-Cerca de 3 dias depois, complete as métricas com `list_posts` (`includeMetrics`) ou `get_aggregated_post_metrics`.
+Quando autorizado (cerca de 3–7 dias depois), colete métricas reais via Buffer (`list_posts` com `includeMetrics` / `get_aggregated_post_metrics`) e sinais de tráfego/GitHub quando disponíveis. Compare janelas equivalentes, diferencie alcance de impacto real (cliques, visitas, feedback, adoção) e priorize **aprendizado qualitativo e tendências acumuladas** em vez de conclusões estatísticas artificiais ou métricas inventadas.
 
 ## Tarefa agendada (diária)
-Escolha os dois temas do dia (um leve, um aprofundado, assuntos diferentes) → produza os dois → coloque os vídeos em `public/midia/` do portfólio e confira o link → crie no Buffer como **rascunho** (`saveToDraft: true`) com `dueAt` 09:30 e 14:30 do dia nos dois canais → avise com o GIF, a legenda e as fontes de cada um. Nada é publicado sem a aprovação dele; se a aprovação chegar depois do horário, proponha o próximo horário livre.
+Escolha os dois temas do dia (leve + aprofundado, assuntos diferentes e formatos adequados) → produza as peças → hospede mídias em `public/midia/` → crie no Buffer como **rascunho** (`saveToDraft: true`) nos horários 09:30 e 14:30 → apresente prévias, legendas e fontes para aprovação.
 
 ## Onde guardar
-No repositório do portfólio, se disponível: `conteudo/pauta.md`, `conteudo/historico.md`, `conteudo/edicoes/AAAA-MM-DD-slug/`. Sem ele, numa pasta de trabalho — e diga onde ficou.
+No repositório do portfólio: `conteudo/pauta.md`, `conteudo/historico.md`, `conteudo/edicoes/AAAA-MM-DD-slug/`.
