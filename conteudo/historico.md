@@ -17,3 +17,5 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-12-01 14:30 | Godfather Tech: o kit que imita 182 bancos | aprofundado | ciber | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
 
 Temas já publicados antes deste registro (evitar repetir sem ângulo novo): senhas fortes e MFA (carrossel), golpes com IA (deepfake e voz clonada), como funciona um agente de IA (skills, RAG, MCP e workflows), por onde os ataques entram em 2026 (relatórios Verizon DBIR e ENISA).
+| 2026-12-03 12:30 | Android de dezembro: encoste um celular no outro | leve | mobile | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
+| 2026-12-03 14:30 | Zero Energy: IA invadiu rede endurecida sem falha plantada | aprofundado | ciber | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
