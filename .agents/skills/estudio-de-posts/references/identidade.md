@@ -28,7 +28,10 @@ Quando o formato escolhido for o vídeo rápido padronizado em `cenas.py`:
 - Use sempre as constantes geradas a partir de `config/perfil.json` (`FUNDO`, `TEXTO`, `DESTAQUE`, `CARD`, `BORDA`, `APOIO`, `CLARO`).
 - Em vídeo/Reel publicado via Buffer (que não aceita capa externa), mantenha um quadro inicial legível (`capa_reel` ou abertura limpa) compatível com `thumbnailOffset: 1000`.
 - Evite as armadilhas clássicas do motor (`class` duplicado com `kf`, título de 3 linhas invadindo o bloco seguinte, chips apertados com menos de 46 px de passo).
-- **GIF x MP4:** use GIF apenas para prévia rápida de aprovação; publique sempre em MP4 (ou PDF/JPG para carrosséis e peças estáticas).
+- **Peças animadas (pedido do Emanuel, 03/12):** carrosséis e peças de uma página saem **animados**, com entrada própria de cada elemento (título, prova, carimbo, lista), nunca slideshow com fade.
+  - **Uma página:** LinkedIn em **GIF** (720 px de largura, paleta enxuta, até ~10 s); Instagram em **MP4 4:5 como Reel**, porque o Instagram não aceita GIF. Capa limpa (título legível) já em 1 s para `thumbnailOffset: 1000`.
+  - **Carrossel:** cada slide animado. Instagram: carrossel com um MP4 curto por slide (se o Buffer recusar vídeo no carrossel, use os JPG do quadro final). LinkedIn: um MP4 4:5 com os slides animados em sequência; o PDF estático fica como alternativa.
+  - Mestre em HTML com uma função `setT(t)` que define o estado de cada elemento no tempo t; renderize quadro a quadro com Playwright (15 qps) e monte MP4 (libx264, CRF 24) e GIF (ffmpeg palettegen) a partir dos mesmos quadros. Inspecione vários quadros intermediários a 360 px.
 
 ## 4. Evolução da Marca (Governança)
 

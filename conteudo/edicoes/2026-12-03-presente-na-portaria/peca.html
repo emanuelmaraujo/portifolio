@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--carvao:#0e0e0e;--papel:#ece6dc;--papel2:#f3eee6;--laranja:#ff5a1f;--laranja-esc:#c93e0c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#444;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--carvao);color:var(--papel)}
+.mono{font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace}
+.tag{position:absolute;left:88px;top:88px;font-size:26px;letter-spacing:.04em;color:#a39d93}
+h1{position:absolute;left:88px;right:88px;top:146px;font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:.98}
+h1 span{color:var(--laranja)}
+/* conversa */
+.fone{position:absolute;left:140px;right:140px;top:430px;height:430px;border:3px solid #34322f;border-radius:36px;padding:34px 36px;background:#151515}
+.remet{font-size:24px;color:#8f897f;margin-bottom:22px}
+.bolha{background:var(--papel2);color:var(--carvao);border-radius:8px 28px 28px 28px;padding:26px 30px;font-size:33px;line-height:1.3;max-width:690px}
+.bolha b{font-weight:700}
+.link{display:inline-block;margin-top:14px;color:#1b4fd1;text-decoration:underline;font-size:30px}
+.digit{margin-top:22px;font-size:26px;color:#8f897f}
+.carimbo{position:absolute;right:120px;top:760px;border:7px solid var(--laranja);color:var(--laranja);font-weight:800;font-size:80px;letter-spacing:.04em;padding:6px 26px;transform:rotate(-8deg);background:rgba(14,14,14,.85)}
+/* dicas */
+.dicas{position:absolute;left:88px;right:88px;top:910px;list-style:none;border-top:3px solid #3a3835}
+.dicas li{display:grid;grid-template-columns:70px 1fr;padding:20px 0;border-bottom:2px solid #2a2a2a;font-size:34px;line-height:1.25}
+.dicas li span{color:var(--laranja);font-weight:700}
+.rodape{position:absolute;left:88px;right:88px;bottom:56px;display:flex;justify-content:space-between;font-size:24px;color:#8f897f}
+</style></head><body>
+<section class="slide" id="s1">
+  <div class="tag mono">GOLPE DE FIM DE ANO</div>
+  <h1>Presente na portaria? <span>Desconfie da taxa.</span></h1>
+  <div class="fone">
+    <div class="remet mono" id="remet">número desconhecido · “Entregas”</div>
+    <div class="bolha" id="bolha">Olá! Tem um <b>presente de Natal</b> esperando por você na portaria. Para liberar, pague a <b>taxa do motoboy</b>:<br><span class="link">entrega-presente.link/confirmar</span></div>
+    <div class="digit mono" id="digit">digitando…</div>
+  </div>
+  <div class="carimbo" id="carimbo">GOLPE</div>
+  <ul class="dicas">
+    <li id="d1"><span class="mono">01</span>Não clique no link nem pague a “taxa”.</li>
+    <li id="d2"><span class="mono">02</span>Confirme com a loja ou com quem mandou, pelo canal oficial.</li>
+    <li id="d3"><span class="mono">03</span>Já pagou? Ligue para o banco e registre um B.O.</li>
+  </ul>
+  <div class="rodape mono"><span>Fonte: Brasil 247 (30/11) · Procon-SP</span><span>emanuelaraujo.com.br</span></div>
+</section>
+<script>
+// estado em função do tempo t (s); ciclo de 9 s
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(t){
+  const $=id=>document.getElementById(id);
+  // capa limpa em 0–1.2 s: título + tudo visível de forma estática? Não: capa = título e bolha já visíveis.
+  const b=ease((t-0.2)/0.6);           // bolha entra
+  const dg=(t>0.0&&t<0.4)?1:0;
+  $('digit').style.opacity=dg;
+  $('bolha').style.opacity=b; $('bolha').style.transform=`translateY(${(1-b)*30}px)`;
+  const c=ease((t-2.0)/0.35);          // carimbo
+  $('carimbo').style.opacity=c; $('carimbo').style.transform=`rotate(-8deg) scale(${1.6-0.6*c})`;
+  [['d1',3.0],['d2',3.6],['d3',4.2]].forEach(([id,s])=>{const k=ease((t-s)/0.5);$(id).style.opacity=k;$(id).style.transform=`translateX(${(1-k)*-40}px)`;});
+}
+window.setT=setT; setT(9);
+</script>
+</body></html>

@@ -19,5 +19,6 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-12-02 17:30 | Na nuvem, o novo usuário não é uma pessoa | leve | infra | LinkedIn, Instagram (rascunho, aguardando aprovação) | | | |
 | 2026-12-03 12:30 | Android de dezembro: encoste um celular no outro | leve | fora dos pilares | não publicado (rejeitado: sem relação com IA ou segurança) | | | |
 | 2026-12-03 14:30 | Zero Energy: IA invadiu rede endurecida sem falha plantada | aprofundado | ciber | LinkedIn, Instagram (agendado) | | | |
+| 2026-12-03 17:30 | Presente na portaria? Desconfie da taxa | leve | ciber | LinkedIn (GIF), Instagram (Reel) (rascunho, aguardando aprovação) | | | |
 
 Temas já publicados antes deste registro (evitar repetir sem ângulo novo): senhas fortes e MFA (carrossel), golpes com IA (deepfake e voz clonada), como funciona um agente de IA (skills, RAG, MCP e workflows), por onde os ataques entram em 2026 (relatórios Verizon DBIR e ENISA).

@@ -17,7 +17,7 @@ Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecime
 4. **Sempre dentro dos pilares** (IA, cibersegurança, infra, dev/design, projetos), inclusive no leve: variar é mudar ângulo e formato, não sair do tema.
 5. **Atualidade ou fundamento forte**: prefira o que está em pauta agora ou aprendizados reais dos projetos recentes (`references/pautas.md`).
 6. **Fontes confiáveis e zero invenção**: confira origem e números em `apuracao.md`. Jamais invente métricas, experiências, depoimentos ou resultados.
-7. **Formato nasce da ideia e do canal**: escolha entre **peça estática editorial**, **comparação visual antes/depois**, **carrossel técnico (PDF no LinkedIn / JPG 4:5 no Instagram)**, **diagrama/infográfico**, **demo real de projeto/motion autoral** ou **vídeo rápido via `estudio.py`**. Não transforme todo assunto em vídeo de slides animados.
+7. **Formato nasce da ideia e do canal**: escolha entre **peça estática editorial**, **comparação visual antes/depois**, **carrossel técnico (PDF no LinkedIn / JPG 4:5 no Instagram)**, **diagrama/infográfico**, **demo real de projeto/motion autoral** ou **vídeo rápido via `estudio.py`**. Carrosséis e peças de uma página saem **animados** (uma página: GIF no LinkedIn, MP4 no Instagram; regras em `references/identidade.md`), com movimento autoral e não slideshow.
 8. **Adaptação LinkedIn vs. Instagram**: preserve fatos e identidade, mas adapte profundidade, legenda, ritmo e formato ao canal sempre que isso elevar o resultado (LinkedIn: profundidade técnica, discussão e link clicável; Instagram: impacto visual, leitura rápida no grid e link adaptado).
 
 ## Os dois pesos
