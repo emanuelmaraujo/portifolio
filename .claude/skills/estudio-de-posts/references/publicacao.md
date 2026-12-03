@@ -22,10 +22,11 @@ O Buffer baixa a mídia na hora de publicar: o link precisa ser público, perman
 3. Espere o deploy de produção ficar `READY` (`list_deployments` da Vercel) e 200 em `https://emanuelaraujo.com.br/midia/AAAA-MM-DD-slug.mp4`. Se o site responder 403 com "Vercel Security Checkpoint" (proteção contra bots), o teste de fora não vale: confira no retorno do `create_post` que o Buffer leu a mídia (largura/altura da imagem, páginas do PDF) e avise o Emanuel se não leu.
 4. Use essa URL no Buffer. Não apague o arquivo depois: ele vira o acervo dos posts.
 
-**Não servem para o Buffer**: link temporário da Adobe (expira em poucas horas e recusa HEAD), link de visualização do Drive ou do Express, e projetos avulsos na Vercel (geram lixo e foram descartados).
+**Alternativa aprovada: Google Drive público.** Pasta "Posts portfólio (mídia pública)" (id `1z5DJgkIRJIO4vpFEG4iW-Yvh1X4hUul4`, compartilhada como "qualquer pessoa com o link"). Use quando o site estiver com o Vercel Security Checkpoint ou quando o Buffer não ler a mídia do site. Envie o arquivo para a pasta com `create_file` (`disableConversionToGoogleType: true`) e use no Buffer o link de download direto `https://drive.google.com/uc?export=download&id=<ID>`, nunca o link `/view`. Confira com `curl -sL` que volta 200 e que o md5 bate com o arquivo local. O Emanuel já usa o Drive assim em outro perfil. O commit em `public/midia/` continua sendo feito, porque é o acervo.
 
-**Google Drive para compartilhar**: o Emanuel autorizou usar o Drive para mostrar prévias e arquivos a ele (ou a outras pessoas, se ele pedir). Use uma pasta única de posts e não use o link do Drive como mídia do Buffer.
+**Não servem para o Buffer**: link temporário da Adobe (expira em poucas horas e recusa HEAD), link de visualização `/view` do Drive ou do Express, e projetos avulsos na Vercel (geram lixo e foram descartados).
 
+Observação: em documento PDF do LinkedIn, o retorno do Buffer mostra `numPages: 0` mesmo com link válido; isso não indica falha.
 ## 3. Criar os posts
 LinkedIn (vídeo):
 ```
