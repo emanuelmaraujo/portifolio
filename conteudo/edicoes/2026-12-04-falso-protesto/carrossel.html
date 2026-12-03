@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--carvao:#0e0e0e;--papel:#ece6dc;--papel2:#f3eee6;--laranja:#ff5a1f;--laranja-esc:#c93e0c;--zap:#1f2c33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#444;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:40px}
+.dark{background:var(--carvao);color:var(--papel)}
+.light{background:var(--papel2);color:var(--carvao)}
+.mono{font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace}
+.tag{position:absolute;left:88px;top:88px;font-size:26px;letter-spacing:.04em}
+.dark .tag{color:#a39d93}.light .tag{color:#5d5850}
+.rodape{position:absolute;left:88px;right:88px;bottom:56px;display:flex;justify-content:space-between;font-size:24px}
+.dark .rodape{color:#8f897f}.light .rodape{color:#6f6a62}
+h2{font-weight:800;letter-spacing:-.03em;line-height:1.02;font-size:72px}
+.abs{position:absolute}
+
+/* 1 capa */
+.s1 h1{position:absolute;left:88px;right:88px;top:300px;font-size:104px;font-weight:800;letter-spacing:-.04em;line-height:.98}
+.s1 h1 .l{display:block}
+.s1 h1 em{font-style:normal;color:var(--laranja)}
+.s1 .sub{left:88px;right:120px;top:930px;font-size:40px;line-height:1.3;color:#cfc8bc}
+.s1 .sub b{color:var(--papel);font-weight:700}
+.s1 .bar{left:88px;top:880px;height:8px;width:300px;background:var(--laranja);transform-origin:left}
+
+/* 2 mensagem */
+.s2 h2{position:absolute;left:88px;top:150px}
+.msg{position:absolute;left:88px;top:290px;width:560px;background:var(--zap);color:#e9edef;border-radius:8px 26px 26px 26px;padding:26px 28px;font-size:25px;line-height:1.32}
+.msg .tit{font-weight:700;margin-bottom:12px}
+.msg .red{background:#55636b;color:#55636b;border-radius:4px;padding:0 4px}
+.msg ul{margin:10px 0 10px 22px}
+.msg .botao{margin-top:14px;border-top:1px solid #3b4a52;padding-top:14px;text-align:center;color:#53bdeb;font-weight:600}
+.msg .ass{color:#8696a0;font-size:21px;margin-top:10px}
+.anot{position:absolute;left:690px;width:310px;font-size:27px;line-height:1.25}
+.anot b{display:block;color:var(--laranja-esc);font-family:"IBM Plex Mono",monospace;font-size:22px;letter-spacing:.03em;margin-bottom:6px}
+.anot:before{content:"";position:absolute;left:-28px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--laranja)}
+
+/* 3 caminho */
+.s3 h2{position:absolute;left:88px;top:150px;color:var(--papel)}
+.tela{position:absolute;top:400px;width:270px;height:500px;border:4px solid #3a3835;border-radius:34px;background:#171717;padding:40px 22px;text-align:center}
+.tela .t{font-size:24px;color:#a39d93;margin-bottom:28px}
+.tela .campo{border:2px solid #4a4743;border-radius:10px;padding:16px;font-size:24px;color:#cfc8bc;margin-bottom:18px}
+.tela .btn{background:var(--laranja);color:#0e0e0e;border-radius:10px;padding:14px;font-weight:700;font-size:24px}
+.tela .rosto{width:170px;height:210px;margin:0 auto 20px;border:4px dashed var(--laranja);border-radius:50%/45%}
+.seta{position:absolute;top:630px;width:60px;height:6px;background:#5a5650;transform-origin:left}
+.legs{position:absolute;top:930px;font-size:28px;line-height:1.3;color:#cfc8bc;width:270px;text-align:center}
+.parei{left:88px;right:88px;top:1080px;font-size:40px;line-height:1.3}
+.parei b{color:var(--laranja)}
+
+/* 4 o que queriam */
+.s4 h2{position:absolute;left:88px;top:150px}
+.bloco{position:absolute;top:330px;width:400px;height:250px;border:4px solid var(--carvao);display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:800;font-size:64px;letter-spacing:-.02em}
+.bloco small{font-size:26px;font-weight:500;letter-spacing:0;margin-top:8px;color:#55504a}
+.mais{position:absolute;left:510px;top:400px;font-size:100px;font-weight:800;color:var(--laranja-esc)}
+.igual{left:88px;right:88px;top:650px;border-top:4px solid var(--carvao);padding-top:36px;font-size:46px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.cit{left:88px;right:88px;top:900px;font-size:34px;line-height:1.35;color:#3d3a35}
+.cit b{color:var(--carvao)}
+
+/* 5 o que fazer */
+.s5 h2{position:absolute;left:88px;top:150px;color:var(--papel)}
+.faz{position:absolute;left:88px;right:88px;top:300px;list-style:none;border-top:3px solid #3a3835}
+.faz li{display:grid;grid-template-columns:70px 1fr;padding:26px 0;border-bottom:2px solid #2a2a2a;font-size:36px;line-height:1.28}
+.faz li span{color:var(--laranja);font-weight:700}
+.nota{left:88px;right:88px;top:1060px;font-size:28px;line-height:1.4;color:#a39d93}
+</style></head><body>
+
+<!-- 1 -->
+<section class="slide dark s1" id="s1" data-dur="6">
+  <div class="tag mono">GOLPE · EXPERIÊNCIA PRÓPRIA</div>
+  <h1><span class="l">Chegou um</span><span class="l">“protesto em</span><span class="l">cartório” no meu</span><span class="l"><em>WhatsApp.</em></span></h1>
+  <div class="abs bar" data-in="0.3" data-fx="grow"></div>
+  <div class="abs sub" data-in="0.8" data-fx="up">Segui o link com um <b>CPF de teste</b>. Na última tela, pediram o <b>meu rosto</b>.</div>
+  <div class="rodape mono"><span>emanuelaraujo.com.br</span><span>1/5 →</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide light s2" id="s2" data-dur="7">
+  <div class="tag mono">A MENSAGEM (DADOS APAGADOS)</div>
+  <h2 data-in="0" data-fx="fade">Parece oficial</h2>
+  <div class="msg" data-in="0.2" data-fx="up">
+    <div class="tit">NOTIFICAÇÃO DE PROTESTO — ÚLTIMO AVISO</div>
+    <span class="red">Nome Sobrenome</span>, CPF <span class="red">000.000.000-00</span>, identificamos um título protestado em cartório sob o protocolo nº 2026/11.0442.<br><br>
+    ⏳ Você tem 24 horas para efetuar a regularização.<br><br>
+    Caso não haja pagamento, estão previstas:
+    <ul><li>negativação junto ao SPC e Serasa;</li><li>bloqueio de contas e transações via PIX;</li><li>retenção de passaporte;</li><li>impossibilidade de nomeação em concursos públicos.</li></ul>
+    CENPROT — Central Nacional de Protesto
+    <div class="botao">↗ Consultar protocolo</div>
+  </div>
+  <div class="anot" style="top:300px" data-in="1.4" data-fx="left"><b>URGÊNCIA</b>“24 horas” para pagar</div>
+  <div class="anot" style="top:480px" data-in="2.2" data-fx="left"><b>MEDO EM SÉRIE</b>PIX, passaporte, até concurso público</div>
+  <div class="anot" style="top:700px" data-in="3.0" data-fx="left"><b>NOME REAL</b>usa a marca da CENPROT, que existe</div>
+  <div class="anot" style="top:900px" data-in="3.8" data-fx="left"><b>REMETENTE</b>conta comercial com número da Índia</div>
+  <div class="rodape mono"><span>print recriado, sem meus dados</span><span>2/5</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide dark s3" id="s3" data-dur="7">
+  <div class="tag mono">O CAMINHO DO LINK</div>
+  <h2 data-in="0" data-fx="fade">Três telas até o rosto</h2>
+  <div class="tela" style="left:88px" data-in="0.3" data-fx="up"><div class="t mono">consulta de protocolo</div><div class="campo">Protocolo 2026/11.0442</div><div class="btn">Consultar</div></div>
+  <div class="seta" style="left:366px" data-in="1.2" data-fx="grow"></div>
+  <div class="tela" style="left:405px" data-in="1.4" data-fx="up"><div class="t mono">identificação</div><div class="campo">Digite seu CPF</div><div class="btn">Continuar</div></div>
+  <div class="seta" style="left:683px" data-in="2.3" data-fx="grow"></div>
+  <div class="tela" style="left:722px;border-color:var(--laranja)" data-in="2.5" data-fx="up"><div class="t mono">validação</div><div class="rosto"></div><div class="btn">Reconhecimento facial</div></div>
+  <div class="legs" style="left:88px" data-in="0.8" data-fx="fade">1. o botão “consultar”</div>
+  <div class="legs" style="left:405px" data-in="1.9" data-fx="fade">2. pede o CPF</div>
+  <div class="legs" style="left:722px" data-in="3.0" data-fx="fade">3. pede o rosto “para validar”</div>
+  <div class="abs parei" data-in="3.8" data-fx="up">Eu parei aqui. Quem segue entrega <b>CPF e biometria facial</b> de uma vez.</div>
+  <div class="rodape mono"><span>fluxo que testei, com CPF fictício</span><span>3/5</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide light s4" id="s4" data-dur="6">
+  <div class="tag mono">POR QUE O ROSTO</div>
+  <h2 data-in="0" data-fx="fade">O que eles levam</h2>
+  <div class="bloco" style="left:88px" data-in="0.4" data-fx="scale">CPF<small>número de documento</small></div>
+  <div class="mais" data-in="1.0" data-fx="fade">+</div>
+  <div class="bloco" style="left:592px;border-color:var(--laranja-esc);color:var(--laranja-esc)" data-in="1.3" data-fx="scale">ROSTO<small>reconhecimento facial</small></div>
+  <div class="abs igual" data-in="2.2" data-fx="up">é justamente o que muito banco e app pede para abrir conta ou liberar crédito.</div>
+  <div class="abs cit" data-in="3.2" data-fx="up">Os Cartórios de Protesto do Maranhão alertam para o risco de <b>“abertura de contas bancárias falsas e a contratação de empréstimos em nome do cidadão”</b>.</div>
+  <div class="rodape mono"><span>Fonte: Cartórios de Protesto do MA, 05/11/2026</span><span>4/5</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide dark s5" id="s5" data-dur="7">
+  <div class="tag mono">SE CHEGAR PARA VOCÊ</div>
+  <h2 data-in="0" data-fx="fade">O que eu faria</h2>
+  <ul class="faz">
+    <li data-in="0.4" data-fx="left"><span class="mono">01</span>Não clique, não pague e não faça selfie a partir de link recebido.</li>
+    <li data-in="1.2" data-fx="left"><span class="mono">02</span>Seu nome e CPF certos na mensagem não provam nada: esses dados vazam.</li>
+    <li data-in="2.0" data-fx="left"><span class="mono">03</span>Quer conferir? Consulte por conta própria em pesquisaprotesto.com.br ou direto no cartório.</li>
+    <li data-in="2.8" data-fx="left"><span class="mono">04</span>Denuncie e bloqueie o número no próprio WhatsApp.</li>
+  </ul>
+  <div class="abs nota mono" data-in="3.6" data-fx="fade">Fontes: Cartórios de Protesto do Maranhão (05/11/2026) e do Amazonas (nov/2026).</div>
+  <div class="rodape mono"><span>emanuelaraujo.com.br</span><span>5/5</span></div>
+</section>
+
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(id,t){
+  document.querySelectorAll('#'+id+' [data-in]').forEach(el=>{
+    const k=ease((t-parseFloat(el.dataset.in))/0.55), fx=el.dataset.fx;
+    el.style.opacity = fx==='grow'?(k>0?1:0):k;
+    const base = el.classList.contains('bar')||el.classList.contains('seta')?'':'';
+    if(fx==='up') el.style.transform=`translateY(${(1-k)*40}px)`;
+    else if(fx==='left') el.style.transform=`translateX(${(1-k)*-40}px)`;
+    else if(fx==='scale') el.style.transform=`scale(${0.85+0.15*k})`;
+    else if(fx==='grow') el.style.transform=`scaleX(${k})`;
+  });
+}
+window.setT=setT;
+document.querySelectorAll('section.slide').forEach(s=>setT(s.id,99));
+</script>
+</body></html>
