@@ -2,6 +2,7 @@
 // Cada <section class="slide" id="..." data-dur="s"> tem elementos com data-in/data-fx,
 // e a página expõe window.setT(id, t). Saída por slide: <prefixo>-N.png (quadro final),
 // <prefixo>-N.mp4 (animação 1080x1350) e, se pedido, <prefixo>-sequencia.mp4 (todos em sequência).
+// A logo do perfil (config/perfil.json) é inserida automaticamente em cada slide.
 // Uso: node animar.cjs <mestre.html> <pasta-saida> <prefixo> [--fps 15] [--sequencia] [--gif]
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');const path=require('path');
 (async()=>{
@@ -9,6 +10,14 @@ const {chromium}=require('playwright');const {execFileSync}=require('child_proce
  const seq=a.includes('--sequencia'),gif=a.includes('--gif');fs.mkdirSync(out,{recursive:true});
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
  await p.goto('file://'+path.resolve(html),{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
+ // Logo do perfil em todo slide (canto superior direito), salvo data-sem-logo no slide.
+ const logo=JSON.parse(fs.readFileSync(path.join(__dirname,'..','config','perfil.json'),'utf8')).marca.logo;
+ await p.evaluate(lg=>{document.querySelectorAll('section.slide:not([data-sem-logo])').forEach(sl=>{
+   const bg=getComputedStyle(sl).backgroundColor.match(/\d+/g).map(Number);const escuro=(bg[0]+bg[1]+bg[2])/3<128;
+   const w=60,h=Math.round(w*(lg.proporcao||1));const d=document.createElement('div');d.className='logo-perfil';
+   d.style.cssText=`position:absolute;right:88px;top:74px;width:${w}px;height:${h}px;z-index:50`;
+   d.innerHTML=`<svg width="${w}" height="${h}" viewBox="${lg.viewbox}">${lg.svg.replaceAll('{principal}',escuro?'#ece6dc':'#0e0e0e').replaceAll('{destaque}','#ff5a1f')}</svg>`;
+   if(getComputedStyle(sl).position==='static')sl.style.position='relative';sl.appendChild(d);});},logo);
  const slides=await p.$$eval('section.slide',s=>s.map(x=>({id:x.id,dur:+(x.dataset.dur||6)})));
  const lista=[];
  for(const [i,s] of slides.entries()){

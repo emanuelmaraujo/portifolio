@@ -24,7 +24,7 @@ h1 span{color:var(--laranja)}
 .dicas li span{color:var(--laranja);font-weight:700}
 .rodape{position:absolute;left:88px;right:88px;bottom:56px;display:flex;justify-content:space-between;font-size:24px;color:#8f897f}
 </style></head><body>
-<section class="slide" id="s1">
+<section class="slide" id="s1" data-dur="9">
   <div class="tag mono">GOLPE DE FIM DE ANO</div>
   <h1>Presente na portaria? <span>Desconfie da taxa.</span></h1>
   <div class="fone">
@@ -43,7 +43,7 @@ h1 span{color:var(--laranja)}
 <script>
 // estado em função do tempo t (s); ciclo de 9 s
 const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
-function setT(t){
+function setT(a,a2){const t=(a2===undefined)?a:a2;
   const $=id=>document.getElementById(id);
   // capa limpa em 0–1.2 s: título + tudo visível de forma estática? Não: capa = título e bolha já visíveis.
   const b=ease((t-0.2)/0.6);           // bolha entra

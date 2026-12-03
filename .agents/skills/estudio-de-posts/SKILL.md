@@ -17,7 +17,7 @@ Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecime
 4. **Sempre dentro dos pilares** (IA, cibersegurança, infra, dev/design, projetos), inclusive no leve: variar é mudar ângulo e formato, não sair do tema.
 5. **Atualidade ou fundamento forte**: prefira o que está em pauta agora ou aprendizados reais dos projetos recentes (`references/pautas.md`).
 6. **Fontes confiáveis e zero invenção**: confira origem e números em `apuracao.md`. Jamais invente métricas, experiências, depoimentos ou resultados.
-7. **Formato nasce da ideia e do canal**: escolha entre **peça estática editorial**, **comparação visual antes/depois**, **carrossel técnico (PDF no LinkedIn / JPG 4:5 no Instagram)**, **diagrama/infográfico**, **demo real de projeto/motion autoral** ou **vídeo rápido via `estudio.py`**. Carrosséis e peças de uma página saem **animados** (uma página: GIF no LinkedIn, MP4 no Instagram; regras em `references/identidade.md`), com movimento autoral e não slideshow.
+7. **Formato nasce da ideia e do canal**: escolha entre **peça estática editorial**, **comparação visual antes/depois**, **carrossel técnico animado (MP4 em sequência no LinkedIn / MP4 por slide no Instagram; nunca PDF)**, **diagrama/infográfico**, **demo real de projeto/motion autoral** ou **vídeo rápido via `estudio.py`**. Carrosséis e peças de uma página saem **animados** (uma página: GIF no LinkedIn, MP4 no Instagram; regras em `references/identidade.md`), com movimento autoral e não slideshow.
 8. **Adaptação LinkedIn vs. Instagram**: preserve fatos e identidade, mas adapte profundidade, legenda, ritmo e formato ao canal sempre que isso elevar o resultado (LinkedIn: profundidade técnica, discussão e link clicável; Instagram: impacto visual, leitura rápida no grid e link adaptado).
 
 ## Os dois pesos
@@ -51,7 +51,7 @@ Consulte `references/identidade.md` para as **famílias editoriais** e `config/s
   bash $SK/scripts/render.sh post.html . <slug> --revisao
   bash $SK/scripts/render.sh post.html . <slug>
   ```
-- **Nível 2 — Editorial autoral (carrosséis, peças estáticas, antes/depois visual-first e diagramas):** produza em HTML/CSS/SVG de alta direção artística (1080×1350 PNG/JPG ou PDF para LinkedIn) variando composição, hierarquia tipográfica, gráficos de dados e polaridade — **nunca** aprisione todos os slides no mesmo molde (`Instrument Serif` itálico + palavra laranja em card escuro/bege).
+- **Nível 2 — Editorial autoral (carrosséis, peças estáticas, antes/depois visual-first e diagramas):** produza em HTML/CSS/SVG de alta direção artística (1080×1350, renderizado animado com `scripts/animar.cjs`, que já aplica a logo) variando composição, hierarquia tipográfica, gráficos de dados e polaridade — **nunca** aprisione todos os slides no mesmo molde (`Instrument Serif` itálico + palavra laranja em card escuro/bege).
 - **Nível 3 — Demo ao vivo & motion autoral:** descubra primeiro o ambiente real (`tool-intelligence.md`), grave interações reais no navegador ou use motor de motion dedicado + áudio sincronizado medido via `ebur128` (`code-driven-motion-storytelling` + `video-delivery-qa`). **Jamais entregue slideshow silencioso de PNGs estáticos com fade linear como se fosse demo de motion.** Em vídeo/Reel publicado via Buffer, garanta quadro de capa limpo para `thumbnailOffset: 1000`.
 - **Inspeção visual obrigatória:** revise cada imagem/slide e — em vídeo — **múltiplos quadros intermediários e de transição** (não apenas folha de contato) em largura de celular (~360 px) antes de submeter para aprovação, distinguindo verificação automática, revisão visual do modelo e revisão humana.
 
@@ -59,7 +59,7 @@ Consulte `references/identidade.md` para as **famílias editoriais** e `config/s
 Envie a prévia visual (imagens/carrossel/GIF), as legendas (LinkedIn e Instagram), o peso, as fontes e a data/hora sugerida. Nada sai sem aprovação explícita.
 
 ### 5. Publicação
-Siga `references/publicacao.md`: mídia permanente em `public/midia/` (`emanuelaraujo.com.br/midia/…`), Buffer respeitando o tipo real da peça (vídeo/Reel, documento PDF no LinkedIn, carrossel JPG ou imagem estática), checagem de status e duplicatas após agendar.
+Siga `references/publicacao.md`: mídia permanente em `public/midia/` (`emanuelaraujo.com.br/midia/…`), Buffer respeitando o tipo real da peça (vídeo/Reel, GIF, carrossel de MP4/JPG ou imagem estática; sem PDF), checagem de status e duplicatas após agendar.
 
 ### 6. Histórico e aprendizado contínuo
 Registre cada post em `historico.md`:

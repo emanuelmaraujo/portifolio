@@ -42,7 +42,7 @@ create_post(channelId=<canais.instagram.id>, schedulingType="automatic", mode="c
             assets=[{"video": {"url": <mp4>, "metadata": {"title": <título>, "thumbnailOffset": 1000}}}])
 ```
 - A capa do Reel é um quadro do próprio vídeo escolhido por `thumbnailOffset` (ms); o Buffer não aceita imagem de capa separada para vídeo. Por isso todo vídeo abre com `capa_reel`.
-- Carrossel de documento no LinkedIn: `assets=[{"document": {"url": <pdf>, "title": ..., "thumbnailUrl": <capa>}}]`. Carrossel no Instagram: até 10 imagens JPG 1080×1350 com `altText`.
+- Carrossel no LinkedIn: um vídeo, `assets=[{"video": {"url": <sequencia.mp4>, "metadata": {"title": ...}}}]` (sem PDF). Carrossel no Instagram: até 10 MP4 por slide (`thumbnailOffset: 1000` no primeiro); se o Buffer recusar, JPG 1080×1350 com `altText`.
 - Execução automática (tarefa agendada): `saveToDraft: true` até a aprovação.
 - "Agora": `mode: "shareNow"`.
 
