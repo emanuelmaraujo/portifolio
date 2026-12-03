@@ -47,10 +47,12 @@ Legendas validadas com `checar_legenda.py` (todas OK): `legenda-01-filme.md`, `l
 
 - **Filme:**
   - H.264 High `yuv420p` 1080×1350, 30 fps, 38,4 s, 8,6 MB (CRF 20, SSIM 0,9968 contra os quadros-fonte).
-  - AAC 48 kHz estéreo 160 kbps; −14,0 LUFS integrado, pico −2,0 dBFS.
+  - AAC 48 kHz estéreo 160 kbps; −14,1 LUFS integrado, LRA 2,9 LU, pico real −1,9 dBFS, nenhuma amostra a ≥ −0,1 dBFS.
   - `ffmpeg -xerror` sem erros.
   - Capa segura no quadro 0: o título já está visível.
-- **Carrossel:** 7 páginas 1080×1350. Inter e IBM Plex Mono; Instrument Serif só na pergunta final. Nenhum elemento fora da área segura (checado no DOM). Corpo ≥ 30 px; fontes, eixos e notas ≥ 22 px em 1080.
+- **Carrossel:** 7 páginas 1080×1350. Inter; Instrument Serif só na pergunta final. Nenhum elemento fora da área segura (checado no DOM).
+  - Piso de texto: 33 px em 1080, que viram 11 px num celular de 360 px de largura (×1/3). É o mínimo de legenda do Apple HIG e do `label-small` do Material.
+  - Corpo e notas com 38 px (12,7 px no celular); lead com 41 px (13,7 px).
 - **Antes/depois:** 1080×1350 PNG, mesmas regras de tamanho.
 
 ## Revisão
@@ -60,7 +62,24 @@ Legendas validadas com `checar_legenda.py` (todas OK): `legenda-01-filme.md`, `l
   - Quadros intermediários e de transição do filme em 360 px de largura e em zoom 1:1. A sobreposição do subtítulo na abertura foi corrigida.
   - Espectrograma da trilha conferido contra os eventos; um silêncio digital de cerca de 0,5 s foi corrigido.
   - Slides e peça estática conferidos um a um.
-- **Pendente (humano):** audição da trilha sintetizada e aprovação final de cada peça.
+- **Revisão V5.1 (branch `feat/v5-1-review`):**
+  - **Trilha, auditoria objetiva.**
+    - Sem faixas de silêncio digital (nenhuma janela de 150 ms abaixo de −60 dBFS) e sem clipping.
+    - Os 14 eventos rotulados da captura têm onset a no máximo 18 ms do evento, menos de um quadro a 30 fps.
+    - Achado: uma batida do pulso do Pulso caía 42 ms antes do clique de "dark", que tem som próprio, e virava um flam que mascarava o evento.
+    - Correção em `fonte-filme/synth.py`: o pulso cede ±120 ms a cada evento da tela. Duas batidas saíram, a 42 ms de "dark" e a 108 ms de "sel1".
+    - O MP4 foi remontado só com o áudio novo. O stream de vídeo é idêntico bit a bit (mesmo MD5) e o arquivo segue com 8,6 MB.
+    - A mixagem é na prática mono (correlação L/R +1,00, perda de 0,0 dB ao somar em mono): segura em alto-falante de celular.
+  - **Legibilidade no celular.**
+    - Antes: com a peça a 360 px de largura, 75 de 125 textos do carrossel ficavam abaixo de 11 px (mínimo 8,7 px). Na peça antes/depois eram 20 de 26 (mínimo 7,3 px).
+    - Agora: 0 textos abaixo de 11 px nas 8 imagens, sem overflow.
+    - Slides, PDF e PNG refeitos. Folha de contato em escala de celular: `revisao-celular-360.png`, gerada localmente e fora do git, como os demais PNG de `conteudo/edicoes/` (regra do `.gitignore`).
+  - **Estatística.**
+    - Slide 3: o rótulo "faixa de ruído: ±9,2 pp" tratava a MDD como margem de erro simétrica. Agora diz "abaixo de 9,2 pp: ruído".
+    - Slide 3 e legenda 2: "não prova que skills pioram modelos" respondia a uma pergunta que o dado não levanta. Agora dizem que o resultado também não prova ausência de efeito, porque o estudo só detectaria, com 80% de chance, diferenças a partir de 9,2 pp. O intervalo de 95% (−1,9 a +11,1) segue citado: inclui o zero.
+    - Razões conferidas: custo 0,34/0,11 = 3,1×, tempo 63,1/29,3 = 2,15× e nota 91,4/86,8 = 1,05×.
+    - `checar_legenda.py` passa nas três legendas.
+- **Pendente (humano):** audição da trilha sintetizada (a auditoria acima é só objetiva), leitura das peças num celular real e aprovação final de cada peça.
 
 ## Reprodução
 

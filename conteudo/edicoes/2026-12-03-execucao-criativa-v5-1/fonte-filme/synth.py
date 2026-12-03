@@ -133,9 +133,11 @@ whoosh(17.2, 18.55, 2000, 320, 0.26, 0.2, -0.2)                           # hop 
 
 # Pulso: a soft pulse under operations; clicks, approval chime, dark flip, four-node flow
 bpm = 96
+# the pulse yields to on-screen events: a beat within 120 ms of one would flam against its own sound (QA: 'dark' was masked)
+key_events = [ev("pulso", l) for l in ["sel1", "sel2", "approve", "dark", "flow"]]
 for k in range(int((26.2 - 18.6) * bpm / 60)):
     tt = 18.6 + k * 60 / bpm
-    if tt < 26.2: thock(tt, 58, 0.16 if k % 4 else 0.22)
+    if tt < 26.2 and min(abs(tt - e) for e in key_events) > 0.12: thock(tt, 58, 0.16 if k % 4 else 0.22)
 for lab, pan in [("sel1", -0.3), ("sel2", -0.3)]: click(ev("pulso", lab), pan, 0.38)
 ta = ev("pulso", "approve"); click(ta, 0.0, 0.4); bell(ta + 0.05, 783.99, 1.4, 0.12); bell(ta + 0.16, 1046.5, 1.4, 0.1)
 td = ev("pulso", "dark"); click(td, -0.5, 0.35); thock(td + 0.03, 72, 0.4)
