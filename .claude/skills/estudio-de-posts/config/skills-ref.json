@@ -1,45 +1,62 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "central_library": {
     "repository": "https://github.com/emanuelmaraujo/skills",
     "default_branch": "main",
-    "tracked_evolution_branch": "feat/creative-excellence-v4",
-    "update_policy": "manual_review_via_pr_no_auto_pull"
+    "update_policy": "manual_review_via_pr_no_auto_pull",
+    "raw_url_template": "https://raw.githubusercontent.com/emanuelmaraujo/skills/{commit}/{rel_path}"
   },
+  "lock_file": "config/skills-lock.json",
+  "snapshot_dir": "biblioteca",
   "portable_resolution_order": [
     {
       "priority": 1,
-      "method": "env_var",
-      "var": "SKILLS_REPO_PATH",
-      "note": "Prefer explicit local checkout when configured on the active machine."
+      "method": "snapshot_validado",
+      "path": "biblioteca/",
+      "note": "Leitura sempre pelo snapshot no commit de config/skills-lock.json: `python3 scripts/sync_biblioteca.py resolver <nível|formato>` lista os arquivos."
     },
     {
       "priority": 2,
-      "method": "relative_sibling",
-      "path": "../skills",
-      "note": "Standard workspace sibling checkout without hardcoding OS/drive paths."
+      "method": "env_var",
+      "var": "SKILLS_REPO_PATH",
+      "note": "Checkout local usado para travar um commit novo (`travar`) ou recuperar o snapshot no commit travado."
     },
     {
       "priority": 3,
-      "method": "github_readonly",
-      "url_template": "https://raw.githubusercontent.com/emanuelmaraujo/skills/{branch}/{rel_path}",
-      "note": "Read-only fallback when local clone is absent and network is available."
+      "method": "relative_sibling",
+      "path": "../skills",
+      "note": "Mesmo papel do item 2, sem caminho fixo de máquina."
     },
     {
       "priority": 4,
-      "method": "offline_local_fallback",
-      "note": "Continue with local estudio-de-posts guidance and disclose explicitly that central skills were unavailable offline."
+      "method": "github_readonly_pinned",
+      "note": "`resolver --rede` recupera do GitHub somente no commit travado, conferindo o hash."
+    },
+    {
+      "priority": 5,
+      "method": "declarar_indisponivel",
+      "note": "Sem nenhuma fonte, o resolver sai com código 2 e a entrega declara quais referências centrais não foram aplicadas."
     }
   ],
   "production_tiers": {
     "rapido_diario": {
       "when": "Cadência diária leve ou aviso rápido com tempo restrito.",
-      "tools": ["estudio.py", "cenas.py", "checar_legenda.py"],
-      "central_skills": ["social-content-production", "visual-delivery-qa"]
+      "tools": [
+        "estudio.py",
+        "cenas.py",
+        "checar_legenda.py"
+      ],
+      "central_skills": [
+        "social-content-production",
+        "visual-delivery-qa"
+      ]
     },
     "editorial_autoral": {
       "when": "Carrosséis técnicos, peças estáticas, comparações antes/depois reais e diagramas de arquitetura.",
-      "tools": ["HTML/CSS/SVG + Playwright Chromium", "PIL PDF export"],
+      "tools": [
+        "HTML/CSS/SVG + Playwright Chromium",
+        "PIL PDF export"
+      ],
       "central_skills": [
         "social-content-production",
         "graphic-design-production",
@@ -49,7 +66,12 @@
     },
     "motion_avancado_ao_vivo": {
       "when": "Lançamentos, demos de software/UI, motion branding e vídeos de alto impacto percebido.",
-      "tools": ["Live Chromium capture", "FFmpeg + ebur128 + loudnorm", "Audio synthesis/mix", "HyperFrames ou Remotion (somente com autorização explícita)"],
+      "tools": [
+        "Live Chromium capture",
+        "FFmpeg + ebur128 + loudnorm",
+        "Audio synthesis/mix",
+        "HyperFrames ou Remotion (somente com autorização explícita)"
+      ],
       "tool_licensing_note": "Remotion usa licença source-available / empresarial (não OSI open source); confirmar licença e pedir autorização explícita antes de instalar qualquer motor ausente.",
       "central_skills": [
         "code-driven-motion-storytelling",

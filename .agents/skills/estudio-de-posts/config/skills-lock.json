@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "repositorio": "https://github.com/emanuelmaraujo/skills",
+  "ref": "origin/main",
+  "aprovado": true,
+  "commit": "e686ffbf1f813b4d0d1a170972679364410e8710",
+  "commit_data": "2026-12-02",
+  "travado_em": "2026-12-03",
+  "arquivos": {
+    "skills/agent-skill-quality-engineer/references/tool-intelligence.md": "5b5a8166dec943a067b98a7a67f525d63cd67f574dd762065eee609eb7cd2001",
+    "skills/brand-identity-system/references/identity-architecture.md": "9c546b1fa964d059932a71aa809719fb1e68bc69b2f78ca42de868ae7cc9dcbe",
+    "skills/code-driven-motion-storytelling/SKILL.md": "b57e3ed5822356a8b163ce947e9ac49bbb58808cbee660ceb4a64b28efe720fb",
+    "skills/code-driven-motion-storytelling/references/motion-craft.md": "89e51b611457d925c85d858a6a85681c7e7df8ba79ba53cf6139077ee9bca344",
+    "skills/code-driven-motion-storytelling/references/production-workflow.md": "3815e10c85327af91848cd16fd15fc76e7436e69ac3693b85a9e90f9ae88a0d5",
+    "skills/editorial-diagram-design/SKILL.md": "2e098089592f44fe0aa90317a6d1e71c704ccace474a344dd01b5c974edaa65d",
+    "skills/graphic-design-production/SKILL.md": "d5d5a4673a65967cafb69f097031235466ef66e94c6398adb7fe880ca6d30001",
+    "skills/launch-and-adoption-planning/SKILL.md": "308b88d3a0d7ae8b99d7297c73d7e35e09c721caa1adc6a7fb6d8e423792ddf1",
+    "skills/logo-design/references/critique-and-redesign.md": "d022b86c529c8894b17e3392892159aeb86e2f50618b9ec6f008352c925a0755",
+    "skills/social-content-production/SKILL.md": "4fd44b51a6b918f7aa60705e06b463f4d3bcfec768a6fd2afcffb7bb4db99396",
+    "skills/video-delivery-qa/SKILL.md": "72469fb9c028901ab55d41434b26f6ad4e9362eae93c4aeb4980cf321cfa2c35",
+    "skills/video-delivery-qa/references/media-acceptance.md": "a83369df95f08fa0a6567f7d0cc193b76dafb0d65f14aaa3648aa9f54391143c",
+    "skills/visual-delivery-qa/SKILL.md": "d837fc72c7eccd98bec91f9fc16281e61c2958c41e678d2b7b0938ef90cf4e66"
+  }
+}

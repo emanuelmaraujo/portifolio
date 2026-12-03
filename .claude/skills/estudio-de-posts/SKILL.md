@@ -7,7 +7,10 @@ description: Estúdio editorial e de publicação do Emanuel Araújo para Linked
 
 Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecimento técnico de verdade e resultados reais de projetos**, sem foco em gestão. Identidade aprovada, voz, horários, canais e projetos próprios ficam em `config/perfil.json` (leia no início).
 
-> **Separação de responsabilidades e integração real:** esta skill concentra o que é **específico do Emanuel** (identidade, voz, pilares, formatos adequados ao perfil, aprovação, Buffer, hospedagem e histórico). Para direção de arte avançada, carrosséis, diagramas, motion autoral, design gráfico ou lançamento open source, **consulte `config/skills-ref.json`**, resolva a biblioteca central de forma portável (`SKILLS_REPO_PATH` → `../skills` → GitHub somente leitura → fallback offline explícito) e leia efetivamente o `SKILL.md` e as `references/` mapeadas para o formato escolhido — nunca cite uma skill sem aplicá-la e nunca duplique regras genéricas aqui.
+> **Separação de responsabilidades e integração real:** esta skill concentra o que é **específico do Emanuel** (identidade, voz, pilares, formatos adequados ao perfil, aprovação, Buffer, hospedagem e histórico). O ofício genérico (direção de arte, carrosséis, diagramas, motion, design gráfico, lançamento) vem da biblioteca central **travada em um commit revisado**:
+> - `python3 scripts/sync_biblioteca.py resolver <nível|formato>` lista os `SKILL.md` e `references/` do snapshot validado (`biblioteca/`, commit em `config/skills-lock.json`). Leia esses arquivos antes de produzir e nunca cite uma skill sem aplicá-la.
+> - `status` mostra se a main da biblioteca avançou e o que mudou nos arquivos usados aqui; `travar` adota a main nova só depois de revisão; `verificar` confere a integridade.
+> - Snapshot corrompido: o resolver recupera do git local (`SKILLS_REPO_PATH` → `../skills`) ou, com `--rede`, do GitHub no mesmo commit. Sem fonte, sai com código 2 e a entrega declara o que não foi aplicado. Regras genéricas nunca são duplicadas aqui.
 
 ## Regras de base
 
@@ -43,7 +46,7 @@ python3 $SK/scripts/novo_post.py <pasta-de-edicoes> "<título>" --peso aprofunda
 Registre dados e links reais em `apuracao.md`. Escreva `roteiro.md` e `legenda.md` (adaptando versão LinkedIn e Instagram quando útil) seguindo `references/editorial.md`, e valide com `python3 $SK/scripts/checar_legenda.py <edicao>/legenda.md`.
 
 ### 3. Produção visual (3 níveis conforme a ambição da peça)
-Consulte `references/identidade.md` para as **famílias editoriais** e `config/skills-ref.json` para os **3 níveis de produção** e o mapeamento de skills centrais:
+Consulte `references/identidade.md` para as **famílias editoriais** e `config/skills-ref.json` para os **3 níveis de produção** e o mapeamento de skills centrais (o `resolver` aceita o nome do nível ou do formato):
 - **Nível 1 — Rápido diário (`cenas.py` / `estudio.py`):** use apenas quando a prioridade for cadência diária padronizada em vídeo curto:
   ```bash
   cd <edicao> && python3 cenas.py

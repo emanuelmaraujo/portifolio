@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0e0e0e; --ink:#f3eee6; --hot:#ff5a1f; --mute:#a8a29a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1080px; height:1350px; background:var(--bg); overflow:hidden; }
+  #stage { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg);
+    font-family:Inter, system-ui, sans-serif; color:var(--ink); font-feature-settings:"ss01","cv11"; }
+  #world { position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
+  .win { position:absolute; border-radius:14px; overflow:hidden; background:#16171a;
+    box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.07); }
+  .win img { position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
+  .win .dim { position:absolute; inset:0; background:#0e0e0e; opacity:0; }
+  #route { position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+  #hud { position:absolute; inset:0; pointer-events:none; }
+  .scrim { position:absolute; left:0; right:0; }
+  #scrimHook { top:0; height:600px; background:linear-gradient(to bottom, rgba(14,14,14,.95) 0, rgba(14,14,14,.95) 395px, rgba(14,14,14,0) 600px); opacity:0; }
+  #scrimTop { top:0; height:560px; background:radial-gradient(130% 100% at 30% 0%, rgba(14,14,14,.97) 46%, rgba(14,14,14,0) 82%); }
+  #scrimBot { bottom:0; height:460px; background:radial-gradient(130% 100% at 30% 100%, rgba(14,14,14,.94) 34%, rgba(14,14,14,0) 76%); }
+  .line { display:block; overflow:hidden; padding-bottom:.08em; }
+  .line > span { display:inline-block; will-change:transform; }
+  #title { position:absolute; left:64px; top:64px; width:952px; font-weight:700; font-size:92px; line-height:.98; letter-spacing:-.035em; }
+  #title .sub { font-weight:500; font-size:44px; letter-spacing:-.015em; color:var(--mute); margin-top:22px; line-height:1.1; }
+  #title .sub b { color:var(--ink); font-weight:600; }
+  .tag { position:absolute; left:64px; bottom:226px; display:flex; align-items:baseline; gap:18px; white-space:nowrap; }
+  .tag .n { font-weight:800; font-size:50px; letter-spacing:-.03em; }
+  .tag .k { font-weight:500; font-size:30px; color:var(--mute); letter-spacing:-.005em; }
+  .tag .proto { font-family:"IBM Plex Mono", monospace; font-size:24px; color:var(--hot); }
+  .cap { position:absolute; left:64px; bottom:76px; width:952px; white-space:nowrap; font-weight:600; font-size:64px; line-height:1.04; letter-spacing:-.03em; }
+  .cap em { font-style:normal; color:var(--hot); }
+  #gain { position:absolute; left:64px; bottom:70px; width:952px; display:flex; align-items:flex-end; justify-content:space-between; }
+  #gain .lbl { font-weight:600; font-size:46px; line-height:1.08; letter-spacing:-.025em; max-width:470px; }
+  #gain .num { font-weight:800; font-size:168px; line-height:.8; letter-spacing:-.05em; font-variant-numeric:tabular-nums; color:var(--hot); }
+  #gain .num small { font-size:64px; font-weight:700; letter-spacing:-.02em; color:var(--ink); margin-left:10px; }
+  .lens { position:absolute; overflow:hidden; border-radius:18px; background:#121418;
+    box-shadow:0 50px 110px rgba(0,0,0,.6), 0 0 0 1.5px rgba(255,90,31,.55); }
+  .lens img { position:absolute; left:0; top:0; transform-origin:0 0; }
+  .lens .lt { position:absolute; left:20px; top:16px; font-family:"IBM Plex Mono", monospace; font-size:22px; color:var(--mute); }
+  .lens .lt i { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--hot); margin-right:10px; vertical-align:1px; }
+  #end { position:absolute; left:0; top:0; }
+  #end .url { position:absolute; white-space:nowrap; font-weight:700; font-size:58px; letter-spacing:-.035em; }
+  #end .url span { color:var(--mute); font-weight:500; }
+  #end .what { position:absolute; white-space:nowrap; font-weight:500; font-size:38px; letter-spacing:-.015em; color:var(--ink); }
+  #end .fine { position:absolute; white-space:nowrap; font-family:"IBM Plex Mono", monospace; font-size:27px; color:var(--mute); }
+  #grain { position:absolute; inset:0; opacity:.07; mix-blend-mode:overlay; pointer-events:none; }
+</style></head>
+<body><div id="stage">
+  <div id="world">
+    <div class="win" id="w1"><img><div class="dim"></div></div>
+    <div class="win" id="w2"><img><div class="dim"></div></div>
+    <div class="win" id="w3"><img><div class="dim"></div></div>
+    <div class="win" id="w4" style="border-radius:40px"><img><div class="dim"></div></div>
+    <svg id="route" width="2000" height="3800" viewBox="0 0 2000 3800">
+      <path id="routeGlow" fill="none" stroke="#ff5a1f" stroke-opacity=".28" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <path id="routePath" fill="none" stroke="#ff5a1f" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <circle id="comet" r="9" fill="#fff" />
+      <g id="mark"></g>
+    </svg>
+    <div id="end">
+      <div class="url" id="eUrl">github.com/<span>emanuelmaraujo/</span>skills</div>
+      <div class="what" id="eWhat">Skills, código e estes três protótipos são abertos.</div>
+      <div class="fine" id="eFine">SONDA, MARÉ e Pulso: protótipos de laboratório, marcas fictícias.</div>
+    </div>
+  </div>
+  <div id="hud">
+    <div class="scrim" id="scrimTop"></div><div class="scrim" id="scrimHook"></div><div class="scrim" id="scrimBot"></div>
+    <div class="lens" id="lens"><img><div class="lt"><i></i>forma de onda · ao vivo</div></div>
+    <div id="title">
+      <span class="line"><span>Três protótipos,</span></span>
+      <span class="line"><span>rodando de verdade.</span></span>
+      <div class="sub"><span class="line"><span>Feitos com uma biblioteca aberta</span></span><span class="line"><span>de <b>Agent Skills</b>.</span></span></div>
+    </div>
+    <div class="tag" id="tag1"><span class="line"><span class="n">SONDA M1</span></span><span class="line"><span class="k">landing de produto</span></span><span class="line"><span class="proto">protótipo</span></span></div>
+    <div class="tag" id="tag2"><span class="line"><span class="n">MARÉ</span></span><span class="line"><span class="k">identidade editorial</span></span><span class="line"><span class="proto">marca fictícia</span></span></div>
+    <div class="tag" id="tag3"><span class="line"><span class="n">Pulso</span></span><span class="line"><span class="k">painel operacional · React</span></span><span class="line"><span class="proto">protótipo</span></span></div>
+    <div class="cap" id="c1"><span class="line"><span>A cena acústica muda</span></span><span class="line"><span>a onda <em>em tempo real.</em></span></span></div>
+    <div id="gain"><div class="lbl"><span class="line"><span>Ganho no dial lateral,</span></span><span class="line"><span>amplitude na tela.</span></span></div><div class="num"><span class="line"><span id="gainNum">+24<small>dB</small></span></span></div></div>
+    <div class="cap" id="c2"><span class="line"><span id="c2a">O espaço entre as letras</span></span><span class="line"><span id="c2b">é a maré.</span></span></div>
+    <div class="cap" id="c2c"><span class="line"><span>…e encaixa no kerning</span></span><span class="line"><span>do <em>master aprovado.</em></span></span></div>
+    <div class="cap" id="c3"><span class="line"><span>Seleção em lote,</span></span><span class="line"><span>aprovação <em>num clique.</em></span></span></div>
+    <div class="cap" id="c4"><span class="line"><span>Tema escuro calibrado.</span></span></div>
+    <div class="cap" id="c5"><span class="line"><span>Fluxo e latência</span></span><span class="line"><span>por etapa.</span></span></div>
+    <div class="cap" id="c6" style="bottom:64px"><span class="line"><span>No celular: cartões de toque</span></span><span class="line"><span>e painel inferior.</span></span></div>
+  </div>
+  <svg id="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script>
+const FPS = 30, W = 1080, H = 1350;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = {
+  lin: k => k,
+  expoOut: k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k),
+  expoInOut: k => k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2,
+  p3In: k => k * k * k,
+  p4Out: k => 1 - Math.pow(1 - k, 4),
+  p2InOut: k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2,
+  p3InOut: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+};
+const prog = (t, a, b, e = E.lin) => e(clamp((t - a) / (b - a)));
+
+// ---------- board: four live windows (board units = CSS px of the captured pages) ----------
+const WIN = {
+  w1: { x: 0, y: 0, w: 1244, h: 412, clip: 'sonda', off: 0 },
+  w2: { x: 400, y: 640, w: 1203, h: 465, iw: 1244, ih: 694, ix: -20, iy: -20, clip: 'mare', off: 10.8 },
+  w3: { x: 510, y: 1900, w: 1280, h: 800, clip: 'pulso', off: 18.05 },
+  w4: { x: 0, y: 1880, w: 390, h: 844, clip: 'pulsom', off: 27.0 },
+};
+let META = {};
+for (const [id, w] of Object.entries(WIN)) {
+  const el = document.getElementById(id);
+  Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px' });
+  w.el = el; w.img = el.querySelector('img'); w.dim = el.querySelector('.dim');
+  Object.assign(w.img.style, { width: (w.iw || w.w) + 'px', height: (w.ih || w.h) + 'px', left: (w.ix || 0) + 'px', top: (w.iy || 0) + 'px' });
+}
+const clipFrame = (w, t) => {
+  const m = META[w.clip]; const f = Math.round((t - w.off) * FPS);
+  return clamp(f, 0, m.frames - 1);
+};
+const src = (clip, f) => `cap/${clip}/${String(f).padStart(4, '0')}.jpg`;
+
+// ---------- camera keyframes: [t, cx, cy, zoom, easeToNext, hopDip] ----------
+const CAM = [
+  [0.0, 261, 150, 2.2, 'lin'],
+  [1.3, 262, 152, 2.32, 'expoInOut'],
+  [2.8, 850, 725, 0.335, 'lin'],
+  [3.9, 850, 725, 0.335, 'expoInOut'],
+  [5.0, 622, -18, 0.84, 'lin'],
+  [10.0, 622, -18, 0.84, 'p3InOut', 0.55],
+  [11.3, 1001, 1073, 0.87, 'lin'],
+  [14.25, 1001, 1073, 0.87, 'expoOut'],
+  [15.9, 1002, 1099, 1.3, 'lin'],
+  [17.2, 1002, 1099, 1.3, 'p3InOut', 0.6],
+  [18.5, 1082, 2456, 1.25, 'lin'],
+  [21.75, 1082, 2456, 1.25, 'expoInOut'],
+  [22.7, 1150, 2437, 0.84, 'lin'],
+  [24.45, 1150, 2437, 0.84, 'expoInOut'],
+  [25.3, 1110, 2413, 1.02, 'lin'],
+  [26.25, 1110, 2413, 1.02, 'p3InOut', 0.35],
+  [27.35, 195, 2418, 1.18, 'lin'],
+  [31.15, 195, 2418, 1.18, 'expoInOut'],
+  [32.4, 850, 1362, 0.42, 'lin'],
+  [32.95, 850, 1362, 0.42, 'expoInOut'],
+  [34.35, 895, 3235, 1.0, 'lin'],
+  [99, 895, 3235, 1.0, 'lin'],
+];
+function camera(t) {
+  let i = 0; while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++;
+  const a = CAM[i], b = CAM[i + 1];
+  const k = E[a[4]](clamp((t - a[0]) / (b[0] - a[0])));
+  let lz = lerp(Math.log(a[3]), Math.log(b[3]), k);
+  if (a[5]) lz -= a[5] * Math.sin(Math.PI * k);           // crane hop: rise, travel, descend
+  return { cx: lerp(a[1], b[1], k), cy: lerp(a[2], b[2], k), z: Math.exp(lz) };
+}
+const toScreen = (c, bx, by) => ({ x: (bx - c.cx) * c.z + W / 2, y: (by - c.cy) * c.z + H / 2 });
+
+// ---------- the route: one line that changes nature (sound -> tide -> data -> signature) ----------
+const R = [[41, 168], [-90, 168], [-90, 1064], [1700, 1064], [1700, 1860], [450, 1860], [450, 2302], [390, 2302]];
+const RE = [[195, 2724], [195, 3231], [756, 3231]];
+function polyLen(P) { let L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return L; }
+const RL = polyLen(R), REL = polyLen(RE);
+function at(P, L, s) {
+  s = clamp(s, 0, L[L.length - 1]); let i = 1; while (i < L.length - 1 && L[i] < s) i++;
+  const k = (s - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]);
+  const x = lerp(P[i - 1][0], P[i][0], k), y = lerp(P[i - 1][1], P[i][1], k);
+  const dx = P[i][0] - P[i - 1][0], dy = P[i][1] - P[i - 1][1], n = Math.hypot(dx, dy) || 1;
+  return { x, y, nx: -dy / n, ny: dx / n, seg: i - 1 };
+}
+const WAVE_END = RL[2];                     // the waveform run ends where the line turns down
+function routeD(s0, s1, t) {
+  let d = ''; const step = 6;
+  for (let s = s0; s <= s1 + step; s += step) {
+    const ss = Math.min(s, s1); const p = at(R, RL, ss);
+    let off = 0;
+    if (ss < WAVE_END) {                      // sound: decaying stereo-like wave
+      const u = ss / WAVE_END, amp = 46 * Math.pow(1 - u, 1.6) * (0.55 + 0.45 * Math.sin(u * 9 + t * 2));
+      off = amp * (Math.sin(ss * 0.045 - t * 6.5) * 0.75 + Math.sin(ss * 0.11 + t * 9) * 0.25);
+    } else if (p.seg === 2) {                 // tide: long, slow swell along the horizon
+      const u = (ss - RL[2]) / (RL[3] - RL[2]);
+      off = 5 * Math.sin(u * Math.PI) * Math.sin(ss * 0.008 - t * 1.6);
+    }
+    d += (d ? 'L' : 'M') + (p.x + p.nx * off).toFixed(1) + ' ' + (p.y + p.ny * off).toFixed(1);
+    if (ss >= s1) break;
+  }
+  return d;
+}
+
+// ---------- the signature: stepped A from config/perfil.json ----------
+const MK = { x: 716, y: 2940, s: 3.58 };
+const markEl = document.getElementById('mark');
+markEl.innerHTML = `
+  <g id="mDiag"><polygon points="48.5,10 88.5,87.5 67.5,87.5 38.5,29" fill="#f3eee6"/></g>
+  <g id="mS1"><polygon points="35,36 42.5,51 27.5,51" fill="#ff5a1f"/></g>
+  <g id="mS2"><polygon points="23.3,56.7 45.8,56.7 51.7,69 18,69" fill="#ff5a1f"/></g>
+  <g id="mS3"><polygon points="14.2,75 35.8,75 29.2,87.5 8.3,87.5" fill="#ff5a1f"/></g>`;
+markEl.setAttribute('transform', `translate(${MK.x} ${MK.y}) scale(${MK.s})`);
+const endEls = { url: document.getElementById('eUrl'), what: document.getElementById('eWhat'), fine: document.getElementById('eFine') };
+Object.assign(endEls.url.style, { left: '0px', top: '3350px' });
+Object.assign(endEls.what.style, { left: '0px', top: '3438px' });
+Object.assign(endEls.fine.style, { left: '0px', top: '3506px' });
+
+// ---------- typography helpers ----------
+function reveal(el, t, tin, tout, opt = {}) {
+  const lines = el.querySelectorAll('.line > span');
+  const vis = t >= tin - 0.01 && t <= tout + 0.5;
+  el.style.visibility = vis ? 'visible' : 'hidden';
+  if (!vis) return;
+  lines.forEach((s, i) => {
+    const a = tin + i * (opt.stagger ?? 0.085);
+    const kin = prog(t, a, a + (opt.dur ?? 0.75), E.expoOut);
+    const kout = prog(t, tout + i * 0.04, tout + i * 0.04 + 0.34, E.p3In);
+    const y = (1 - kin) * 108 - kout * 108;
+    s.style.transform = `translateY(${y}%)`;
+  });
+}
+const $ = id => document.getElementById(id);
+const route = $('routePath'), glow = $('routeGlow'), comet = $('comet');
+const lens = $('lens'), lensImg = lens.querySelector('img');
+lensImg.style.width = WIN.w1.w + 'px'; lensImg.style.height = WIN.w1.h + 'px';
+
+// ---------- the frame ----------
+async function renderFrame(f) {
+  const t = f / FPS;
+  const c = camera(t);
+  $('world').style.transform = `translate(${W / 2 - c.cx * c.z}px, ${H / 2 - c.cy * c.z}px) scale(${c.z})`;
+  const loads = [];
+  for (const w of Object.values(WIN)) {
+    const s = src(w.clip, clipFrame(w, t));
+    if (w.img.getAttribute('src') !== s) { w.img.setAttribute('src', s); loads.push(w.img.decode().catch(() => {})); }
+  }
+  // focus: windows we are not visiting recede a touch
+  const focus = t < 3.9 ? null : t < 10.6 ? 'w1' : t < 17.8 ? 'w2' : t < 26.8 ? 'w3' : t < 31.6 ? 'w4' : null;
+  const endDim = prog(t, 33.0, 34.2, E.p2InOut);
+  for (const [id, w] of Object.entries(WIN)) {
+    const target = focus && focus !== id ? 0.62 : 0;
+    w._d = w._d === undefined ? target : lerp(w._d, target, 0.12);
+    w.dim.style.opacity = Math.max(w._d, endDim * 0.72).toFixed(3);
+  }
+
+  // route drawing
+  const head = RL[RL.length - 1] * prog(t, 1.55, 3.35, E.p3InOut);
+    route.setAttribute('d', head > 1 ? routeD(0, head, t) : '');
+  glow.setAttribute('d', route.getAttribute('d'));
+  const z = c.z;
+  route.setAttribute('stroke-width', (3.4 * clamp(z / 0.6, 0.9, 1.5)).toFixed(2));
+  glow.setAttribute('stroke-width', (12 * clamp(z / 0.6, 0.9, 1.5)).toFixed(2));
+  route.style.opacity = glow.style.opacity = (1 - prog(t, 34.8, 35.6)).toFixed(3);
+  // comet carries each transition along the route
+  const hops = [[10.0, 11.3, 0, RL[2] + 1091], [17.2, 18.5, RL[2] + 1091, RL[4] + 618], [26.25, 27.35, RL[4] + 618, RL[7]]];
+  let cs = null;
+  for (const [a, b, s0, s1] of hops) if (t >= a && t <= b) cs = lerp(s0, s1, prog(t, a, b, E.p3InOut));
+  if (cs !== null) { const p = at(R, RL, cs); comet.setAttribute('cx', p.x); comet.setAttribute('cy', p.y); comet.setAttribute('r', (10 / z).toFixed(1)); comet.style.opacity = 1; }
+  else comet.style.opacity = 0;
+
+  // ending: the line pours into the stepped A
+  let ed = '';
+  const eh = REL[REL.length - 1] * prog(t, 33.1, 34.55, E.p3InOut);
+  const et = REL[REL.length - 1] * prog(t, 34.65, 35.35, E.p3In);
+  if (eh > 1 && et < eh - 1) { for (let s = et; s <= eh; s += 8) { const p = at(RE, REL, Math.min(s, eh)); ed += (ed ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); } const p = at(RE, REL, eh); ed += 'L' + p.x + ' ' + p.y; }
+  $('routeGlow').dataset.end = ed;
+  if (ed) { route.setAttribute('d', (route.getAttribute('d') || '') + ed); glow.setAttribute('d', route.getAttribute('d')); route.style.opacity = glow.style.opacity = 1; }
+  const steps = [['mS3', 34.45], ['mS2', 34.58], ['mS1', 34.7]];
+  for (const [id, a] of steps) {
+    const k = prog(t, a, a + 0.55, E.expoOut);
+    $(id).setAttribute('transform', `translate(${(1 - k) * 14} 0) scale(${k} 1)`);
+    $(id).style.transformOrigin = 'center'; $(id).style.opacity = k > 0 ? 1 : 0;
+  }
+  const kd = prog(t, 34.75, 35.55, E.expoOut);
+  $('mDiag').setAttribute('transform', `translate(${(1 - kd) * 10} ${-(1 - kd) * 22})`);
+  $('mDiag').style.opacity = kd;
+  const center = el => (895 - el.offsetWidth / 2) + 'px';
+  for (const [k, el] of Object.entries(endEls)) el.style.left = center(el);
+  const ek = (a) => prog(t, a, a + 0.8, E.expoOut);
+  endEls.url.style.transform = `translateY(${(1 - ek(35.1)) * 40}px)`; endEls.url.style.opacity = ek(35.1);
+  endEls.what.style.transform = `translateY(${(1 - ek(35.35)) * 30}px)`; endEls.what.style.opacity = ek(35.35);
+  endEls.fine.style.opacity = ek(35.6);
+
+  // HUD typography
+  $('scrimHook').style.opacity = prog(t, 1.1, 1.45) * (1 - prog(t, 3.45, 3.85));
+  $('scrimTop').style.opacity = (t < 4.0 ? 1 : 0.7) * (1 - prog(t, 33.0, 33.8));
+  $('scrimBot').style.opacity = (t < 3.9 ? 0.25 : 1) * (1 - prog(t, 31.4, 32.2));
+  reveal($('title'), t, -2, 3.62);
+  reveal($('tag1'), t, 4.75, 9.95, { stagger: 0.07 });
+  reveal($('tag2'), t, 11.25, 17.05, { stagger: 0.07 });
+  reveal($('tag3'), t, 18.45, 31.0, { stagger: 0.07 });
+  reveal($('c1'), t, 5.85, 7.25);
+  reveal($('gain'), t, 7.3, 9.9, { stagger: 0.06 });
+  reveal($('c2'), t, 11.55, 15.45);
+  reveal($('c2c'), t, 15.75, 17.0);
+  reveal($('c3'), t, 19.0, 21.85);
+  reveal($('c4'), t, 22.95, 24.25);
+  reveal($('c5'), t, 24.55, 26.1);
+  reveal($('c6'), t, 27.6, 31.0);
+
+  // data-driven type: real gain readout and real tide tension from the captures
+  const sP = META.sonda.probe[clipFrame(WIN.w1, t)];
+  $('gainNum').innerHTML = `+${sP.gain}<small>dB</small>`;
+  const mP = META.mare.probe[clipFrame(WIN.w2, t)] / 100;          // 1 = locked, 0 = receded
+  const spread = 1 - E.expoOut(mP);
+  $('c2').style.letterSpacing = (-0.03 + spread * 0.15).toFixed(3) + 'em';
+  $('c2').style.transform = `skewX(${(-spread * 7).toFixed(2)}deg)`;
+
+  // lens: lifts the live waveform out of the panel (cause -> effect), then sinks back
+  const lUp = prog(t, 5.0, 5.95, E.expoOut), lDn = prog(t, 9.6, 10.2, E.p3In);
+  const lk = lUp * (1 - lDn);
+  if (lk > 0.001) {
+    const crop = { x: 41 - 6, y: 82 - 6, w: 440 + 12, h: 240 + 12 };
+    const a = toScreen(c, WIN.w1.x + crop.x, WIN.w1.y + crop.y);
+    const from = { x: a.x, y: a.y, w: crop.w * c.z, h: crop.h * c.z };
+    const to = { x: 60, y: 112, w: 960, h: 960 * crop.h / crop.w };
+    const r = { x: lerp(from.x, to.x, lk), y: lerp(from.y, to.y, lk), w: lerp(from.w, to.w, lk), h: lerp(from.h, to.h, lk) };
+    Object.assign(lens.style, { display: 'block', left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+    const s = r.w / crop.w;
+    lensImg.style.transform = `translate(${-crop.x * s}px, ${-crop.y * s}px) scale(${s})`;
+    const ls = WIN.w1.img.getAttribute('src');
+    if (lensImg.getAttribute('src') !== ls) { lensImg.setAttribute('src', ls); loads.push(lensImg.decode().catch(() => {})); }
+    lens.querySelector('.lt').style.opacity = prog(t, 5.6, 6.0);
+  } else lens.style.display = 'none';
+
+  await Promise.all(loads);
+  return t;
+}
+window.__ready = (async () => {
+  for (const k of ['sonda', 'mare', 'pulso', 'pulsom']) META[k] = await (await fetch(`cap/${k}/meta.json`)).json();
+  await document.fonts.ready;
+  window.renderFrame = renderFrame;
+  return true;
+})();
+</script>
+</body></html>
