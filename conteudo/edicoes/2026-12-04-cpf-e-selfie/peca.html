@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--carvao:#0e0e0e;--papel:#ece6dc;--papel2:#f3eee6;--laranja:#ff5a1f;--laranja-esc:#c93e0c;--cinza:#6f6a62}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#444;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--papel2);color:var(--carvao)}
+.mono{font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace}
+.tag{position:absolute;left:88px;top:88px;font-size:26px;letter-spacing:.04em;color:var(--laranja-esc)}
+h1{position:absolute;left:88px;right:170px;top:146px;font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:.97}
+h1 span{color:var(--laranja-esc)}
+.ctx{position:absolute;left:88px;right:88px;top:345px;font-size:32px;line-height:1.3}
+.fluxo{position:absolute;left:88px;right:88px;top:455px;display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:center}
+.passo{background:var(--carvao);color:var(--papel);border-radius:8px;padding:26px 22px;text-align:center;height:210px;display:flex;flex-direction:column;justify-content:center}
+.passo .k{font-size:22px;color:#a39d93;letter-spacing:.06em}
+.passo b{display:block;font-size:46px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
+.passo.alvo{background:var(--laranja);color:var(--carvao)}.passo.alvo .k{color:#4a1c08}
+.seta{text-align:center;font-size:44px;color:var(--laranja-esc);font-weight:800}
+.risco{position:absolute;left:88px;right:88px;top:705px;font-size:34px;line-height:1.28;font-weight:700}
+.risco em{font-style:normal;color:var(--laranja-esc)}
+.dicas{position:absolute;left:88px;right:88px;top:860px;list-style:none;border-top:3px solid var(--carvao)}
+.dicas li{display:grid;grid-template-columns:64px 1fr;padding:20px 0;border-bottom:2px solid #d8d1c5;font-size:33px;line-height:1.25}
+.dicas li span{color:var(--laranja-esc);font-weight:700}
+.rodape{position:absolute;left:88px;right:88px;bottom:52px;display:flex;justify-content:space-between;font-size:22px;color:var(--cinza)}
+</style></head><body>
+<section class="slide" id="s1" data-dur="11">
+  <div class="tag mono">GOLPE NO WHATSAPP · EXPERIÊNCIA PRÓPRIA</div>
+  <h1>Pediram CPF e selfie por um link? <span>Pare aí.</span></h1>
+  <p class="ctx" data-in="0.6" data-fx="fade">Recebi um falso “último aviso de protesto”. Num teste, segui o link:</p>
+  <div class="fluxo">
+    <div class="passo" data-in="1.2" data-fx="up"><span class="k mono">PASSO 1</span><b>Link</b></div>
+    <div class="seta" data-in="1.6" data-fx="fade">→</div>
+    <div class="passo" data-in="1.8" data-fx="up"><span class="k mono">PASSO 2</span><b>CPF</b></div>
+    <div class="seta" data-in="2.2" data-fx="fade">→</div>
+    <div class="passo alvo" data-in="2.4" data-fx="up"><span class="k mono">PASSO 3</span><b>Seu rosto</b></div>
+  </div>
+  <p class="risco" data-in="3.4" data-fx="up">CPF + rosto é o que falta para <em>abrir conta e validar transação no seu nome.</em></p>
+  <ul class="dicas">
+    <li data-in="4.6" data-fx="left"><span class="mono">01</span>Não use o link nem o número da mensagem.</li>
+    <li data-in="5.2" data-fx="left"><span class="mono">02</span>Rosto e documento só no app oficial que você mesmo abriu.</li>
+    <li data-in="5.8" data-fx="left"><span class="mono">03</span>Dúvida sobre protesto? Consulte o cartório pelo canal oficial.</li>
+  </ul>
+  <div class="rodape mono"><span>Fontes: experiência própria · BC · Febraban</span><span>emanuelaraujo.com.br</span></div>
+</section>
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(id,t){document.querySelectorAll('#'+id+' [data-in]').forEach(el=>{const k=ease((t-parseFloat(el.dataset.in))/0.5),fx=el.dataset.fx;
+ el.style.opacity=k; if(fx==='up')el.style.transform=`translateY(${(1-k)*40}px)`;else if(fx==='left')el.style.transform=`translateX(${(1-k)*-40}px)`;});}
+window.setT=setT;setT('s1',99);
+</script>
+</body></html>
