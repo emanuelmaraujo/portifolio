@@ -46,11 +46,13 @@ h2{position:absolute;left:80px;right:80px;top:150px;font-size:70px;font-weight:9
 .s3 .regra{left:80px;right:80px;top:1000px;border-left:8px solid var(--laranja);padding:6px 0 6px 30px;font-size:40px;line-height:1.25;font-weight:700}
 
 /* 4 faça hoje */
-.lista{position:absolute;left:80px;right:80px;top:290px;list-style:none}
-.lista li{display:grid;grid-template-columns:86px 1fr;align-items:start;background:#fffdf8;border:3px solid var(--tinta);border-radius:14px;padding:28px 30px;margin-bottom:26px;box-shadow:8px 8px 0 var(--tinta)}
+.lista{position:absolute;left:80px;right:80px;top:270px;list-style:none}
+.lista li{display:grid;grid-template-columns:86px 1fr;align-items:start;background:#fffdf8;border:3px solid var(--tinta);border-radius:14px;padding:22px 28px;margin-bottom:20px;box-shadow:8px 8px 0 var(--tinta)}
 .lista .n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:40px;color:var(--laranja)}
-.lista .t{font-size:34px;line-height:1.26}
+.lista .t{font-size:32px;line-height:1.26}
 .lista .t b{font-weight:800}
+.aviso{left:80px;right:80px;bottom:60px;background:var(--laranja);color:var(--tinta);border-radius:14px;padding:22px 30px;font-size:31px;line-height:1.25}
+.aviso b{font-weight:900}
 </style></head><body>
 
 <!-- 1 -->
@@ -91,12 +93,12 @@ h2{position:absolute;left:80px;right:80px;top:150px;font-size:70px;font-weight:9
   <h2 data-in="0" data-fx="fade">Seu cartão, blindado</h2>
   <ol class="lista">
     <li data-in="0.4" data-fx="up"><span class="n">01</span><span class="t"><b>Ligue o alerta de compra</b> no app do banco: cada compra vira notificação na hora.</span></li>
-    <li data-in="1.4" data-fx="up"><span class="n">02</span><span class="t"><b>Compre online com cartão virtual</b> do seu banco. Vazou? Apaga e gera outro.</span></li>
+    <li data-in="1.4" data-fx="up"><span class="n">02</span><span class="t"><b>Sempre compre online com cartão virtual</b> do seu banco. Se ele estava salvo no site, apague e gere outro.</span></li>
     <li data-in="2.4" data-fx="up"><span class="n">03</span><span class="t"><b>Olhe a fatura aberta</b> atrás de compras pequenas que você não fez: costumam ser teste.</span></li>
     <li data-in="3.4" data-fx="up"><span class="n">04</span><span class="t"><b>Compra estranha? Conteste e peça cartão novo.</b> Só apagar o cartão do site não anula dado vazado.</span></li>
     <li data-in="4.4" data-fx="up"><span class="n">05</span><span class="t"><b>Ative a verificação em duas etapas</b> na sua conta do Mercado Livre e do e-mail dela.</span></li>
   </ol>
-  <div class="rodape mono" data-in="5.2" data-fx="fade">Sem compra estranha? Não precisa trocar nada por causa de boato.</div>
+  <div class="abs aviso" data-in="5.2" data-fx="up"><b>Na dúvida, troque agora.</b> Gerar um cartão virtual novo leva 1 minuto e evita transtorno depois.</div>
 </section>
 
 <script>
