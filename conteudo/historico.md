@@ -23,6 +23,7 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-12-05 09:30 | Falso protesto da CENPROT: segui o link até o pedido de rosto + o que fazer hoje (experiência própria) | leve | ciber | carrossel animado com áudio, 6 slides: LinkedIn (vídeo), Instagram (carrossel de MP4) (aguardando aprovação) | | | |
 | 2026-12-04 | Pediram CPF e selfie por um link? (página única) | leve | ciber | não publicado (Emanuel preferiu o carrossel original) | | | |
 | 2026-12-05 14:30 | Uma página pode dar ordens ao seu chatbot (injeção indireta + labs da Microsoft) | aprofundado | ciber | página única: LinkedIn (GIF), Instagram (Reel com áudio) (aguardando aprovação) | | | |
+| 2026-12-04 (avulso, urgente) | Vazou o Mercado Livre? Boato, nota e fato + o que fazer hoje com o cartão | leve | ciber | carrossel animado com áudio, 4 slides, modelo "mesa de checagem": LinkedIn (vídeo), Instagram (carrossel de MP4) (aguardando aprovação) | | | |
 | 2026-12-04 | A Microsoft pôs um agente de IA para fazer pentest (Perception) | aprofundado | ciber | não publicado (substituído pelo repositório indicado pelo Emanuel) | | | |
 
 Temas já publicados antes deste registro (evitar repetir sem ângulo novo): senhas fortes e MFA (carrossel), golpes com IA (deepfake e voz clonada), como funciona um agente de IA (skills, RAG, MCP e workflows), por onde os ataques entram em 2026 (relatórios Verizon DBIR e ENISA).
