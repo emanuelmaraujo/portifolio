@@ -1,5 +1,7 @@
 # Como encontrar o tema
 
+> **Foco (04/12): segurança em primeiro lugar.** IA e agentes entram, mas sempre puxando para o ângulo de segurança (ataque com IA, agente de pentest, skill de segurança, risco de agente com permissão demais). Boas pautas: uma skill ou ferramenta de segurança explicada numa página, um número de relatório com o que fazer, um golpe real com o caminho dele.
+>
 > **Regra de escopo (vale para o leve também):** todo post precisa caber num pilar do `perfil.json`: IA, cibersegurança, infra/cloud/redes, desenvolvimento/design/motion ou projetos próprios. Novidade de produto de consumo (celular, app, gadget) só entra se o ângulo for de segurança, IA ou técnico de verdade. Para variar, troque o **ângulo e o formato** dentro dos pilares, nunca saia deles. Exemplo rejeitado: "tocar para compartilhar" do Android (03/12), sem relação com segurança nem IA.
 
 ## 1. Assunto do momento (primeira opção)
