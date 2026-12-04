@@ -1,0 +1,76 @@
+{
+ "v3": {
+  "kbd": [
+   {
+    "t": "Pressione x para selecionar linha",
+    "r": {
+     "x": 16,
+     "y": 245,
+     "width": 162,
+     "height": 28,
+     "top": 245,
+     "right": 178,
+     "bottom": 273,
+     "left": 16
+    }
+   }
+  ],
+  "targets": [],
+  "scrollW": 390
+ },
+ "v4": {
+  "kbd": [],
+  "targets": [
+   {
+    "cls": "m-select-tap",
+    "label": "Selecionar Atelier Caju Cerâmica",
+    "w": 44,
+    "h": 44,
+    "x": 31,
+    "y": 438
+   },
+   {
+    "cls": "m-select-tap",
+    "label": "Selecionar Norte Energia Solar",
+    "w": 44,
+    "h": 44,
+    "x": 31,
+    "y": 610
+   },
+   {
+    "cls": "m-select-tap",
+    "label": "Selecionar Maré Editora Ltda",
+    "w": 44,
+    "h": 44,
+    "x": 31,
+    "y": 782
+   },
+   {
+    "cls": "m-select-tap",
+    "label": "Selecionar Vértice Logística Sul",
+    "w": 44,
+    "h": 44,
+    "x": 31,
+    "y": 955
+   },
+   {
+    "cls": "m-select-tap",
+    "label": "Selecionar Sonda Instrumentos",
+    "w": 44,
+    "h": 44,
+    "x": 31,
+    "y": 1127
+   },
+   {
+    "cls": "m-select-tap",
+    "label": "Selecionar Clínica Vereda Saúde",
+    "w": 44,
+    "h": 44,
+    "x": 31,
+    "y": 1300
+   }
+  ],
+  "scrollW": 390
+ },
+ "v4_after_tap": 3
+}
