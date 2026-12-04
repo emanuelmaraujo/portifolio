@@ -20,9 +20,9 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-12-03 12:30 | Android de dezembro: encoste um celular no outro | leve | fora dos pilares | não publicado (rejeitado: sem relação com IA ou segurança) | | | |
 | 2026-12-03 14:30 | Zero Energy: IA invadiu rede endurecida sem falha plantada | aprofundado | ciber | LinkedIn, Instagram (agendado) | | | |
 | 2026-12-03 17:30 | Presente na portaria? Desconfie da taxa | leve | ciber | LinkedIn (GIF), Instagram (Reel) (rascunho, aguardando aprovação) | | | |
-| 2026-12-04 09:30 | Falso protesto da CENPROT: segui o link até o pedido de rosto (experiência própria) | leve | ciber | carrossel animado com áudio: LinkedIn (vídeo), Instagram (carrossel de MP4) (aguardando aprovação) | | | |
+| 2026-12-05 09:30 | Falso protesto da CENPROT: segui o link até o pedido de rosto + o que fazer hoje (experiência própria) | leve | ciber | carrossel animado com áudio, 6 slides: LinkedIn (vídeo), Instagram (carrossel de MP4) (aguardando aprovação) | | | |
 | 2026-12-04 | Pediram CPF e selfie por um link? (página única) | leve | ciber | não publicado (Emanuel preferiu o carrossel original) | | | |
-| 2026-12-04 14:30 | 12 laboratórios da Microsoft para atacar uma IA (AI Red Teaming Playground Labs) | aprofundado | ciber | página única: LinkedIn (GIF), Instagram (Reel com áudio) (aguardando aprovação) | | | |
+| 2026-12-05 14:30 | Uma página pode dar ordens ao seu chatbot (injeção indireta + labs da Microsoft) | aprofundado | ciber | página única: LinkedIn (GIF), Instagram (Reel com áudio) (aguardando aprovação) | | | |
 | 2026-12-04 | A Microsoft pôs um agente de IA para fazer pentest (Perception) | aprofundado | ciber | não publicado (substituído pelo repositório indicado pelo Emanuel) | | | |
 
 Temas já publicados antes deste registro (evitar repetir sem ângulo novo): senhas fortes e MFA (carrossel), golpes com IA (deepfake e voz clonada), como funciona um agente de IA (skills, RAG, MCP e workflows), por onde os ataques entram em 2026 (relatórios Verizon DBIR e ENISA).

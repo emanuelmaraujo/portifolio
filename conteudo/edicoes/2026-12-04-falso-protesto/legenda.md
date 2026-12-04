@@ -7,6 +7,8 @@ Bloqueei, mas antes segui o link com um CPF de teste para ver aonde ele levava. 
 
 Seu nome e CPF certos na mensagem não provam nada, porque esses dados já vazaram muitas vezes. Se quiser conferir um protesto, consulte por conta própria no site oficial (pesquisaprotesto.com.br) ou direto no cartório, nunca pelo link recebido.
 
+Se já mandou CPF e rosto: veja no Registrato do Banco Central (grátis, com login gov.br) se abriram conta ou empréstimo no seu nome, avise seu banco pelo número do cartão e registre um B.O. com o print.
+
 Você ou alguém da família já recebeu essa?
 
 Alerta dos Cartórios de Protesto do Maranhão: https://www.protestoma.com.br/noticias/4UyLfX
@@ -18,7 +20,7 @@ Meu nome e CPF certos, prazo de 24 horas, ameaça de bloquear o PIX e reter pass
 
 CPF + rosto é o que muito banco pede para abrir conta e liberar crédito. Os cartórios de protesto já alertaram para isso.
 
-Não clique, não faça selfie por link recebido e confira protesto só no site oficial ou no cartório.
+Não clique, não faça selfie por link recebido e confira protesto só no site oficial. Já mandou o rosto? O último slide diz o que fazer hoje.
 
 Já recebeu essa? Manda para quem pode cair.
 

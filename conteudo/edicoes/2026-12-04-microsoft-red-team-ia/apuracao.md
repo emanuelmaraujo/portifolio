@@ -21,3 +21,7 @@ Lido direto do repositório (clone em 04/12).
 
 ## Observação
 - Substitui a peça "agente de pentest do Microsoft Perception" (pasta 2026-12-04-microsoft-pentest), feita antes de o Emanuel indicar o repositório.
+
+## Versão 2 (04/12, pedido de conteúdo mais prático)
+- A peça mostra um exemplo ILUSTRATIVO de injeção indireta (loja-exemplo.com, senha mascarada), no formato dos Labs 6, 11 e 12.
+- Defesas: OWASP Top 10 para LLM, LLM01 Prompt Injection (https://genai.owasp.org/llmrisk/llm01-prompt-injection/): separar e marcar conteúdo externo, controle de privilégio/menor privilégio e aprovação humana para ações de alto risco.
