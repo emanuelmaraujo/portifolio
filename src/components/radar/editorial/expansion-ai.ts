@@ -246,4 +246,14 @@ export const expansionAI: RecordDraft[] = ([
     limits: "Confira disponibilidade e condições por produto e região antes de integrar. A Microsoft também anunciou um programa separado para pesos licenciados, destinado a clientes elegíveis. Verifique os termos de distribuição para cada modelo.",
     sources: sources(["Microsoft AI · novidades de modelos no Ignite", "https://microsoft.ai/news/microsoft-ignite-2026/"], ["Microsoft · anúncio de 17 de novembro", "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/"]),
   },
+  {
+    slug: "pageindex", title: "PageIndex · RAG sem vetores", kind: "projetos", level: "Intermediário",
+    creator: maintainer("VectifyAI", "VectifyAI", "PageIndex"), license: "MIT", reviewedAt: "2026-12-07",
+    tags: ["RAG", "Recuperação de informação", "Documentos", "Python", "Agentes"],
+    summary: "Motor open source de recuperação documental que organiza PDFs em índices hierárquicos e usa raciocínio de modelos de linguagem para localizar seções relevantes, sem banco vetorial obrigatório.",
+    decision: "Considere quando a estrutura do documento importa: relatórios financeiros, contratos, normas, manuais ou textos científicos extensos. A árvore mantém a relação entre capítulos e páginas e permite recuperar evidências com referências de origem.",
+    action: "Instale o SDK Python em um ambiente isolado e indexe um PDF público. Prepare perguntas factuais, perguntas que cruzem seções e perguntas sem resposta. Compare a precisão das citações, cobertura, latência e custo com um RAG vetorial ou híbrido usando o mesmo conjunto de perguntas.",
+    limits: "O modo local privilegia PDFs textuais e pode enviar conteúdo ao provedor do modelo; local não significa offline. Recursos multimodais, MCP gerenciado e indexação de grandes acervos na nuvem têm condições próprias. A inferência na recuperação pode aumentar custo e latência. Benchmarks do fornecedor não substituem testes independentes. Em dezembro de 2026, o repositório tinha cerca de 40,9 mil estrelas; isso não equivale à maturidade em produção.",
+    sources: sources(["Repositório oficial", "https://github.com/VectifyAI/PageIndex"], ["Documentação", "https://docs.pageindex.ai/"], ["Site oficial", "https://pageindex.ai/"], ["Thoughtworks Technology Radar · avaliação de abril de 2026", "https://www.thoughtworks.com/pt-br/radar/tools/pageindex"]),
+  },
 ] satisfies AIDraft[]).map(aiEntry);
