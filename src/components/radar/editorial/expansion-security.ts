@@ -258,7 +258,7 @@ const blue = [
     validation: "Confira normalização de horário, duplicações, permissões de compartilhamento e capacidade de exportar a evidência necessária para revisão. Mantenha amostras sanitizadas para reproduzir o teste.",
   }),
   defensiveProject({
-    slug: "velociraptor-dfir", title: "Velociraptor", owner: "Velocidex", repo: "velociraptor", tags: ["Evidências", "Detecção e resposta"],
+    slug: "velociraptor-dfir", title: "Velociraptor", owner: "Velocidex", repo: "velociraptor", license: "AGPL-3.0", tags: ["Evidências", "Detecção e resposta"],
     summary: "Ferramenta de investigação e coleta forense em endpoints administrados, com registro de artefatos e resultados de análise.", docs: "https://docs.velociraptor.app/",
     context: "Avalie quando investigações exigem coletar evidências em equipamentos previamente inscritos e gerenciados. Defina autorizações de coleta, classes de evidência e regras de retenção antes de iniciar um piloto.",
     pilot: "Modele uma investigação fictícia que exija somente dados benignos de inventário. Acompanhe a coleta em dispositivos de teste e confira atribuição a caso, operador e horário, usando os controles já autorizados no ambiente.",
@@ -361,7 +361,263 @@ const skills: RecordDraft[] = [{
   sections: guide("Use em uma revisão defensiva de código próprio. Dê preferência a APIs em que configuração implícita ou nomes confusos permitem ignorar um controle por engano.", "Peça à skill que documente o comportamento esperado, a decisão de projeto e uma melhoria que torne o comportamento seguro mais fácil de usar. Registre a análise junto de um teste que comprove a decisão.", "Revise os resultados com quem mantém a API. Dê prioridade à evidência do código e às condições reais de chamada, e confirme que a correção mantém a finalidade da interface."),
 }];
 
+const socTools: RecordDraft[] = [
+  {
+    "slug": "graylog-open",
+    "title": "Graylog Open",
+    "area": "ciberseguranca",
+    "kind": "ferramentas",
+    "creator": {
+      "name": "Graylog",
+      "handle": "Graylog2",
+      "github": "https://github.com/Graylog2/graylog2-server",
+      "remoteAvatar": true
+    },
+    "license": "SSPL-1.0 (código disponível; não OSI)",
+    "tags": [
+      "Telemetria",
+      "Gestão de logs",
+      "Detecção e resposta",
+      "Blue Team",
+      "SOC"
+    ],
+    "summary": "Centraliza logs, facilita pesquisa, correlação e painéis para investigação operacional e de segurança.",
+    "sources": [
+      {
+        "title": "Repositório oficial",
+        "url": "https://github.com/Graylog2/graylog2-server"
+      },
+      {
+        "title": "Documentação oficial",
+        "url": "https://go2docs.graylog.org/"
+      },
+      {
+        "title": "Edições e recursos",
+        "url": "https://graylog.org/pricing/"
+      },
+      {
+        "title": "Licença SSPL",
+        "url": "https://graylog.org/post/graylog-v4-0-licensing-sspl/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Entenda o contexto",
+        "body": "Útil quando aplicações e infraestrutura precisam de coleta e busca centralizadas. Diferencie gestão de logs de um SIEM completo."
+      },
+      {
+        "title": "Aplique na prática",
+        "body": "Inicie com registros sintéticos de dois serviços e compare ingestão, normalização, pesquisa e retenção."
+      },
+      {
+        "title": "O que observar",
+        "body": "Graylog Open é gratuito e tem código disponível sob SSPL, licença não reconhecida pela OSI. Recursos pagos e oferta como serviço têm condições distintas."
+      }
+    ],
+    "reviewedAt": "2026-12-07",
+    "level": "Intermediário"
+  },
+  {
+    "slug": "shuffle-soar",
+    "title": "Shuffle",
+    "area": "ciberseguranca",
+    "kind": "projetos",
+    "creator": {
+      "name": "Shuffle",
+      "handle": "Shuffle",
+      "github": "https://github.com/Shuffle/Shuffle",
+      "remoteAvatar": true
+    },
+    "license": "AGPL-3.0",
+    "tags": [
+      "SOAR",
+      "Automação de segurança",
+      "Detecção e resposta",
+      "Blue Team",
+      "SOC"
+    ],
+    "summary": "Plataforma de automação e orquestração de segurança com workflows e integrações para triagem e resposta a incidentes.",
+    "sources": [
+      {
+        "title": "Repositório oficial",
+        "url": "https://github.com/Shuffle/Shuffle"
+      },
+      {
+        "title": "Site oficial",
+        "url": "https://shuffler.io/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Entenda o contexto",
+        "body": "Use para padronizar tarefas repetitivas de triagem e reduzir trabalho manual. O backend usa AGPL-3.0 e apps e workflows usam MIT."
+      },
+      {
+        "title": "Aplique na prática",
+        "body": "Simule alertas em laboratório, enriqueça dados fictícios e encaminhe uma notificação para revisão humana."
+      },
+      {
+        "title": "O que observar",
+        "body": "Avalie permissões das integrações, tratamento de segredos, duplicidade de eventos e aprovação humana antes de ações de alto impacto."
+      }
+    ],
+    "reviewedAt": "2026-12-07",
+    "level": "Intermediário"
+  },
+  {
+    "slug": "thehive-community",
+    "title": "TheHive Community Edition",
+    "area": "ciberseguranca",
+    "kind": "ferramentas",
+    "creator": {
+      "name": "StrangeBee"
+    },
+    "license": "Licença Community — uso não comercial",
+    "tags": [
+      "Gestão de incidentes",
+      "DFIR",
+      "Detecção e resposta",
+      "Blue Team",
+      "SOC"
+    ],
+    "summary": "Plataforma de gestão de casos e investigações, com tarefas, observáveis e colaboração na resposta a incidentes.",
+    "sources": [
+      {
+        "title": "Edição Community",
+        "url": "https://strangebee.com/thehive-community-edition/"
+      },
+      {
+        "title": "Licença Community",
+        "url": "https://docs.strangebee.com/thehive/installation/licenses/request-a-community-license/"
+      },
+      {
+        "title": "Repositório legado arquivado",
+        "url": "https://github.com/TheHive-Project/TheHive"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Entenda o contexto",
+        "body": "Organize a investigação, responsabilidades e evidências de um incidente fictício em uma única ficha."
+      },
+      {
+        "title": "Aplique na prática",
+        "body": "Em laboratório pessoal, avalie criação de casos, tarefas, observáveis e fluxo de encerramento com dados sintéticos."
+      },
+      {
+        "title": "O que observar",
+        "body": "A edição mantida atual é gratuita para uso não comercial mediante licença. O repositório legado AGPL foi arquivado; não trate o produto atual como open source nem suponha uso gratuito corporativo."
+      }
+    ],
+    "reviewedAt": "2026-12-07",
+    "level": "Intermediário"
+  },
+  {
+    "slug": "opencti-community",
+    "title": "OpenCTI Community Edition",
+    "area": "ciberseguranca",
+    "kind": "projetos",
+    "creator": {
+      "name": "Filigran",
+      "handle": "OpenCTI-Platform",
+      "github": "https://github.com/OpenCTI-Platform/opencti",
+      "remoteAvatar": true
+    },
+    "license": "Apache-2.0",
+    "tags": [
+      "Threat Intelligence",
+      "Inteligência de ameaças",
+      "Detecção e resposta",
+      "Blue Team",
+      "SOC"
+    ],
+    "summary": "Plataforma para organizar inteligência de ameaças, correlacionando indicadores, entidades e relações em um modelo de conhecimento.",
+    "sources": [
+      {
+        "title": "Repositório oficial",
+        "url": "https://github.com/OpenCTI-Platform/opencti"
+      },
+      {
+        "title": "Site oficial",
+        "url": "https://filigran.io/products/opencti"
+      },
+      {
+        "title": "Licença e distinção Enterprise",
+        "url": "https://github.com/OpenCTI-Platform/opencti/blob/master/LICENSE"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Entenda o contexto",
+        "body": "A edição Community usa Apache-2.0; funcionalidades Enterprise têm licença separada. É útil para estruturar inteligência e preservar contexto das fontes."
+      },
+      {
+        "title": "Aplique na prática",
+        "body": "Importe indicadores de exemplo e verifique suas relações, procedência, validade e deduplicação."
+      },
+      {
+        "title": "O que observar",
+        "body": "Avalie qualidade das fontes, direitos sobre feeds, retenção, permissões e esforço de manutenção dos conectores."
+      }
+    ],
+    "reviewedAt": "2026-12-07",
+    "level": "Intermediário"
+  },
+  {
+    "slug": "openvas-scanner",
+    "title": "OpenVAS Scanner",
+    "area": "ciberseguranca",
+    "kind": "projetos",
+    "creator": {
+      "name": "Greenbone",
+      "handle": "greenbone",
+      "github": "https://github.com/greenbone/openvas-scanner",
+      "remoteAvatar": true
+    },
+    "license": "GPL-2.0",
+    "tags": [
+      "Gestão de vulnerabilidades",
+      "Vulnerabilidades",
+      "Detecção e resposta",
+      "Blue Team",
+      "SOC"
+    ],
+    "summary": "Componente de varredura de vulnerabilidades da Greenbone Community Edition para identificar exposições em ativos autorizados.",
+    "sources": [
+      {
+        "title": "Repositório oficial",
+        "url": "https://github.com/greenbone/openvas-scanner"
+      },
+      {
+        "title": "Documentação Community",
+        "url": "https://greenbone.github.io/docs/latest/"
+      },
+      {
+        "title": "Detalhes de licenciamento",
+        "url": "https://github.com/greenbone/openvas-scanner/blob/main/license-details.md"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Entenda o contexto",
+        "body": "O scanner integra uma solução de gestão de vulnerabilidades. Diferencie o motor, o feed de testes e os produtos comerciais."
+      },
+      {
+        "title": "Aplique na prática",
+        "body": "Em laboratório isolado e autorizado, avalie um pequeno inventário e registre achados, evidências, falsos positivos e remediação."
+      },
+      {
+        "title": "O que observar",
+        "body": "Verifique escopo, impacto operacional, atualização do feed e condições de licença de cada componente antes de uso institucional."
+      }
+    ],
+    "reviewedAt": "2026-12-07",
+    "level": "Intermediário"
+  }
+];
+
 export const expansionSecurity: RecordDraft[] = [
+  ...socTools,
   ...frameworks,
   ...reports.map(item => ({ ...item, tags: [...item.tags, "Relatórios e estudos"] })),
   ...blue,
