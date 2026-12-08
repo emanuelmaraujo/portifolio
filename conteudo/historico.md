@@ -24,7 +24,7 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-12-04 | Pediram CPF e selfie por um link? (página única) | leve | ciber | não publicado (Emanuel preferiu o carrossel original) | | | |
 | 2026-12-07 14:30 | Uma página pode dar ordens ao seu chatbot (injeção indireta + labs da Microsoft) | aprofundado | ciber | página única: LinkedIn (GIF), Instagram (Reel com áudio) publicado | | | |
 | 2026-12-07 23:51 (avulso) | Ataque à LG: 15 fábricas paradas, VDI compartilhado e 5 controles | aprofundado | ciber | carrossel animado com áudio, 4 slides, modelo "terminal/log": LinkedIn (vídeo), Instagram (carrossel de MP4), publicado | | | |
-| 2026-12-08 09:30 | LG para quem não é de TI: o que fazer em 10 minutos | leve | ciber | página única, modelo "história + checklist com caminhos": LinkedIn (GIF), Instagram (Reel com áudio) (rascunho, aguardando aprovação) | | | |
+| 2026-12-08 09:30 | LG para quem não é de TI: o que fazer em 10 minutos | leve | ciber | página única, modelo "história + checklist com caminhos": só LinkedIn (GIF), a pedido do Emanuel (rascunho 6b17eb568d4c04cb21f41c33, aguardando aprovação) | | | |
 | 2026-12-04 (avulso) | Vazou o Mercado Livre? Boato, nota e fato + o que fazer hoje com o cartão | leve | ciber | carrossel animado com áudio, 4 slides, modelo "mesa de checagem": LinkedIn (vídeo), Instagram (carrossel de MP4) (não publicado: Emanuel deixou de lado em 05/12) | | | |
 | 2026-12-04 | A Microsoft pôs um agente de IA para fazer pentest (Perception) | aprofundado | ciber | não publicado (substituído pelo repositório indicado pelo Emanuel) | | | |
 
