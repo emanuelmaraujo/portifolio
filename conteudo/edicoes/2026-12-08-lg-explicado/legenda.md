@@ -1,20 +1,20 @@
 <!-- canal: linkedin -->
-Ontem postei a parte técnica do ataque à LG. Hoje, a versão para quem não é da área.
+Ontem postei a parte técnica do ataque à LG. Hoje, a versão para quem não é da área, com o que dá para fazer ainda hoje.
 
-Invasores entraram no sistema que os funcionários usam para trabalhar, um "computador na nuvem". Para o problema não se espalhar, a empresa desligou tudo, como quem fecha o registro quando um cano estoura. Sem sistema, as 15 fábricas pararam. 13 já voltaram.
+Invasores entraram no sistema que os funcionários usam para trabalhar. A empresa desligou tudo para o problema não se espalhar, como quem fecha o registro num vazamento, e as 15 fábricas pararam. 13 já voltaram.
 
-O que isso tem a ver com você: o mesmo tipo de cuidado vale em casa. Senha diferente em cada conta, verificação em duas etapas no e-mail e no banco, desconfiança de mensagem urgente pedindo login e cópia das fotos e arquivos fora do celular.
+Em casa, 10 minutos resolvem muito: veja no haveibeenpwned.com se seu e-mail já vazou, ponha PIN no WhatsApp (Configurações, Conta, Confirmação em duas etapas), ative a verificação em duas etapas no e-mail, deixe o gerenciador do celular criar uma senha diferente por conta e ligue o backup das fotos. E quando sair notícia de ataque, espere golpe: mensagem urgente pedindo login, abra o app oficial, nunca o link.
 
 Qual desses você ainda não fez?
 
 O que se sabe do caso: https://www.koreaherald.com/article/10962001
 
 <!-- canal: instagram -->
-Como um ataque hacker parou 15 fábricas da LG? 🏭
+15 fábricas da LG paradas por um ataque hacker. O que isso ensina para o seu celular? 📱
 
-Invasores entraram no sistema de trabalho dos funcionários. A empresa desligou tudo para o problema não se espalhar, e as fábricas pararam. 13 já voltaram.
+A imagem tem o passo a passo de 10 minutos: ver se seu e-mail vazou, PIN no WhatsApp, duas etapas no e-mail, uma senha por conta e backup das fotos.
 
-Em casa, o cuidado é parecido: senha diferente em cada conta, verificação em duas etapas, desconfiança de mensagem urgente e cópia das suas fotos.
+Notícia de ataque traz golpe junto: mensagem urgente pedindo login, abra o app oficial.
 
 Qual desses você ainda não fez? Manda para alguém da família.
 

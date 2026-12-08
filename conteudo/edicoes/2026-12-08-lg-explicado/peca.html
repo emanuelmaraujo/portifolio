@@ -1,46 +1,47 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
 <style>
-:root{--ceu:#e9f3ff;--azul:#1d4ed8;--tinta:#0f172a;--cinza:#475569;--amarelo:#ffd43b;--verm:#ef4444;--verde:#16a34a;--laranja:#ff5a1f}
+:root{--ceu:#e9f3ff;--azul:#1d4ed8;--tinta:#0f172a;--cinza:#475569;--amarelo:#ffd43b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#444;font-family:Inter,sans-serif}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--ceu);color:var(--tinta)}
 .abs{position:absolute}
-.kick{left:70px;top:64px;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--azul)}
-h1{position:absolute;left:70px;right:70px;top:140px;font-size:76px;font-weight:900;letter-spacing:-.04em;line-height:1}
-h1 em{font-style:normal;background:var(--amarelo);padding:0 10px}
-.passo{position:absolute;left:70px;right:70px;height:150px;background:#fff;border-radius:24px;display:grid;grid-template-columns:130px 1fr;align-items:center;box-shadow:0 6px 0 rgba(15,23,42,.12)}
-.ic{font-size:76px;text-align:center}
-.tx{font-size:31px;line-height:1.25;padding-right:30px}
-.tx b{font-weight:800}
-.seta{position:absolute;left:125px;width:6px;height:26px;background:var(--azul);border-radius:3px}
-.voce{position:absolute;left:70px;right:70px;top:890px;background:var(--tinta);color:#fff;border-radius:28px;padding:34px 40px}
-.voce .t{font-size:34px;font-weight:900;margin-bottom:18px}
-.voce .t em{font-style:normal;color:var(--amarelo)}
-.voce ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}
-.voce li{font-size:27px;line-height:1.25;padding-left:40px;position:relative}
-.voce li:before{content:"✓";position:absolute;left:0;color:var(--amarelo);font-weight:900}
-.fonte{left:70px;right:200px;bottom:44px;font-size:20px;color:var(--cinza)}
+.kick{left:60px;top:56px;font-size:24px;font-weight:800;letter-spacing:.08em;color:var(--azul)}
+h1{position:absolute;left:60px;right:150px;top:96px;font-size:58px;font-weight:900;letter-spacing:-.04em;line-height:1.04}
+h1 em{font-style:normal;background:var(--amarelo);padding:0 8px}
+.hist{position:absolute;left:60px;right:60px;top:316px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.h{background:#fff;border-radius:18px;padding:18px 20px;font-size:24px;line-height:1.25;box-shadow:0 5px 0 rgba(15,23,42,.1)}
+.h i{font-style:normal;font-size:40px;display:block;margin-bottom:6px}
+.h b{font-weight:800}
+.faca{position:absolute;left:60px;right:60px;top:536px;background:var(--tinta);color:#fff;border-radius:26px;padding:28px 32px 12px}
+.faca .t{font-size:36px;font-weight:900;margin-bottom:8px}
+.faca .t em{font-style:normal;color:var(--amarelo)}
+.it{display:grid;grid-template-columns:62px 1fr;padding:15px 0;border-top:1px solid #253047}
+.it .i{font-size:38px}
+.it .a{font-size:28px;font-weight:800;line-height:1.2}
+.it .p{font-family:"JetBrains Mono",monospace;font-size:21px;color:#9fb3d1;margin-top:6px;line-height:1.35}
+.it .p b{color:var(--amarelo);font-weight:700}
+.fonte{left:60px;right:200px;bottom:34px;font-size:19px;color:var(--cinza)}
 </style></head><body>
-<section class="slide" id="s1" data-dur="15">
-  <div class="abs kick" data-in="0" data-fx="fade">EXPLICANDO SEM TECNIQUÊS</div>
-  <h1 data-in="0.2" data-fx="up">Como um ataque hacker <em>parou 15 fábricas</em> da LG?</h1>
-  <div class="passo" style="top:380px" data-in="1.2" data-fx="left"><div class="ic">🕵️</div><div class="tx"><b>1. Invasores entram</b> no sistema que os funcionários usam para trabalhar: um “computador na nuvem”.</div></div>
-  <div class="seta" style="top:536px" data-in="2.2" data-fx="fade"></div>
-  <div class="passo" style="top:568px" data-in="2.6" data-fx="left"><div class="ic">🚰</div><div class="tx"><b>2. A empresa desliga tudo</b>, como quem fecha o registro quando um cano estoura, para o problema não se espalhar.</div></div>
-  <div class="seta" style="top:724px" data-in="3.6" data-fx="fade"></div>
-  <div class="passo" style="top:756px;height:110px" data-in="4.0" data-fx="left"><div class="ic">🏭</div><div class="tx"><b>3. Sem sistema, a fábrica para.</b> Já voltaram 13 de 15.</div></div>
-  <div class="voce" data-in="5.6" data-fx="up">
-    <div class="t">E no <em>seu</em> dia a dia?</div>
-    <ul>
-      <li data-in="6.4" data-fx="fade">Uma senha diferente para cada conta</li>
-      <li data-in="7.0" data-fx="fade">Verificação em duas etapas no e-mail e no banco</li>
-      <li data-in="7.6" data-fx="fade">Desconfie de mensagem urgente pedindo login</li>
-      <li data-in="8.2" data-fx="fade">Cópia das fotos e arquivos fora do celular</li>
-    </ul>
+<section class="slide" id="s1" data-dur="20">
+  <div class="abs kick" data-in="0" data-fx="fade">ATAQUE À LG · PARA QUEM NÃO É DE TI</div>
+  <h1 data-in="0.2" data-fx="up">15 fábricas paradas. <em>O que isso ensina</em> para o seu celular?</h1>
+  <div class="hist">
+    <div class="h" data-in="1.0" data-fx="up"><i>🕵️</i><b>Invadiram</b> o sistema que os funcionários usam para trabalhar.</div>
+    <div class="h" data-in="1.6" data-fx="up"><i>🚰</i><b>Desligaram tudo</b>, como fechar o registro num vazamento.</div>
+    <div class="h" data-in="2.2" data-fx="up"><i>🏭</i><b>A produção parou.</b> 13 de 15 já voltaram.</div>
   </div>
-  <div class="abs fonte" data-in="8.8" data-fx="fade">Fontes: Korea Herald e The Register (07–08/12/2026). Tipo de ataque ainda em investigação.</div>
+  <div class="faca" data-in="3.2" data-fx="up">
+    <div class="t">Faça hoje, em <em>10 minutos</em>:</div>
+    <div class="it" data-in="4.0" data-fx="left"><div class="i">🔎</div><div><div class="a">Veja se seu e-mail já vazou</div><div class="p">site <b>haveibeenpwned.com</b> → digite o e-mail</div></div></div>
+    <div class="it" data-in="5.0" data-fx="left"><div class="i">💬</div><div><div class="a">Tranque o WhatsApp com PIN</div><div class="p">Configurações → Conta → <b>Confirmação em duas etapas</b></div></div></div>
+    <div class="it" data-in="6.0" data-fx="left"><div class="i">📧</div><div><div class="a">Ative duas etapas no e-mail</div><div class="p">myaccount.google.com → Segurança → <b>Verificação em duas etapas</b></div></div></div>
+    <div class="it" data-in="7.0" data-fx="left"><div class="i">🔑</div><div><div class="a">Deixe o celular guardar as senhas</div><div class="p">Gerenciador do Google ou da Apple: <b>uma senha diferente por conta</b></div></div></div>
+    <div class="it" data-in="8.0" data-fx="left"><div class="i">☁️</div><div><div class="a">Ligue o backup das fotos</div><div class="p"><b>Google Fotos</b> ou <b>iCloud</b>: perdeu o celular, não perde a memória</div></div></div>
+    <div class="it" data-in="9.0" data-fx="left"><div class="i">⚠️</div><div><div class="a">Notícia de ataque traz golpe junto</div><div class="p">Mensagem urgente pedindo login? <b>Abra o app oficial</b>, nunca o link</div></div></div>
+  </div>
+  <div class="abs fonte" data-in="9.8" data-fx="fade">Fontes: Korea Herald e The Register (07–08/12/2026). Tipo de ataque ainda em investigação.</div>
 </section>
 <script>
 const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
