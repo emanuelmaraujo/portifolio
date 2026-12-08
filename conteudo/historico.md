@@ -20,10 +20,10 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-12-03 12:30 | Android de dezembro: encoste um celular no outro | leve | fora dos pilares | não publicado (rejeitado: sem relação com IA ou segurança) | | | |
 | 2026-12-03 14:30 | Zero Energy: IA invadiu rede endurecida sem falha plantada | aprofundado | ciber | LinkedIn, Instagram (agendado) | | | |
 | 2026-12-03 17:30 | Presente na portaria? Desconfie da taxa | leve | ciber | LinkedIn (GIF), Instagram (Reel) (rascunho, aguardando aprovação) | | | |
-| 2026-12-07 09:30 | Falso protesto da CENPROT: segui o link até o pedido de rosto + o que fazer hoje (experiência própria) | leve | ciber | carrossel animado com áudio, 6 slides: LinkedIn (vídeo), Instagram (carrossel de MP4) (agendado no Buffer) | | | |
+| 2026-12-07 09:30 | Falso protesto da CENPROT: segui o link até o pedido de rosto + o que fazer hoje (experiência própria) | leve | ciber | carrossel animado com áudio, 6 slides: LinkedIn (vídeo), Instagram (carrossel de MP4) publicado | | | |
 | 2026-12-04 | Pediram CPF e selfie por um link? (página única) | leve | ciber | não publicado (Emanuel preferiu o carrossel original) | | | |
-| 2026-12-07 14:30 | Uma página pode dar ordens ao seu chatbot (injeção indireta + labs da Microsoft) | aprofundado | ciber | página única: LinkedIn (GIF), Instagram (Reel com áudio) (agendado no Buffer) | | | |
-| 2026-12-08 (avulso, agora) | Ataque à LG: 15 fábricas paradas, VDI compartilhado e 5 controles | aprofundado | ciber | carrossel animado com áudio, 4 slides, modelo "terminal/log": LinkedIn (vídeo), Instagram (carrossel de MP4) | | | |
+| 2026-12-07 14:30 | Uma página pode dar ordens ao seu chatbot (injeção indireta + labs da Microsoft) | aprofundado | ciber | página única: LinkedIn (GIF), Instagram (Reel com áudio) publicado | | | |
+| 2026-12-07 23:51 (avulso) | Ataque à LG: 15 fábricas paradas, VDI compartilhado e 5 controles | aprofundado | ciber | carrossel animado com áudio, 4 slides, modelo "terminal/log": LinkedIn (vídeo), Instagram (carrossel de MP4), publicado | | | |
 | 2026-12-04 (avulso) | Vazou o Mercado Livre? Boato, nota e fato + o que fazer hoje com o cartão | leve | ciber | carrossel animado com áudio, 4 slides, modelo "mesa de checagem": LinkedIn (vídeo), Instagram (carrossel de MP4) (não publicado: Emanuel deixou de lado em 05/12) | | | |
 | 2026-12-04 | A Microsoft pôs um agente de IA para fazer pentest (Perception) | aprofundado | ciber | não publicado (substituído pelo repositório indicado pelo Emanuel) | | | |
 

@@ -1,5 +1,5 @@
 <!-- canal: linkedin -->
-A LG Energy Solution parou as 15 fábricas que tem no mundo depois de detectar um ataque na madrugada de domingo (06/12). Hoje cedo, 13 já tinham voltado.
+A LG Energy Solution parou as 15 fábricas que tem no mundo depois de detectar um ataque na madrugada de domingo (06/12). Até agora, 13 já voltaram a produzir.
 
 O ponto técnico que me chamou atenção: a TI do grupo, a LG CNS, viu sinais de invasão no ambiente de PCs em nuvem (VDI) que ela opera para várias afiliadas. Outras empresas do grupo foram para PCs locais por precaução. Quando o acesso de trabalho de um grupo inteiro passa por uma plataforma só, ela vira o maior ponto de risco.
 
@@ -14,7 +14,7 @@ Fonte: https://www.koreaherald.com/article/10962001
 <!-- canal: instagram -->
 15 fábricas da LG paradas no mundo por um ataque cibernético. 🏭
 
-A TI do grupo viu sinais de invasão no ambiente de PCs em nuvem usado por várias empresas da LG. Desligaram tudo rápido e hoje 13 já voltaram. Ransomware é suspeita, ainda não confirmada.
+A TI do grupo viu sinais de invasão no ambiente de PCs em nuvem usado por várias empresas da LG. Desligaram tudo rápido e 13 já voltaram. Ransomware é suspeita, ainda não confirmada.
 
 No último slide: 5 controles que limitam esse tipo de estrago.
 
