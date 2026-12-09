@@ -29,3 +29,5 @@ Registro usado pelo estúdio para alternar leve/aprofundado e não repetir tema.
 | 2026-12-04 | A Microsoft pôs um agente de IA para fazer pentest (Perception) | aprofundado | ciber | não publicado (substituído pelo repositório indicado pelo Emanuel) | | | |
 
 Temas já publicados antes deste registro (evitar repetir sem ângulo novo): senhas fortes e MFA (carrossel), golpes com IA (deepfake e voz clonada), como funciona um agente de IA (skills, RAG, MCP e workflows), por onde os ataques entram em 2026 (relatórios Verizon DBIR e ENISA).
+| 2026-12-09 09:30 | O banco ligou? Desligue. (golpe da falsa central) | leve | ciber | carrossel animado sem áudio, 5 slides, estilo objetivo: LinkedIn (vídeo), Instagram (carrossel de MP4) (aguardando aprovação; Buffer pediu reconexão para subir mídia) | | | |
+| 2026-12-09 14:30 | Azure API Management: o patch fechou a porta, as chaves já tinham saído (CVE-2026-139934) | aprofundado | ciber | página única sem áudio: LinkedIn (GIF), Instagram (Reel) (aguardando aprovação; Buffer pediu reconexão para subir mídia) | | | |

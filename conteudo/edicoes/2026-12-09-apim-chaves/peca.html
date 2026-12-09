@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&family=JetBrains+Mono:wght@600;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#f4f6fb;--tinta:#0b1630;--azul:#2563eb;--vermelho:#e11d48;--apoio:#4b5875}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.abs{position:absolute}
+.kick{left:72px;top:86px;font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:700;color:var(--azul);letter-spacing:.02em}
+h1{left:72px;right:72px;top:150px;font-size:96px;font-weight:900;letter-spacing:-.045em;line-height:1}
+h1 .r{color:var(--vermelho)}
+.arte{left:40px;top:400px}
+.acoes{left:72px;right:72px;top:880px;background:var(--tinta);color:#fff;border-radius:30px;padding:34px 40px}
+.acoes .t{font-size:36px;font-weight:900;margin-bottom:14px}
+.acoes .t span{color:#7fb0ff}
+.a{display:grid;grid-template-columns:58px 1fr;align-items:center;padding:12px 0;font-size:33px;font-weight:700;line-height:1.2}
+.a .n{width:44px;height:44px;border-radius:50%;background:var(--azul);font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.fonte{left:72px;right:72px;bottom:44px;font-size:21px;color:var(--apoio)}
+</style></head><body>
+<section class="slide" id="s1" data-dur="12">
+  <div class="abs kick" data-in="0" data-fx="fade">AZURE API MANAGEMENT · CVE-2026-139934 · 9.8</div>
+  <h1 class="abs" data-in="0.2" data-fx="up">O patch fechou a porta. <span class="r">As chaves já tinham saído.</span></h1>
+  <div class="abs arte" data-in="0.9" data-fx="fade">
+    <svg width="1000" height="440" viewBox="0 0 1000 440">
+      <rect x="40" y="60" width="330" height="320" rx="34" fill="#fff" stroke="#d5dbea" stroke-width="4"/>
+      <text x="205" y="112" text-anchor="middle" font-family="Inter" font-size="28" font-weight="800" fill="#0b1630">APIM Classic</text>
+      <rect x="140" y="212" width="130" height="110" rx="18" fill="#16a34a"/>
+      <path d="M170 212 v-30 a35 35 0 0 1 70 0 v30" fill="none" stroke="#16a34a" stroke-width="16"/>
+      <path d="M180 268 l20 20 l34 -38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="205" y="358" text-anchor="middle" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#16a34a">corrigido em 19/11</text>
+      <path d="M390 220 C 520 120, 620 120, 900 120" fill="none" stroke="#e11d48" stroke-width="6" stroke-dasharray="14 12"/>
+      <path d="M390 230 C 520 330, 640 330, 900 320" fill="none" stroke="#e11d48" stroke-width="6" stroke-dasharray="14 12"/>
+      <defs><g id="k" fill="#e11d48">
+        <circle cx="0" cy="0" r="26"/><circle cx="0" cy="0" r="10" fill="#f4f6fb"/><rect x="20" y="-8" width="66" height="16" rx="4"/><rect x="62" y="6" width="12" height="18"/><rect x="78" y="6" width="8" height="12"/>
+      </g></defs>
+      <use href="#k" x="560" y="128"/><use href="#k" x="800" y="112"/><use href="#k" x="640" y="300"/><use href="#k" x="860" y="318"/>
+      <text x="720" y="225" text-anchor="middle" font-family="Inter" font-size="30" font-weight="900" fill="#e11d48">credenciais e segredos</text>
+      <text x="720" y="262" text-anchor="middle" font-family="Inter" font-size="24" font-weight="600" fill="#4b5875">roubados antes da correção</text>
+    </svg>
+  </div>
+  <div class="abs acoes" data-in="2.2" data-fx="up">
+    <div class="t">Se usa APIM Classic, <span>faça agora:</span></div>
+    <div class="a" data-in="3.0" data-fx="left"><div class="n">1</div><div>Troque as credenciais e segredos do APIM</div></div>
+    <div class="a" data-in="3.6" data-fx="left"><div class="n">2</div><div>Troque os segredos do Key Vault que ele usa</div></div>
+    <div class="a" data-in="4.2" data-fx="left"><div class="n">3</div><div>Investigue o que essas chaves acessam</div></div>
+  </div>
+  <div class="abs fonte" data-in="4.8" data-fx="fade">Fonte: Microsoft MSRC, CVE-2026-139934 (03/12/2026). Explorada ativamente. Tiers v2 e Consumption não afetados.</div>
+</section>
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(id,t){document.querySelectorAll('#'+id+' [data-in]').forEach(el=>{const k=ease((t-parseFloat(el.dataset.in))/0.55),fx=el.dataset.fx;el.style.opacity=k;
+ if(fx==='up')el.style.translate=`0 ${(1-k)*50}px`;else if(fx==='left')el.style.translate=`${(1-k)*-50}px 0`;});}
+window.setT=setT;document.querySelectorAll('section.slide').forEach(s=>setT(s.id,99));
+</script>
+</body></html>
