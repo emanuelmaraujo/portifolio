@@ -4,7 +4,7 @@ A identidade aprovada (cores, fontes, marca `A` escalonada e assinatura) vem de 
 
 ## 0. Objetividade e cor por significado (pedido de 09/12, vale sobre o resto deste arquivo)
 
-O princípio é **objetividade e fácil compreensão**, não um estilo fixo. O carrossel de referência (isca → armadilha → estrago → como se proteger) é exemplo do resultado esperado, não molde: o visual continua variando de peça para peça (famílias abaixo, ilustração, foto de tela, diagrama, tipografia).
+O princípio é **objetividade e fácil compreensão**, não um estilo fixo. **Exemplo aprovado por ele ("ficou prático assim", 09/12):** `conteudo/edicoes/2026-12-09-falsa-central/carrossel.html`, com uma ideia por slide, título gigante, ilustração vetorial, vermelho para o golpe, verde para a proteção e detalhe na legenda. Use como régua de objetividade, variando o visual. O carrossel de referência (isca → armadilha → estrago → como se proteger) é exemplo do resultado esperado, não molde: o visual continua variando de peça para peça (famílias abaixo, ilustração, foto de tela, diagrama, tipografia).
 
 - **Teste dos 3 segundos:** cada slide é entendido numa olhada. Uma ideia por slide, título curto e grande, poucas linhas de apoio, um elemento visual que explica a ideia. Nada de listas longas, tabelas ou logs densos no slide.
 - **A complexidade fica na legenda.** Mecanismo, contexto, fontes e detalhes técnicos vão no texto do post; o slide só leva o essencial. O último slide pode trazer o "o que fazer" com nomes reais de serviço ou regra, de forma enxuta.
