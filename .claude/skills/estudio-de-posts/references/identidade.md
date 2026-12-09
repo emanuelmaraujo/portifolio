@@ -4,12 +4,13 @@ A identidade aprovada (cores, fontes, marca `A` escalonada e assinatura) vem de 
 
 ## 0. Objetividade e cor por significado (pedido de 09/12, vale sobre o resto deste arquivo)
 
-- **Paleta livre por assunto.** As cores da marca não são obrigatórias nas peças. Só a **logo** é fixa (o `animar.cjs` injeta). Escolha a cor pelo significado do tema: vermelho para ataque/golpe/criminoso, azul ou verde para proteção/defesa/"faça isto", âmbar para alerta/em investigação, roxo para IA, e assim por diante. Uma cor de destaque dominante por peça (no máximo uma de apoio), aplicada em título, ilustração e ícones, para a peça ser reconhecida no feed antes de ser lida.
-- **Uma ideia por slide.** Título enorme (até ~6 palavras, 110–180 px), no máximo 2–3 linhas de apoio e uma ilustração grande que conte a ideia sozinha. Nada de listas longas, tabelas ou logs no slide.
-- **Arco de história no carrossel:** gancho → como funciona (a isca/a falha) → o estrago/o que aconteceu → como se proteger. 4 a 6 slides.
-- **Ilustração protagonista:** figuras chapadas em SVG (silhueta, notebook, servidor, cadeado, escudo, ícones) na cor do tema, ocupando metade ou mais do slide. Se faltar riqueza, proponha gerar ilustrações com IA, que custa créditos (pergunte antes).
-- **A profundidade vai para a legenda** e, no máximo, para o último slide (o "como se proteger" com nomes reais de serviço/regra). O slide comunica, a legenda explica.
-- Rodapé discreto com o perfil quando fizer sentido; a logo continua no canto.
+O princípio é **objetividade e fácil compreensão**, não um estilo fixo. O carrossel de referência (isca → armadilha → estrago → como se proteger) é exemplo do resultado esperado, não molde: o visual continua variando de peça para peça (famílias abaixo, ilustração, foto de tela, diagrama, tipografia).
+
+- **Teste dos 3 segundos:** cada slide é entendido numa olhada. Uma ideia por slide, título curto e grande, poucas linhas de apoio, um elemento visual que explica a ideia. Nada de listas longas, tabelas ou logs densos no slide.
+- **A complexidade fica na legenda.** Mecanismo, contexto, fontes e detalhes técnicos vão no texto do post; o slide só leva o essencial. O último slide pode trazer o "o que fazer" com nomes reais de serviço ou regra, de forma enxuta.
+- **Paleta livre por assunto.** As cores da marca não são obrigatórias; só a **logo** é fixa (o `animar.cjs` injeta). Escolha a cor pelo significado quando ajudar: vermelho para ataque/golpe, azul ou verde para proteção, âmbar para alerta, roxo para IA. Uma cor dominante por peça.
+- **Sequência que conta uma história** quando for carrossel (ex.: o que aconteceu → como funciona → o impacto → o que fazer), com transição clara entre slides.
+- **Ilustração é bem-vinda** (SVG chapado, ícones, figuras) quando deixa a ideia mais rápida de entender. Ilustração gerada por IA custa créditos: pergunte antes.
 
 ## 1. Famílias Editoriais (Variação com Coerência)
 
@@ -17,7 +18,7 @@ Escolha a família visual que amplifica o assunto, alternando polaridade (escuro
 
 | Família editorial | Polaridade / Composição | Melhor uso |
 | --- | --- | --- |
-| **Impacto objetivo (padrão desde 09/12)** | Fundo escuro ou sólido, cor do tema, título gigante por slide, ilustração chapada grande, 2–3 linhas de apoio | Golpes, incidentes, ataques, alertas e qualquer assunto para público amplo |
+| **Impacto objetivo** | Fundo escuro ou sólido, cor do tema, título gigante por slide, ilustração chapada grande, 2–3 linhas de apoio | Golpes, incidentes, ataques, alertas e qualquer assunto para público amplo |
 | **Editorial tipográfico** | Papel claro `#ece6dc` ou carvão `#0e0e0e`, manchete monumental em `Instrument Serif` + contraste seco em `Inter`, espaço negativo generoso | Teses fortes, aprendizados de engenharia, provocações técnicas, lançamentos |
 | **Antes & Depois / Estudo de caso** | Split assimétrico ou comparativo lado a lado com provas visuais reais (UI, logo, código, render), rótulos enxutos e diferença concreta | Evolução das Agent Skills, redesigns, refatorações, otimizações reais |
 | **Diagrama & Arquitetura** | Fundo calmo (`#0e0e0e` ou `#f3eee6`), diagrama HTML+SVG ortogonal limpo (`editorial-diagram-design`) com 1 acento `#ff5a1f` no gargalo/caminho crítico | Fluxos de agentes, infraestrutura, segurança, arquitetura de sistemas |
