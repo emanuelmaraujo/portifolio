@@ -256,4 +256,14 @@ export const expansionAI: RecordDraft[] = ([
     limits: "O modo local privilegia PDFs textuais e pode enviar conteúdo ao provedor do modelo; local não significa offline. Recursos multimodais, MCP gerenciado e indexação de grandes acervos na nuvem têm condições próprias. A inferência na recuperação pode aumentar custo e latência. Benchmarks do fornecedor não substituem testes independentes. Em dezembro de 2026, o repositório tinha cerca de 40,9 mil estrelas; isso não equivale à maturidade em produção.",
     sources: sources(["Repositório oficial", "https://github.com/VectifyAI/PageIndex"], ["Documentação", "https://docs.pageindex.ai/"], ["Site oficial", "https://pageindex.ai/"], ["Thoughtworks Technology Radar · avaliação de abril de 2026", "https://www.thoughtworks.com/pt-br/radar/tools/pageindex"]),
   },
+  {
+    slug: "superpowers", title: "Superpowers · Engenharia de software com agentes", kind: "projetos", level: "Intermediário",
+    creator: maintainer("Jesse Vincent", "obra", "superpowers"), license: "MIT", reviewedAt: "2026-12-09",
+    tags: ["Agentes", "Skills", "Engenharia de software", "TDD", "Claude Code", "Codex", "Antigravity"],
+    summary: "Framework open source de skills que organiza o desenvolvimento assistido por IA desde a especificação e o planejamento até a implementação, revisão e verificação da entrega.",
+    decision: "Consulte para estruturar o trabalho de agentes de programação com requisitos claros, planos verificáveis, desenvolvimento orientado por testes e revisão independente. O projeto documenta integrações com Claude Code, Codex, Antigravity e Gemini CLI, entre outros ambientes.",
+    action: "Escolha uma tarefa de engenharia representativa e compare a execução com e sem o framework. Registre qualidade do plano, cobertura dos testes, regressões, evidências de conclusão e consumo de contexto. Avalie quais práticas complementam as skills já utilizadas.",
+    limits: "Instalação e ativação variam conforme o ambiente. Revise as instruções, hooks, scripts e permissões antes de habilitar o framework. Evite sobreposição de regras e confirme a eficácia com testes próprios; popularidade não comprova qualidade em produção.",
+    sources: sources(["Repositório oficial", "https://github.com/obra/superpowers"], ["Catálogo de skills", "https://github.com/obra/superpowers/tree/main/skills"], ["Licença MIT", "https://github.com/obra/superpowers/blob/main/LICENSE"]),
+  },
 ] satisfies AIDraft[]).map(aiEntry);
