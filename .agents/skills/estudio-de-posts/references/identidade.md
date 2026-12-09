@@ -2,12 +2,22 @@
 
 A identidade aprovada (cores, fontes, marca `A` escalonada e assinatura) vem de `config/perfil.json` → `marca`. **Preserve os pilares de reconhecimento** — contraste entre carvão (`#0e0e0e`) e papel quente (`#ece6dc` / `#f3eee6`), acento laranja racionado (`#ff5a1f` / `#c93e0c` em fundo claro), repertório tipográfico com `Inter` (limpa/editorial/dados), `IBM Plex Mono` (código/métricas) e `Instrument Serif` (pausa editorial pontual) e o símbolo geométrico em degraus — **sem aprisionar toda publicação ou todo slide na fórmula repetitiva de manchete em `Instrument Serif` itálico + palavra laranja**. Deixe a peça respirar com gráficos de dados limpos, grandes provas visuais reais e composições variadas conforme a ideia.
 
+## 0. Objetividade e cor por significado (pedido de 09/12, vale sobre o resto deste arquivo)
+
+- **Paleta livre por assunto.** As cores da marca não são obrigatórias nas peças. Só a **logo** é fixa (o `animar.cjs` injeta). Escolha a cor pelo significado do tema: vermelho para ataque/golpe/criminoso, azul ou verde para proteção/defesa/"faça isto", âmbar para alerta/em investigação, roxo para IA, e assim por diante. Uma cor de destaque dominante por peça (no máximo uma de apoio), aplicada em título, ilustração e ícones, para a peça ser reconhecida no feed antes de ser lida.
+- **Uma ideia por slide.** Título enorme (até ~6 palavras, 110–180 px), no máximo 2–3 linhas de apoio e uma ilustração grande que conte a ideia sozinha. Nada de listas longas, tabelas ou logs no slide.
+- **Arco de história no carrossel:** gancho → como funciona (a isca/a falha) → o estrago/o que aconteceu → como se proteger. 4 a 6 slides.
+- **Ilustração protagonista:** figuras chapadas em SVG (silhueta, notebook, servidor, cadeado, escudo, ícones) na cor do tema, ocupando metade ou mais do slide. Se faltar riqueza, proponha gerar ilustrações com IA, que custa créditos (pergunte antes).
+- **A profundidade vai para a legenda** e, no máximo, para o último slide (o "como se proteger" com nomes reais de serviço/regra). O slide comunica, a legenda explica.
+- Rodapé discreto com o perfil quando fizer sentido; a logo continua no canto.
+
 ## 1. Famílias Editoriais (Variação com Coerência)
 
 Escolha a família visual que amplifica o assunto, alternando polaridade (escuro vs. papel claro), escala e densidade para que o feed nunca vire repetição mecânica:
 
 | Família editorial | Polaridade / Composição | Melhor uso |
 | --- | --- | --- |
+| **Impacto objetivo (padrão desde 09/12)** | Fundo escuro ou sólido, cor do tema, título gigante por slide, ilustração chapada grande, 2–3 linhas de apoio | Golpes, incidentes, ataques, alertas e qualquer assunto para público amplo |
 | **Editorial tipográfico** | Papel claro `#ece6dc` ou carvão `#0e0e0e`, manchete monumental em `Instrument Serif` + contraste seco em `Inter`, espaço negativo generoso | Teses fortes, aprendizados de engenharia, provocações técnicas, lançamentos |
 | **Antes & Depois / Estudo de caso** | Split assimétrico ou comparativo lado a lado com provas visuais reais (UI, logo, código, render), rótulos enxutos e diferença concreta | Evolução das Agent Skills, redesigns, refatorações, otimizações reais |
 | **Diagrama & Arquitetura** | Fundo calmo (`#0e0e0e` ou `#f3eee6`), diagrama HTML+SVG ortogonal limpo (`editorial-diagram-design`) com 1 acento `#ff5a1f` no gargalo/caminho crítico | Fluxos de agentes, infraestrutura, segurança, arquitetura de sistemas |
@@ -38,4 +48,4 @@ Quando o formato escolhido for o vídeo rápido padronizado em `cenas.py`:
 
 ## 4. Evolução da Marca (Governança)
 
-A identidade atual em `config/perfil.json` permanece ativa até aprovação explícita de qualquer alteração. Mudanças de paleta, logo ou fontes devem ser propostas com comparação visual lado a lado antes de editar `config/perfil.json`.
+A logo e a assinatura em `config/perfil.json` continuam fixas; mudar a logo exige aprovação. A paleta das peças é livre por assunto (seção 0); as cores do perfil são só um ponto de partida.
