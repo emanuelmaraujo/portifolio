@@ -3,13 +3,20 @@
 // e a página expõe window.setT(id, t). Saída por slide: <prefixo>-N.png (quadro final),
 // <prefixo>-N.mp4 (animação 1080x1350) e, se pedido, <prefixo>-sequencia.mp4 (todos em sequência).
 // A logo do perfil (config/perfil.json) é inserida automaticamente em cada slide.
-// Áudio: por padrão cada MP4 leva trilha própria (pad grave + toque a cada data-in), normalizada em -16 LUFS.
-// --trilha <arquivo> usa uma trilha fornecida (cortada na duração, com fade); --mudo gera sem áudio.
-// Uso: node animar.cjs <mestre.html> <pasta-saida> <prefixo> [--fps 15] [--sequencia] [--gif] [--trilha f.mp3] [--mudo]
+// Áudio: trilha livre (CC0) de assets/sons/trilhas, contínua entre os slides, + efeitos CC0 de assets/sons/efeitos,
+// mixado e normalizado em -16 LUFS. Créditos em assets/sons/CREDITOS.md.
+// Efeitos: por padrão só uma "transicao" na primeira entrada de cada slide. Para outros, marque o elemento com
+// data-som="clique|toque-suave|alerta|transicao|transicao-curta" (ou data-som="nenhum" para calar a entrada).
+// --trilha <nome-ou-arquivo> escolhe a trilha (padrão: sorteada pelo prefixo); --sem-efeitos tira os efeitos; --mudo gera sem áudio.
+// Uso: node animar.cjs <mestre.html> <pasta-saida> <prefixo> [--fps 15] [--sequencia] [--gif] [--trilha data-packet] [--sem-efeitos] [--mudo]
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');const path=require('path');
 (async()=>{
  const a=process.argv.slice(2);const [html,out,pre]=a;const fps=+(a[a.indexOf('--fps')+1]||15)||15;
- const seq=a.includes('--sequencia'),gif=a.includes('--gif'),mudo=a.includes('--mudo');const trilha=a.includes('--trilha')?path.resolve(a[a.indexOf('--trilha')+1]):null;let off=0;fs.mkdirSync(out,{recursive:true});
+ const seq=a.includes('--sequencia'),gif=a.includes('--gif'),mudo=a.includes('--mudo');const semFx=a.includes('--sem-efeitos');const SONS=path.join(__dirname,'..','assets','sons');
+ const trilhas=fs.readdirSync(path.join(SONS,'trilhas')).filter(f=>f.endsWith('.mp3')).sort();
+ const pedida=a.includes('--trilha')?a[a.indexOf('--trilha')+1]:null;
+ const trilha=pedida?(fs.existsSync(pedida)?path.resolve(pedida):path.join(SONS,'trilhas',pedida.replace(/\.mp3$/,'')+'.mp3')):path.join(SONS,'trilhas',trilhas[[...pre].reduce((h,c)=>h+c.charCodeAt(0),0)%trilhas.length]);
+ const VOL={transicao:0.35,'transicao-curta':0.35,clique:1.6,'toque-suave':1.4,alerta:1.2};let off=0;fs.mkdirSync(out,{recursive:true});
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
  await p.goto('file://'+path.resolve(html),{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
  // Logo do perfil em todo slide (canto superior direito), salvo data-sem-logo no slide.
@@ -20,7 +27,10 @@ const {chromium}=require('playwright');const {execFileSync}=require('child_proce
    d.style.cssText=`position:absolute;right:88px;top:74px;width:${w}px;height:${h}px;z-index:50`;
    d.innerHTML=`<svg width="${w}" height="${h}" viewBox="${lg.viewbox}">${lg.svg.replaceAll('{principal}',escuro?'#ece6dc':'#0e0e0e').replaceAll('{destaque}','#ff5a1f')}</svg>`;
    if(getComputedStyle(sl).position==='static')sl.style.position='relative';sl.appendChild(d);});},logo);
- const slides=await p.$$eval('section.slide',s=>s.map(x=>({id:x.id,dur:+(x.dataset.dur||6),ins:[...new Set([...x.querySelectorAll('[data-in]')].map(e=>+e.dataset.in).filter(v=>v>=0))].sort((m,n)=>m-n)})));
+ const slides=await p.$$eval('section.slide',s=>s.map(x=>({id:x.id,dur:+(x.dataset.dur||6),sons:(()=>{const els=[...x.querySelectorAll('[data-in]')].filter(e=>+e.dataset.in>=0).sort((m,n)=>m.dataset.in-n.dataset.in);
+   const r=els.filter(e=>e.dataset.som&&e.dataset.som!=='nenhum').map(e=>({t:+e.dataset.in,som:e.dataset.som}));
+   if(els.length&&!els[0].dataset.som)r.unshift({t:+els[0].dataset.in,som:'transicao'});
+   return r.filter((v,i)=>r.findIndex(w=>w.t===v.t&&w.som===v.som)===i);})()})));
  const lista=[];
  for(const [i,s] of slides.entries()){
   const tmp=fs.mkdtempSync(path.join(out,'q'));const el=await p.$('#'+s.id);
@@ -29,12 +39,12 @@ const {chromium}=require('playwright');const {execFileSync}=require('child_proce
   const base=`${out}/${pre}-${i+1}`;fs.copyFileSync(`${tmp}/f${String(n-1).padStart(4,'0')}.png`,base+'.png');
   const vid=mudo?base+'.mp4':`${tmp}/v.mp4`;
   execFileSync('ffmpeg',['-loglevel','error','-y','-framerate',''+fps,'-i',`${tmp}/f%04d.png`,'-c:v','libx264','-preset','slow','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart',vid]);
-  if(!mudo){const d=s.dur,fo=Math.max(0,d-0.8);let ain;
-   if(trilha){ain=['-ss',''+off,'-i',trilha];off+=d;}
-   else{const toques=s.ins.map(ti=>`0.22*sin(2*PI*1320*t)*exp(-28*(t-${ti}))*gte(t,${ti})`).join('+')||'0';
-    const pad='0.05*(sin(2*PI*110*t)+0.6*sin(2*PI*164.8*t)+0.35*sin(2*PI*261.6*t))*(0.75+0.25*sin(2*PI*0.25*t))';
-    ain=['-f','lavfi','-i',`aevalsrc=exprs='${pad}+${toques}':s=44100:d=${d}`];}
-   execFileSync('ffmpeg',['-loglevel','error','-y','-i',vid,...ain,'-filter_complex',`[1:a]atrim=0:${d},asetpts=N/SR/TB,aformat=channel_layouts=stereo,afade=t=in:d=0.4,afade=t=out:st=${fo}:d=0.8,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100[a]`,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','128k','-t',''+d,'-movflags','+faststart',base+'.mp4']);}
+  if(!mudo){const d=s.dur,fo=Math.max(0,d-0.8);
+   const fx=semFx?[]:s.sons.filter(e=>VOL[e.som]&&e.t<d);
+   const ins=['-i',vid,'-stream_loop','-1','-i',trilha,...fx.flatMap(e=>['-i',path.join(SONS,'efeitos',e.som+'.wav')])];off+=d;
+   const fxf=fx.map((e,k)=>`[${k+2}:a]aformat=channel_layouts=stereo,aresample=44100,volume=${VOL[e.som]},adelay=${Math.round(e.t*1000)}:all=1[f${k}];`).join('');
+   const mix=fx.length?`[m]${fx.map((e,k)=>`[f${k}]`).join('')}amix=inputs=${fx.length+1}:normalize=0:duration=first[x];[x]`:'[m]';
+   execFileSync('ffmpeg',['-loglevel','error','-y',...ins,'-filter_complex',`[1:a]atrim=${off-d}:${off},asetpts=N/SR/TB,aformat=channel_layouts=stereo,aresample=44100,volume=0.8[m];${fxf}${mix}afade=t=in:d=0.4,afade=t=out:st=${fo}:d=0.8,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100[a]`,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','128k','-t',''+d,'-movflags','+faststart',base+'.mp4']);}
   if(gif) execFileSync('ffmpeg',['-loglevel','error','-y','-framerate',''+fps,'-i',`${tmp}/f%04d.png`,'-vf','fps=12,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];[b][p]paletteuse=dither=none',base+'.gif']);
   fs.rmSync(tmp,{recursive:true});lista.push(base+'.mp4');console.log('ok',base);
  }
