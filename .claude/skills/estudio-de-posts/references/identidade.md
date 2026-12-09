@@ -2,15 +2,23 @@
 
 A identidade aprovada (cores, fontes, marca `A` escalonada e assinatura) vem de `config/perfil.json` → `marca`. **Preserve os pilares de reconhecimento** — contraste entre carvão (`#0e0e0e`) e papel quente (`#ece6dc` / `#f3eee6`), acento laranja racionado (`#ff5a1f` / `#c93e0c` em fundo claro), repertório tipográfico com `Inter` (limpa/editorial/dados), `IBM Plex Mono` (código/métricas) e `Instrument Serif` (pausa editorial pontual) e o símbolo geométrico em degraus — **sem aprisionar toda publicação ou todo slide na fórmula repetitiva de manchete em `Instrument Serif` itálico + palavra laranja**. Deixe a peça respirar com gráficos de dados limpos, grandes provas visuais reais e composições variadas conforme a ideia.
 
-## 0. Objetividade e cor por significado (pedido de 09/12, vale sobre o resto deste arquivo)
+## 0. Padrão de qualidade: objetivo, claro e marcante (vale sobre o resto deste arquivo)
 
-O princípio é **objetividade e fácil compreensão**, não um estilo fixo. O carrossel de referência (isca → armadilha → estrago → como se proteger) é exemplo do resultado esperado, não molde: o visual continua variando de peça para peça (famílias abaixo, ilustração, foto de tela, diagrama, tipografia).
+Isto descreve o resultado esperado, não uma receita. Decida composição, tipografia, cor e ritmo pela ideia de cada peça.
 
-- **Teste dos 3 segundos:** cada slide é entendido numa olhada. Uma ideia por slide, título curto e grande, poucas linhas de apoio, um elemento visual que explica a ideia. Nada de listas longas, tabelas ou logs densos no slide.
-- **A complexidade fica na legenda.** Mecanismo, contexto, fontes e detalhes técnicos vão no texto do post; o slide só leva o essencial. O último slide pode trazer o "o que fazer" com nomes reais de serviço ou regra, de forma enxuta.
-- **Paleta livre por assunto.** As cores da marca não são obrigatórias; só a **logo** é fixa (o `animar.cjs` injeta). Escolha a cor pelo significado quando ajudar: vermelho para ataque/golpe, azul ou verde para proteção, âmbar para alerta, roxo para IA. Uma cor dominante por peça.
-- **Sequência que conta uma história** quando for carrossel (ex.: o que aconteceu → como funciona → o impacto → o que fazer), com transição clara entre slides.
-- **Ilustração em vetor primeiro.** Desenhe em SVG (figuras chapadas, ícones, cenas simples) sempre que possível. Quando o vetor não der conta, pode gerar ilustração com IA mesmo gastando créditos (autorizado em 09/12), mantendo o estilo coerente na peça.
+**O que se espera de uma boa peça**
+- **Entendida numa olhada.** Quem rola o feed capta a mensagem antes de decidir ler. Cada slide sustenta uma ideia, e o visual ajuda a explicá-la em vez de enfeitar.
+- **Para no feed.** Tem contraste, hierarquia evidente e um elemento visual protagonista. Não parece template e não repete a cara do post anterior.
+- **Conta uma história** quando é carrossel: cada slide leva ao próximo, e o último entrega algo que a pessoa pode fazer.
+- **Útil de verdade.** A ação final é concreta (serviço, caminho, regra real), não um conselho genérico.
+- **Cor com significado.** A cor serve ao assunto e à emoção da peça (perigo, proteção, alerta, tecnologia), sem obrigação de usar a paleta da marca. A logo do perfil é a única constante.
+- **Ilustração autoral.** Preferir desenho vetorial próprio; usar imagem gerada por IA quando ela elevar claramente o resultado.
+
+**Onde fica a profundidade**
+O slide comunica; a legenda explica. Contexto, mecanismo, fontes e detalhes técnicos vão para o texto do post.
+
+**Sinais de que ainda não está bom**
+Slide que precisa ser lido duas vezes, parede de texto, várias ideias disputando atenção, ilustração decorativa que não explica nada, visual igual ao último post, ação final vaga.
 
 ## 1. Famílias Editoriais (Variação com Coerência)
 
@@ -18,7 +26,7 @@ Escolha a família visual que amplifica o assunto, alternando polaridade (escuro
 
 | Família editorial | Polaridade / Composição | Melhor uso |
 | --- | --- | --- |
-| **Impacto objetivo** | Fundo escuro ou sólido, cor do tema, título gigante por slide, ilustração chapada grande, 2–3 linhas de apoio | Golpes, incidentes, ataques, alertas e qualquer assunto para público amplo |
+| **Impacto objetivo** | Fundo sólido, cor do tema, título dominante por slide, ilustração grande, pouco texto de apoio | Golpes, incidentes, ataques, alertas e qualquer assunto para público amplo |
 | **Editorial tipográfico** | Papel claro `#ece6dc` ou carvão `#0e0e0e`, manchete monumental em `Instrument Serif` + contraste seco em `Inter`, espaço negativo generoso | Teses fortes, aprendizados de engenharia, provocações técnicas, lançamentos |
 | **Antes & Depois / Estudo de caso** | Split assimétrico ou comparativo lado a lado com provas visuais reais (UI, logo, código, render), rótulos enxutos e diferença concreta | Evolução das Agent Skills, redesigns, refatorações, otimizações reais |
 | **Diagrama & Arquitetura** | Fundo calmo (`#0e0e0e` ou `#f3eee6`), diagrama HTML+SVG ortogonal limpo (`editorial-diagram-design`) com 1 acento `#ff5a1f` no gargalo/caminho crítico | Fluxos de agentes, infraestrutura, segurança, arquitetura de sistemas |
