@@ -3,16 +3,16 @@
 // e a página expõe window.setT(id, t). Saída por slide: <prefixo>-N.png (quadro final),
 // <prefixo>-N.mp4 (animação 1080x1350) e, se pedido, <prefixo>-sequencia.mp4 (todos em sequência).
 // A logo do perfil (config/perfil.json) é inserida automaticamente em cada slide.
-// Áudio: trilha livre (CC0) de assets/sons/trilhas, contínua entre os slides, + efeitos CC0 de assets/sons/efeitos,
+// Áudio: DESLIGADO por padrão (pedido de 09/12). Com --com-som: trilha livre (CC0) de assets/sons/trilhas, contínua entre os slides, + efeitos CC0 de assets/sons/efeitos,
 // mixado e normalizado em -16 LUFS. Créditos em assets/sons/CREDITOS.md.
 // Efeitos: por padrão só uma "transicao" na primeira entrada de cada slide. Para outros, marque o elemento com
 // data-som="clique|toque-suave|alerta|transicao|transicao-curta" (ou data-som="nenhum" para calar a entrada).
-// --trilha <nome-ou-arquivo> escolhe a trilha (padrão: sorteada pelo prefixo); --sem-efeitos tira os efeitos; --mudo gera sem áudio.
-// Uso: node animar.cjs <mestre.html> <pasta-saida> <prefixo> [--fps 15] [--sequencia] [--gif] [--trilha data-packet] [--sem-efeitos] [--mudo]
+// --trilha <nome-ou-arquivo> escolhe a trilha (padrão: sorteada pelo prefixo); --sem-efeitos tira os efeitos.
+// Uso: node animar.cjs <mestre.html> <pasta-saida> <prefixo> [--fps 15] [--sequencia] [--gif] [--com-som [--trilha data-packet] [--sem-efeitos]]
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');const path=require('path');
 (async()=>{
  const a=process.argv.slice(2);const [html,out,pre]=a;const fps=+(a[a.indexOf('--fps')+1]||15)||15;
- const seq=a.includes('--sequencia'),gif=a.includes('--gif'),mudo=a.includes('--mudo');const semFx=a.includes('--sem-efeitos');const SONS=path.join(__dirname,'..','assets','sons');
+ const seq=a.includes('--sequencia'),gif=a.includes('--gif'),mudo=!a.includes('--com-som');const semFx=a.includes('--sem-efeitos');const SONS=path.join(__dirname,'..','assets','sons');
  const trilhas=fs.readdirSync(path.join(SONS,'trilhas')).filter(f=>f.endsWith('.mp3')).sort();
  const pedida=a.includes('--trilha')?a[a.indexOf('--trilha')+1]:null;
  const trilha=pedida?(fs.existsSync(pedida)?path.resolve(pedida):path.join(SONS,'trilhas',pedida.replace(/\.mp3$/,'')+'.mp3')):path.join(SONS,'trilhas',trilhas[[...pre].reduce((h,c)=>h+c.charCodeAt(0),0)%trilhas.length]);

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#0b1020;--vermelho:#ff3b47;--verde:#22c55e;--texto:#f5f7fb;--apoio:#a9b3c9;--cartao:#161d33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--texto)}
+.slide.bom{background:#06170e}
+.abs{position:absolute}
+.kick{left:72px;top:84px;font-size:30px;font-weight:800;letter-spacing:.14em}
+.r{color:var(--vermelho)}.g{color:var(--verde)}
+.base{position:absolute;left:72px;right:72px;bottom:140px;display:flex;flex-direction:column;gap:30px}
+.arte{left:0;right:0;top:160px;height:560px;display:flex;justify-content:center;align-items:center}
+h1{font-size:112px;font-weight:900;letter-spacing:-.045em;line-height:.98}
+.apoio{font-size:38px;font-weight:500;line-height:1.3;color:var(--apoio)}
+.apoio b{color:var(--texto);font-weight:800}
+.rod{left:72px;bottom:56px;font-size:24px;font-weight:600;color:#5d6885;letter-spacing:.04em}
+.passo{position:absolute;right:72px;bottom:52px;font-size:24px;font-weight:800;color:#5d6885}
+.lista{left:72px;right:72px;top:600px;display:grid;gap:26px}
+.item{display:grid;grid-template-columns:96px 1fr;align-items:center;background:#0d2a19;border:2px solid #1d5e36;border-radius:28px;padding:26px 30px}
+.item .n{width:72px;height:72px;border-radius:50%;background:var(--verde);color:#05210f;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.item .t{font-size:44px;font-weight:900;letter-spacing:-.02em;line-height:1.08}
+.item .p{font-size:30px;color:#a7d8b8;margin-top:6px;line-height:1.25}
+</style></head><body>
+
+<!-- 1. Gancho -->
+<section class="slide" id="s1" data-dur="5">
+  <div class="abs kick r" data-in="0" data-fx="fade">GOLPE DA FALSA CENTRAL</div>
+  <div class="abs arte" data-in="0.2" data-fx="scale">
+    <svg width="560" height="600" viewBox="0 0 560 600">
+      <circle cx="280" cy="300" r="250" fill="#ff3b47" opacity=".08"/><circle cx="280" cy="300" r="190" fill="#ff3b47" opacity=".1"/>
+      <rect x="160" y="60" width="240" height="480" rx="40" fill="#1b2340" stroke="#2c3760" stroke-width="6"/>
+      <rect x="182" y="100" width="196" height="400" rx="18" fill="#0f1530"/>
+      <text x="280" y="190" text-anchor="middle" font-family="Inter" font-size="22" font-weight="600" fill="#a9b3c9">chamada recebida</text>
+      <text x="280" y="232" text-anchor="middle" font-family="Inter" font-size="30" font-weight="900" fill="#f5f7fb">Central do</text>
+      <text x="280" y="268" text-anchor="middle" font-family="Inter" font-size="30" font-weight="900" fill="#f5f7fb">Banco</text>
+      <text x="280" y="304" text-anchor="middle" font-family="Inter" font-size="22" font-weight="600" fill="#a9b3c9">0800 ••• ••••</text>
+      <circle cx="230" cy="420" r="34" fill="#ff3b47"/><rect x="214" y="414" width="32" height="12" rx="6" fill="#fff"/>
+      <circle cx="330" cy="420" r="34" fill="#22c55e"/><rect x="314" y="414" width="32" height="12" rx="6" fill="#fff" transform="rotate(-35 330 420)"/>
+      <g fill="none" stroke="#ff3b47" stroke-width="8" stroke-linecap="round">
+        <path d="M110 220 q-30 80 0 160"/><path d="M70 190 q-50 110 0 220"/>
+        <path d="M450 220 q30 80 0 160"/><path d="M490 190 q50 110 0 220"/>
+      </g>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">O banco ligou? <span class="r">Desligue.</span></h1>
+    <div class="apoio" data-in="1.2" data-fx="up">Como funciona um dos golpes mais comuns por telefone, em 4 slides.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="passo">1/5 →</div>
+</section>
+
+<!-- 2. A isca -->
+<section class="slide" id="s2" data-dur="5">
+  <div class="abs kick r" data-in="0" data-fx="fade">01 · A ISCA</div>
+  <div class="abs arte" data-in="0.2" data-fx="up">
+    <svg width="760" height="560" viewBox="0 0 760 560">
+      <rect x="60" y="40" width="640" height="300" rx="36" fill="#161d33" stroke="#2c3760" stroke-width="4"/>
+      <circle cx="140" cy="120" r="40" fill="#ff3b47"/><text x="140" y="136" text-anchor="middle" font-family="Inter" font-size="48" font-weight="900" fill="#fff">!</text>
+      <text x="205" y="108" font-family="Inter" font-size="28" font-weight="600" fill="#a9b3c9">SMS · agora</text>
+      <text x="205" y="150" font-family="Inter" font-size="36" font-weight="900" fill="#f5f7fb">Compra de R$ 4.879,90</text>
+      <text x="100" y="225" font-family="Inter" font-size="34" font-weight="600" fill="#f5f7fb">aprovada no seu cartão.</text>
+      <text x="100" y="275" font-family="Inter" font-size="34" font-weight="600" fill="#f5f7fb">Não reconhece? Ligue <tspan fill="#ff3b47" font-weight="900">0800 ...</tspan></text>
+      <path d="M380 380 v120" stroke="#ff3b47" stroke-width="10" stroke-dasharray="18 14" stroke-linecap="round"/>
+      <path d="M350 480 l30 40 l30 -40" fill="none" stroke="#ff3b47" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">"Compra suspeita no seu cartão"</h1>
+    <div class="apoio" data-in="1.2" data-fx="up">Chega por <b>SMS ou ligação</b>, com o nome do banco certinho. O número é dos golpistas.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="passo">2/5 →</div>
+</section>
+
+<!-- 3. A armadilha -->
+<section class="slide" id="s3" data-dur="5">
+  <div class="abs kick r" data-in="0" data-fx="fade">02 · A ARMADILHA</div>
+  <div class="abs arte" data-in="0.2" data-fx="scale">
+    <svg width="820" height="560" viewBox="0 0 820 560">
+      <rect x="60" y="120" width="180" height="340" rx="30" fill="#1b2340" stroke="#2c3760" stroke-width="5"/>
+      <rect x="78" y="150" width="144" height="270" rx="12" fill="#0f1530"/>
+      <text x="150" y="300" text-anchor="middle" font-family="Inter" font-size="46" font-weight="900" fill="#22c55e">PIX</text>
+      <g stroke="#ff3b47" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M270 290 H520"/><path d="M490 255 l38 35 l-38 35"/>
+      </g>
+      <text x="395" y="250" text-anchor="middle" font-family="Inter" font-size="28" font-weight="800" fill="#ff3b47">"conta segura"</text>
+      <path d="M545 470 C545 360 600 318 660 318 C720 318 775 360 775 470 Z" fill="#2a1420" stroke="#ff3b47" stroke-width="6"/>
+      <circle cx="660" cy="230" r="80" fill="#2a1420" stroke="#ff3b47" stroke-width="6"/>
+      <rect x="592" y="206" width="136" height="38" rx="19" fill="#ff3b47"/>
+      <circle cx="628" cy="225" r="9" fill="#0b1020"/><circle cx="692" cy="225" r="9" fill="#0b1020"/>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">"Passe o dinheiro para a <span class="r">conta segura</span>"</h1>
+    <div class="apoio" data-in="1.2" data-fx="up">Pedem <b>Pix, senha, código</b> ou instalar um app "de proteção". Conta segura não existe.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="passo">3/5 →</div>
+</section>
+
+<!-- 4. O estrago -->
+<section class="slide" id="s4" data-dur="5">
+  <div class="abs kick r" data-in="0" data-fx="fade">03 · O ESTRAGO</div>
+  <div class="abs arte" data-in="0.2" data-fx="up">
+    <svg width="760" height="560" viewBox="0 0 760 560">
+      <rect x="120" y="60" width="520" height="300" rx="36" fill="#161d33" stroke="#2c3760" stroke-width="4"/>
+      <text x="170" y="130" font-family="Inter" font-size="30" font-weight="600" fill="#a9b3c9">Saldo disponível</text>
+      <text x="170" y="230" font-family="Inter" font-size="96" font-weight="900" fill="#ff3b47">R$ 0,00</text>
+      <text x="170" y="300" font-family="Inter" font-size="28" font-weight="600" fill="#a9b3c9">3 Pix enviados · há 4 min</text>
+      <g fill="#ff3b47"><circle cx="230" cy="450" r="26"/><circle cx="380" cy="450" r="26"/><circle cx="530" cy="450" r="26"/></g>
+      <g stroke="#ff3b47" stroke-width="6" stroke-dasharray="10 10"><path d="M256 450 H354"/><path d="M406 450 H504"/><path d="M556 450 H660"/></g>
+      <text x="380" y="520" text-anchor="middle" font-family="Inter" font-size="26" font-weight="700" fill="#a9b3c9">conta laranja → conta laranja → ...</text>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">O dinheiro some em minutos</h1>
+    <div class="apoio" data-in="1.2" data-fx="up">O Pix cai na hora e é <b>espalhado por várias contas</b> para dificultar a devolução.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="passo">4/5 →</div>
+</section>
+
+<!-- 5. Como se proteger -->
+<section class="slide bom" id="s5" data-dur="7">
+  <div class="abs kick g" data-in="0" data-fx="fade">04 · COMO SE PROTEGER</div>
+  <div class="abs" style="left:72px;top:150px" data-in="0.2" data-fx="scale">
+    <svg width="150" height="170" viewBox="0 0 150 170"><path d="M75 8 L140 32 V82 C140 126 112 152 75 164 C38 152 10 126 10 82 V32 Z" fill="#22c55e"/><path d="M45 86 l22 22 l40 -44" fill="none" stroke="#05210f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h1 class="abs" style="left:72px;right:72px;top:340px;font-size:104px" data-in="0.5" data-fx="up">Desligue. <span class="g">Ligue você.</span></h1>
+  <div class="abs lista">
+    <div class="item" data-in="1.4" data-fx="left"><div class="n">1</div><div><div class="t">Ligue no número do verso do cartão</div><div class="p">Ou abra o app do banco. Nunca o número que te passaram.</div></div></div>
+    <div class="item" data-in="2.2" data-fx="left"><div class="n">2</div><div><div class="t">Banco não pede Pix, senha nem app</div><div class="p">Pediu qualquer um dos três: é golpe.</div></div></div>
+    <div class="item" data-in="3.0" data-fx="left"><div class="n">3</div><div><div class="t">Caiu? Peça o MED na hora</div><div class="p">No app do banco, contestação do Pix (até 80 dias). E registre B.O.</div></div></div>
+  </div>
+  <div class="abs rod" style="color:#3f7a55">emanuelaraujo.com.br · salve e mande para quem precisa</div>
+</section>
+
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(id,t){document.querySelectorAll('#'+id+' [data-in]').forEach(el=>{const k=ease((t-parseFloat(el.dataset.in))/0.55),fx=el.dataset.fx;el.style.opacity=k;
+ if(fx==='up')el.style.translate=`0 ${(1-k)*50}px`;else if(fx==='left')el.style.translate=`${(1-k)*-50}px 0`;else if(fx==='scale')el.style.scale=0.85+0.15*k;});}
+window.setT=setT;document.querySelectorAll('section.slide').forEach(s=>setT(s.id,99));
+</script>
+</body></html>
