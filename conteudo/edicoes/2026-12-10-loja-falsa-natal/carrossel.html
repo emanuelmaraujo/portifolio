@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=block" rel="stylesheet">
+<style>
+:root{--papel:#fff6ea;--tinta:#1d1410;--verm:#d7263d;--ouro:#f2a541;--verde:#1f8a4c;--apoio:#6b5a4e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--papel);color:var(--tinta)}
+.slide.bom{background:#eaf6ee}
+.abs{position:absolute}
+.tag{left:72px;top:82px;padding:10px 22px;border-radius:999px;font-size:26px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--verm)}
+.bom .tag{background:var(--verde)}
+.arte{left:0;right:0;top:170px;height:580px;display:flex;justify-content:center;align-items:center}
+.base{position:absolute;left:72px;right:72px;bottom:130px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:108px;font-weight:900;letter-spacing:-.045em;line-height:.98}
+h1 .r{color:var(--verm)}h1 .g{color:var(--verde)}
+.apoio{font-size:38px;font-weight:500;line-height:1.3;color:var(--apoio)}
+.apoio b{color:var(--tinta);font-weight:800}
+.rod{left:72px;bottom:52px;font-size:24px;font-weight:600;color:#a8968a}
+.pg{right:72px;bottom:50px;font-size:24px;font-weight:800;color:#a8968a}
+.lista{left:72px;right:72px;top:560px;display:grid;gap:24px}
+.item{display:grid;grid-template-columns:92px 1fr;align-items:center;background:#fff;border:3px solid #bfe3cc;border-radius:28px;padding:24px 28px}
+.item .n{width:70px;height:70px;border-radius:50%;background:var(--verde);color:#fff;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.item .t{font-size:42px;font-weight:900;letter-spacing:-.02em;line-height:1.08}
+.item .p{font-size:29px;color:#4a6a55;margin-top:6px;line-height:1.25}
+</style></head><body>
+
+<section class="slide" id="s1" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">GOLPE DE NATAL</div>
+  <div class="abs arte" data-in="0.2" data-fx="scale">
+    <svg width="620" height="580" viewBox="0 0 620 580">
+      <rect x="150" y="250" width="320" height="270" rx="18" fill="#d7263d"/>
+      <rect x="120" y="190" width="380" height="90" rx="18" fill="#b81d31"/>
+      <rect x="290" y="190" width="40" height="330" fill="#f2a541"/>
+      <path d="M310 190 C250 120 190 150 230 190 Z M310 190 C370 120 430 150 390 190 Z" fill="#f2a541"/>
+      <circle cx="470" cy="150" r="96" fill="#1d1410"/>
+      <text x="470" y="150" text-anchor="middle" font-family="Inter" font-size="64" font-weight="900" fill="#fff">-80%</text>
+      <text x="470" y="192" text-anchor="middle" font-family="Inter" font-size="24" font-weight="800" fill="#f2a541">SÓ HOJE</text>
+      <text x="310" y="420" text-anchor="middle" font-family="Inter" font-size="120" font-weight="900" fill="#fff">?</text>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">Barato demais? <span class="r">Pode ser loja falsa.</span></h1>
+    <div class="apoio" data-in="1.2" data-fx="up">Como o golpe das compras de fim de ano funciona, em 4 slides.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">1/5 →</div>
+</section>
+
+<section class="slide" id="s2" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">01 · A ISCA</div>
+  <div class="abs arte" data-in="0.2" data-fx="up">
+    <svg width="560" height="580" viewBox="0 0 560 580">
+      <rect x="130" y="20" width="300" height="540" rx="44" fill="#1d1410"/>
+      <rect x="150" y="70" width="260" height="450" rx="16" fill="#fff"/>
+      <text x="170" y="108" font-family="Inter" font-size="18" font-weight="700" fill="#a8968a">Patrocinado</text>
+      <rect x="170" y="124" width="220" height="170" rx="12" fill="#ffe1d6"/>
+      <rect x="230" y="160" width="100" height="100" rx="10" fill="#d7263d"/><rect x="272" y="160" width="16" height="100" fill="#f2a541"/>
+      <text x="170" y="336" font-family="Inter" font-size="26" font-weight="900" fill="#1d1410">Fone XPro</text>
+      <text x="170" y="372" font-family="Inter" font-size="22" font-weight="600" fill="#a8968a" text-decoration="line-through">R$ 1.499</text>
+      <text x="290" y="372" font-family="Inter" font-size="30" font-weight="900" fill="#d7263d">R$ 299</text>
+      <rect x="170" y="400" width="220" height="46" rx="10" fill="#fff1d6"/>
+      <text x="280" y="431" text-anchor="middle" font-family="Inter" font-size="22" font-weight="800" fill="#b35c00">acaba em 09:59</text>
+      <rect x="170" y="460" width="220" height="44" rx="22" fill="#d7263d"/>
+      <text x="280" y="490" text-anchor="middle" font-family="Inter" font-size="22" font-weight="800" fill="#fff">COMPRAR</text>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">O anúncio grita <span class="r">"só hoje"</span></h1>
+    <div class="apoio" data-in="1.2" data-fx="up">Aparece patrocinado na rede social ou no WhatsApp, com desconto absurdo e <b>contagem regressiva</b> para você não pensar.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">2/5 →</div>
+</section>
+
+<section class="slide" id="s3" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">02 · A ARMADILHA</div>
+  <div class="abs arte" data-in="0.2" data-fx="scale">
+    <svg width="860" height="560" viewBox="0 0 860 560">
+      <rect x="60" y="60" width="740" height="420" rx="28" fill="#fff" stroke="#e8d9c9" stroke-width="4"/>
+      <rect x="60" y="60" width="740" height="70" rx="28" fill="#f4e7d8"/>
+      <rect x="110" y="74" width="640" height="44" rx="22" fill="#fff"/>
+      <text x="134" y="106" font-family="Inter" font-size="30" font-weight="700" fill="#1d1410">loja-oficial-<tspan fill="#d7263d" font-weight="900">natal24h.shop</tspan></text>
+      <circle cx="430" cy="96" r="0"/>
+      <rect x="110" y="170" width="300" height="230" rx="16" fill="#ffe1d6"/><rect x="200" y="225" width="120" height="120" rx="12" fill="#d7263d"/><rect x="250" y="225" width="20" height="120" fill="#f2a541"/>
+      <text x="460" y="230" font-family="Inter" font-size="32" font-weight="900" fill="#1d1410">Pague no Pix</text>
+      <text x="460" y="275" font-family="Inter" font-size="32" font-weight="900" fill="#d7263d">e ganhe +10%</text>
+      <text x="460" y="330" font-family="Inter" font-size="24" font-weight="600" fill="#a8968a">CNPJ: não informado</text>
+      <text x="460" y="368" font-family="Inter" font-size="24" font-weight="600" fill="#a8968a">Fale conosco: só WhatsApp</text>
+      <circle cx="700" cy="110" r="0"/>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">Site copiado, <span class="r">endereço estranho</span></h1>
+    <div class="apoio" data-in="1.2" data-fx="up">Usa a marca de uma loja conhecida, empurra <b>Pix com desconto</b> e não mostra CNPJ nem contato real.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">3/5 →</div>
+</section>
+
+<section class="slide" id="s4" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">03 · O ESTRAGO</div>
+  <div class="abs arte" data-in="0.2" data-fx="up">
+    <svg width="760" height="560" viewBox="0 0 760 560">
+      <rect x="230" y="200" width="300" height="240" rx="12" fill="none" stroke="#d7263d" stroke-width="10" stroke-dasharray="26 18"/>
+      <text x="380" y="345" text-anchor="middle" font-family="Inter" font-size="110" font-weight="900" fill="#d7263d">∅</text>
+      <rect x="120" y="60" width="520" height="96" rx="22" fill="#1d1410"/>
+      <text x="380" y="120" text-anchor="middle" font-family="Inter" font-size="34" font-weight="900" fill="#fff">Em transporte há 23 dias</text>
+      <text x="380" y="510" text-anchor="middle" font-family="Inter" font-size="28" font-weight="700" fill="#6b5a4e">o site some, o WhatsApp para de responder</text>
+    </svg>
+  </div>
+  <div class="base">
+    <h1 data-in="0.6" data-fx="up">O presente <span class="r">nunca chega</span></h1>
+    <div class="apoio" data-in="1.2" data-fx="up">O dinheiro do Pix já foi embora, e se você digitou o cartão, <b>os dados dele também</b>.</div>
+  </div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">4/5 →</div>
+</section>
+
+<section class="slide bom" id="s5" data-dur="7">
+  <div class="abs tag" data-in="0" data-fx="fade">04 · COMO SE PROTEGER</div>
+  <div class="abs" style="left:72px;top:160px" data-in="0.2" data-fx="scale">
+    <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="#1f8a4c"/><path d="M40 72 l20 20 l40 -44" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h1 class="abs" style="left:72px;right:72px;top:330px;font-size:100px" data-in="0.5" data-fx="up">Desconfie do preço. <span class="g">Confira a loja.</span></h1>
+  <div class="abs lista">
+    <div class="item" data-in="1.4" data-fx="left"><div class="n">1</div><div><div class="t">Digite o endereço da loja</div><div class="p">Ou abra o app oficial. Não entre pelo anúncio.</div></div></div>
+    <div class="item" data-in="2.2" data-fx="left"><div class="n">2</div><div><div class="t">Procure no "Evite esses sites"</div><div class="p">Lista do Procon-SP com lojas denunciadas.</div></div></div>
+    <div class="item" data-in="3.0" data-fx="left"><div class="n">3</div><div><div class="t">Pague com cartão virtual</div><div class="p">Dá para contestar e cancelar. Pix para loja desconhecida, não.</div></div></div>
+  </div>
+  <div class="abs rod" style="color:#5f9a74">emanuelaraujo.com.br · mande para quem vai comprar presente</div>
+</section>
+
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(id,t){document.querySelectorAll('#'+id+' [data-in]').forEach(el=>{const k=ease((t-parseFloat(el.dataset.in))/0.55),fx=el.dataset.fx;el.style.opacity=k;
+ if(fx==='up')el.style.translate=`0 ${(1-k)*50}px`;else if(fx==='left')el.style.translate=`${(1-k)*-50}px 0`;else if(fx==='scale')el.style.scale=0.85+0.15*k;});}
+window.setT=setT;document.querySelectorAll('section.slide').forEach(s=>setT(s.id,99));
+</script>
+</body></html>
