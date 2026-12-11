@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#0f1115;--painel:#181c24;--linha:#2a303c;--verde:#3ddc84;--ambar:#ffb020;--texto:#f3f5f9;--apoio:#a7afbf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--texto)}
+.abs{position:absolute}
+.kick{left:72px;top:86px;font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;color:var(--apoio);letter-spacing:.01em}
+.painel{left:72px;right:72px;top:160px;background:var(--painel);border:2px solid var(--linha);border-radius:28px;padding:38px 44px}
+.row{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:800;height:74px}
+.ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.barra{height:22px;border-radius:11px;background:#262b36;margin:6px 0 22px 74px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--verde);border-radius:11px}
+h1{left:72px;right:72px;top:575px;font-size:136px;font-weight:900;letter-spacing:-.05em;line-height:.95}
+h1 span{color:var(--ambar)}
+.prova{left:72px;right:72px;top:875px;background:#f4f1ea;color:#16181d;border-radius:24px;padding:36px 42px}
+.prova .q{font-family:"JetBrains Mono",monospace;font-size:34px;line-height:1.45;font-weight:500;color:#444}
+.prova mark{background:linear-gradient(#ffd54a,#ffd54a) no-repeat 0 0/var(--hl,0%) 100%;color:#111;font-weight:700;padding:0 2px}
+.prova .pt{margin-top:20px;font-size:34px;font-weight:800;color:#16181d}
+.fonte{left:72px;right:72px;bottom:40px;font-size:30px;color:#a3abba;line-height:1.3}
+</style></head><body>
+<section class="slide" id="s1" data-dur="10">
+  <div class="abs kick">IIS · CVE-2026-105519 · JÁ EXPLORADA</div>
+  <div class="abs painel">
+    <div class="row"><div class="ic" id="ok" style="background:#1f3a2b;color:var(--verde)">✓</div><span>Correção do IIS instalada</span></div>
+    <div class="barra"><i id="bar"></i></div>
+    <div class="row" id="r2"><div class="ic" style="background:#3d2e10;color:var(--ambar)">!</div><span>Servidor: <b style="color:var(--ambar)">ainda vulnerável</b></span></div>
+    <div class="row" id="r3"><div class="ic" style="background:#262b36;color:var(--apoio)" id="sp">↻</div><span style="color:var(--apoio)">Reinicialização pendente</span></div>
+  </div>
+  <h1 class="abs">Protegido? <span id="nao">Ainda não.</span></h1>
+  <div class="abs prova" id="prova">
+    <div class="q">"Install the applicable out-of-band security update and restart your device. <mark id="hl">You are not protected until the restart is complete.</mark>"</div>
+    <div class="pt">Sem reiniciar, a correção não vale.</div>
+  </div>
+  <div class="abs fonte">Fonte: FAQ da CVE-2026-105519, Microsoft, 10/12/2026.</div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x, ease=x=>1-Math.pow(1-cl(x),3);
+function setT(id,t){
+  const q=s=>document.getElementById(s);
+  const b=ease((t-0.3)/2.2); q('bar').style.width=(b*100)+'%';
+  q('ok').style.opacity=ease((t-2.4)/0.4);
+  const n=ease((t-3.9)/0.5); q('nao').style.opacity=n; q('nao').style.display='inline-block'; q('nao').style.scale=0.9+0.1*n;
+  const r2=ease((t-2.9)/0.5); q('r2').style.opacity=r2; q('r2').style.translate=`${(1-r2)*-40}px 0`;
+  const r3=ease((t-3.5)/0.5); q('r3').style.opacity=r3; q('r3').style.translate=`${(1-r3)*-40}px 0`;
+  q('sp').style.rotate=(t>3.5?((t-3.5)*120)%360:0)+'deg';
+  const p=ease((t-4.9)/0.6); q('prova').style.opacity=p; q('prova').style.translate=`0 ${(1-p)*40}px`;
+  q('hl').style.setProperty('--hl',(ease((t-5.7)/1.0)*100)+'%');
+}
+window.setT=setT;setT('s1',99);
+</script>
+</body></html>

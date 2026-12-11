@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Inter","JetBrains Mono"],"facts":["apuracao.md"],"must_say":["Ainda não","restart"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"CVE-2026-105519","status":"verified","source":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"},{"text":"10/12/2026","status":"verified","source":"MSRC API releaseDate"}],
+ "concept":{"thesis":"Patch de emergência do IIS instalado sem reinício não protege; a correção saiu numa quinta e o dilema do reboot cai na sexta.","rejected":["documento do FAQ sozinho (em inglês, leitura lenta)","calendário da semana (menos legível parado)"],"specific_because":"a prova é a frase literal do FAQ da Microsoft e o estado 'instalado mas pendente' que todo admin já viu"}}
