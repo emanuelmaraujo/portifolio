@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=block" rel="stylesheet">
+<style>
+:root{--ceu:#e6f0fb;--tinta:#0b2545;--alerta:#ff6b1a;--verde:#13865a;--apoio:#3e5675;--azul:#2f6fd6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--ceu);color:var(--tinta)}
+.slide.bom{background:#e4f5ec}
+.abs{position:absolute}
+.tag{left:72px;top:82px;padding:10px 22px;border-radius:12px;font-size:26px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--tinta)}
+.bom .tag{background:var(--verde)}
+.topo{left:72px;right:72px;top:170px}
+h1{font-size:104px;font-weight:900;letter-spacing:-.045em;line-height:.98}
+h1 .a{color:var(--alerta)}h1 .g{color:var(--verde)}
+.arte{left:0;right:0;top:500px;height:520px;display:flex;justify-content:center;align-items:center}
+.apoio{left:72px;right:72px;bottom:120px;font-size:38px;font-weight:500;line-height:1.3;color:var(--apoio)}
+.apoio b{color:var(--tinta);font-weight:800}
+.rod{left:72px;bottom:50px;font-size:24px;font-weight:600;color:#8aa0bd}
+.pg{right:72px;bottom:50px;font-size:24px;font-weight:800;color:#8aa0bd}
+.lista{left:72px;right:72px;top:520px;display:grid;gap:24px}
+.item{display:grid;grid-template-columns:92px 1fr;align-items:center;background:#fff;border:3px solid #b9e3cd;border-radius:24px;padding:24px 28px}
+.item .n{width:70px;height:70px;border-radius:50%;background:var(--verde);color:#fff;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.item .t{font-size:44px;font-weight:900;letter-spacing:-.02em;line-height:1.08}
+.item .p{font-size:30px;color:#3f6b55;margin-top:6px;line-height:1.25}
+</style></head><body>
+
+<section class="slide" id="s1" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">GOLPE DO INSS</div>
+  <h1 class="abs topo" data-in="0.3" data-fx="up">Ligaram pedindo sua <span class="a">prova de vida?</span></h1>
+  <div class="abs arte" data-in="0.8" data-fx="scale">
+    <svg width="700" height="520" viewBox="0 0 700 520">
+      <circle cx="350" cy="260" r="230" fill="#d3e3f6"/>
+      <rect x="230" y="30" width="240" height="460" rx="40" fill="#0b2545"/>
+      <rect x="248" y="70" width="204" height="380" rx="14" fill="#fff"/>
+      <text x="350" y="130" text-anchor="middle" font-family="Inter" font-size="20" font-weight="700" fill="#8aa0bd">chamada recebida</text>
+      <circle cx="350" cy="210" r="52" fill="#e6f0fb"/>
+      <text x="350" y="228" text-anchor="middle" font-family="Inter" font-size="50" font-weight="900" fill="#2f6fd6">?</text>
+      <text x="350" y="300" text-anchor="middle" font-family="Inter" font-size="30" font-weight="900" fill="#0b2545">"Central INSS"</text>
+      <text x="350" y="336" text-anchor="middle" font-family="Inter" font-size="22" font-weight="600" fill="#3e5675">prova de vida pendente</text>
+      <circle cx="300" cy="400" r="30" fill="#e63946"/><circle cx="400" cy="400" r="30" fill="#13865a"/>
+      <g transform="translate(470 40)"><path d="M0 0 C40 20 40 80 0 100" fill="none" stroke="#ff6b1a" stroke-width="10" stroke-linecap="round"/><path d="M30 -20 C90 20 90 100 30 140" fill="none" stroke="#ff6b1a" stroke-width="10" stroke-linecap="round" opacity=".6"/></g>
+    </svg>
+  </div>
+  <div class="abs apoio" data-in="1.3" data-fx="up">Pode ser golpe. Veja o que o INSS <b>faz e nunca faz</b>.</div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">1/5 →</div>
+</section>
+
+<section class="slide" id="s2" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">01 · O QUE O INSS NÃO FAZ</div>
+  <h1 class="abs topo" data-in="0.3" data-fx="up">Não liga, <span class="a">não manda link</span>, não bate na porta</h1>
+  <div class="abs arte" data-in="0.8" data-fx="up" style="top:560px">
+    <svg width="900" height="400" viewBox="0 0 900 400">
+      <g transform="translate(150 190)"><circle r="130" fill="#fff"/><path d="M-50 -60 q-20 0 -20 20 q0 90 90 120 q20 0 20 -20 l0 -30 l-40 -10 l-15 20 q-35 -15 -50 -50 l20 -15 l-10 -40 z" fill="#0b2545"/></g>
+      <g transform="translate(450 190)"><circle r="130" fill="#fff"/><path d="M-30 -20 a35 35 0 0 1 50 0 l20 20 a35 35 0 0 1 -50 50 l-8 -8 M30 20 a35 35 0 0 1 -50 0 l-20 -20 a35 35 0 0 1 50 -50 l8 8" fill="none" stroke="#0b2545" stroke-width="16" stroke-linecap="round"/></g>
+      <g transform="translate(750 190)"><circle r="130" fill="#fff"/><path d="M-60 -5 L0 -60 L60 -5 L60 60 L-60 60 Z" fill="#0b2545"/><rect x="-15" y="20" width="30" height="40" fill="#fff"/></g>
+      <g stroke="#ff6b1a" stroke-width="18" stroke-linecap="round">
+        <line x1="60" y1="100" x2="240" y2="280"/><line x1="360" y1="100" x2="540" y2="280"/><line x1="660" y1="100" x2="840" y2="280"/>
+      </g>
+    </svg>
+  </div>
+  <div class="abs apoio" data-in="1.3" data-fx="up">Ninguém do INSS pede <b>documento, senha, dados do banco ou pagamento</b> para fazer a prova de vida.</div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">2/5 →</div>
+</section>
+
+<section class="slide" id="s3" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">02 · COMO ELA É FEITA</div>
+  <h1 class="abs topo" data-in="0.3" data-fx="up">Na maioria dos casos, <span style="color:var(--azul)">é automática</span></h1>
+  <div class="abs arte" data-in="0.8" data-fx="scale" style="top:470px">
+    <svg width="860" height="520" viewBox="0 0 860 520">
+      <rect x="30" y="40" width="800" height="440" rx="36" fill="#fff"/>
+      <text x="430" y="210" text-anchor="middle" font-family="Inter" font-size="170" font-weight="900" fill="#2f6fd6" letter-spacing="-6">22,4 mi</text>
+      <text x="430" y="285" text-anchor="middle" font-family="Inter" font-size="36" font-weight="800" fill="#0b2545">benefícios renovados em 2026</text>
+      <text x="430" y="330" text-anchor="middle" font-family="Inter" font-size="30" font-weight="600" fill="#3e5675">só com dados da Justiça Eleitoral</text>
+      <g font-family="Inter" font-size="26" font-weight="800" fill="#0b2545">
+        <rect x="90" y="380" width="200" height="60" rx="30" fill="#e6f0fb"/><text x="190" y="419" text-anchor="middle">voto</text>
+        <rect x="330" y="380" width="200" height="60" rx="30" fill="#e6f0fb"/><text x="430" y="419" text-anchor="middle">biometria</text>
+        <rect x="570" y="380" width="200" height="60" rx="30" fill="#e6f0fb"/><text x="670" y="419" text-anchor="middle">perícia</text>
+      </g>
+    </svg>
+  </div>
+  <div class="abs apoio" data-in="1.3" data-fx="up">O INSS cruza bases do governo. Não votou? <b>Isso sozinho não corta o benefício.</b></div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">3/5 →</div>
+</section>
+
+<section class="slide" id="s4" data-dur="5">
+  <div class="abs tag" data-in="0" data-fx="fade">03 · O SINAL DO GOLPE</div>
+  <h1 class="abs topo" data-in="0.3" data-fx="up">Ameaça de corte <span class="a">com pressa</span></h1>
+  <div class="abs arte" data-in="0.8" data-fx="left" style="top:440px">
+    <svg width="820" height="520" viewBox="0 0 820 520">
+      <rect x="60" y="30" width="700" height="400" rx="40" fill="#fff"/>
+      <path d="M140 430 L110 500 L210 430 Z" fill="#fff"/>
+      <text x="120" y="110" font-family="Inter" font-size="26" font-weight="700" fill="#8aa0bd">SMS · agora</text>
+      <text x="120" y="175" font-family="Inter" font-size="44" font-weight="900" fill="#0b2545">Seu benefício será</text>
+      <text x="120" y="232" font-family="Inter" font-size="44" font-weight="900" fill="#e63946">BLOQUEADO HOJE.</text>
+      <text x="120" y="292" font-family="Inter" font-size="34" font-weight="600" fill="#3e5675">Regularize a prova de vida:</text>
+      <rect x="120" y="320" width="560" height="64" rx="14" fill="#fff1e8"/>
+      <text x="140" y="364" font-family="Inter" font-size="32" font-weight="800" fill="#ff6b1a">inss-provadevida.site</text>
+    </svg>
+  </div>
+  <div class="abs apoio" data-in="1.3" data-fx="up">O link leva a uma página que pede <b>dados, senha ou pagamento</b>. Não clique.</div>
+  <div class="abs rod">emanuelaraujo.com.br</div><div class="abs pg">4/5 →</div>
+</section>
+
+<section class="slide bom" id="s5" data-dur="7">
+  <div class="abs tag" data-in="0" data-fx="fade">04 · NA DÚVIDA</div>
+  <h1 class="abs topo" style="font-size:100px" data-in="0.3" data-fx="up">Confira <span class="g">direto na fonte.</span></h1>
+  <div class="abs lista" style="top:460px">
+    <div class="item" data-in="1.2" data-fx="left"><div class="n">1</div><div><div class="t">Abra o Meu INSS</div><div class="p">Serviço "Prova de Vida" mostra se há pendência.</div></div></div>
+    <div class="item" data-in="2.0" data-fx="left"><div class="n">2</div><div><div class="t">Ou ligue 135</div><div class="p">Você liga. Não retorne número que ligou para você.</div></div></div>
+    <div class="item" data-in="2.8" data-fx="left"><div class="n">3</div><div><div class="t">Não clique, não pague</div><div class="p">Mensagem oficial não pede senha, dado ou Pix.</div></div></div>
+  </div>
+  <div class="abs rod" style="color:#4f9a77">emanuelaraujo.com.br · mande para quem recebe benefício</div>
+</section>
+
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(id,t){document.querySelectorAll('#'+id+' [data-in]').forEach(el=>{const k=ease((t-parseFloat(el.dataset.in))/0.55),fx=el.dataset.fx;el.style.opacity=k;
+ if(fx==='up')el.style.translate=`0 ${(1-k)*50}px`;else if(fx==='left')el.style.translate=`${(1-k)*-50}px 0`;else if(fx==='scale')el.style.scale=0.85+0.15*k;});}
+window.setT=setT;document.querySelectorAll('section.slide').forEach(s=>setT(s.id,99));
+</script>
+</body></html>
