@@ -1,6 +1,6 @@
 # Identidade visual e sistema editorial flexível (Emanuel Araújo)
 
-A identidade aprovada (cores, fontes, marca `A` escalonada e assinatura) vem de `config/perfil.json` → `marca`. **Preserve os pilares de reconhecimento** — contraste entre carvão (`#0e0e0e`) e papel quente (`#ece6dc` / `#f3eee6`), acento laranja racionado (`#ff5a1f` / `#c93e0c` em fundo claro), repertório tipográfico com `Inter` (limpa/editorial/dados), `IBM Plex Mono` (código/métricas) e `Instrument Serif` (pausa editorial pontual) e o símbolo geométrico em degraus — **sem aprisionar toda publicação ou todo slide na fórmula repetitiva de manchete em `Instrument Serif` itálico + palavra laranja**. Deixe a peça respirar com gráficos de dados limpos, grandes provas visuais reais e composições variadas conforme a ideia.
+A identidade aprovada (cores, fontes, marca `A` escalonada e assinatura) vem de `config/perfil.json` → `marca`. **Três camadas, para não confundir consistência com repetição:** (1) *fixo*: a logo, a voz e o compromisso com fato e fonte; (2) *preferido*: a paleta e as fontes abaixo, ponto de partida que a ideia pode abandonar com motivo; (3) *sempre novo*: composição, objeto, meio e sequência. O repertório preferido é o contraste entre carvão (`#0e0e0e`) e papel quente (`#ece6dc` / `#f3eee6`), acento laranja racionado (`#ff5a1f` / `#c93e0c` em fundo claro), repertório tipográfico com `Inter` (limpa/editorial/dados), `IBM Plex Mono` (código/métricas) e `Instrument Serif` (pausa editorial pontual) e o símbolo geométrico em degraus — **sem aprisionar toda publicação ou todo slide na fórmula repetitiva de manchete em `Instrument Serif` itálico + palavra laranja**. Deixe a peça respirar com gráficos de dados limpos, grandes provas visuais reais e composições variadas conforme a ideia.
 
 ## 0. Padrão de qualidade: objetivo, claro e marcante (vale sobre o resto deste arquivo)
 
@@ -12,7 +12,7 @@ Isto descreve o resultado esperado, não uma receita. Decida composição, tipog
 - **Conta uma história** quando é carrossel: cada slide leva ao próximo, e o último entrega algo que a pessoa pode fazer.
 - **Útil de verdade.** A ação final é concreta (serviço, caminho, regra real), não um conselho genérico.
 - **Cor com significado.** A cor serve ao assunto e à emoção da peça (perigo, proteção, alerta, tecnologia), sem obrigação de usar a paleta da marca. A logo do perfil é a única constante.
-- **Ilustração autoral.** Preferir desenho vetorial próprio; usar imagem gerada por IA quando ela elevar claramente o resultado.
+- **Imagem que carrega a ideia.** Antes de desenhar, procure matéria: tela real, foto própria, objeto do caso, acervo de museu em CC0 com licença registrada. O vetor chapado é uma opção entre outras, não o padrão. Evite o atalho do assunto (hacker de capuz, cadeado, robô). Imagem gerada por IA só quando elevar o resultado, e identificada se puder passar por real.
 
 **Onde fica a profundidade**
 O slide comunica; a legenda explica. Contexto, mecanismo, fontes e detalhes técnicos vão para o texto do post.

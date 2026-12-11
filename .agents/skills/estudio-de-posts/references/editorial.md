@@ -35,7 +35,7 @@ Soar como um profissional experiente conversando com um colega: direto, concreto
 
 Escolha o formato que comunica melhor a ideia — **não force tudo em vídeo de 5–10 slides**:
 - **Peça estática / comparação antes-depois:** 1 imagem forte com tese imediata ou prova lado a lado + contexto objetivo na legenda.
-- **Carrossel técnico (4–7 telas, 4:5):** capa com promessa clara → problema/evidência real → 2–4 descobertas concretas (uma ideia por tela, alternando visual e respiro) → síntese útil e convite leve. No LinkedIn vai como PDF (documento); no Instagram, como sequência JPG.
+- **Carrossel técnico (4–7 telas, 4:5):** uma ideia por tela, na ordem que o material pede: palpite e resposta, linha do tempo, investigação, teste, objeto que muda a cada tela. No LinkedIn vai como vídeo com os slides em sequência; no Instagram, como carrossel de MP4. Nunca PDF.
 - **Diagrama / infográfico editorial:** conclusão no topo + fluxo limpo e legível em celular.
 - **Demo real de projeto / motion autoral:** abra já no movimento ou resultado real (sem introdução longa) e termine com o link/repositório verificável.
 - **Vídeo rápido (`estudio.py`):** 5–7 cenas (~30–40 s) no leve ou 8–10 cenas (~50–70 s) no aprofundado, com abertura `capa_reel` legível no grid quando publicado via Buffer.
@@ -45,7 +45,7 @@ Entregue o roteiro/esboço como uma tabela curta antes de produzir quando o pedi
 | # | Papel | Manchete / Texto | Visual / Prova |
 |---|---|---|---|
 
-**Espinhas narrativas** (modelos em `assets/modelos/`):
+**Espinhas narrativas** (modelos em `assets/modelos/`). São pontos de partida para os dias de cadência, não a forma padrão; não use a mesma em dois posts seguidos:
 - **novidade** — o que aconteceu → por que importa → como funciona → o que o dado não diz → o que fazer.
 - **explicador** — problema → conceito com analogia → como funciona → o que fazer.
 - **comparativo / antes-depois** — dilema ou baseline real → mudança concreta → prova lado a lado → critério prático.
@@ -58,7 +58,7 @@ Adapte sempre que elevar o resultado (evite copiar e colar texto idêntico sem a
 - **LinkedIn:** pode carregar 1–2 parágrafos mais densos de bastidor técnico, link completo (`https://…`) clicável e uma pergunta final direta para colegas da área.
 - **Instagram:** texto mais enxuto e escaneável (até `tom.legenda_linhas_max` linhas quando possível), referência de link sem URL longa (`Acesse: emanuelaraujo.com.br/…` ou `github.com/emanuelmaraujo/skills`) e foco no impacto visual da peça/carrossel.
 
-Esqueleto-base:
+Um esqueleto possível, quando não houver forma melhor. A legenda não repete o slide: ela conta o que não coube (o bastidor, a dúvida, a fonte). Varie a abertura e nem sempre termine em pergunta:
 ```
 <situação, prova ou pergunta reconhecível>
 <o que o post mostra — 1 a 2 frases concretas, com dado ou aprendizado real>

@@ -34,6 +34,9 @@ Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecime
 
 ## Fluxo
 
+### 0. O que os últimos posts repetiram
+Leia as últimas 8 linhas de `conteudo/pecas.jsonl` antes de pensar no post. Rode `python3 biblioteca/skills/social-content-production/scripts/creative_memory.py habits <repo>/conteudo/pecas.jsonl` antes da ideia e `check` (com o rascunho da peça em JSON) antes de produzir. Se três peças seguidas usaram a mesma sequência (isca → armadilha → estrago → como se proteger), o mesmo personagem ou o mesmo meio (vetor chapado), a próxima muda pelo menos dois desses três. Repetição só vale quando é uma série com nome.
+
 ### 1. Tema & formato
 - **Tema indicado por ele** → defina peso, canal e o formato que melhor prova a ideia → siga para apuração.
 - **"O que posto hoje?"** → proponha **3 opções por horário** (`references/pautas.md`), de pilares diferentes e sem repetir assunto no mesmo dia:
@@ -58,6 +61,10 @@ Consulte `references/identidade.md` para as **famílias editoriais** e `config/s
 - **Nível 3 — Demo ao vivo & motion autoral:** descubra primeiro o ambiente real (`tool-intelligence.md`), grave interações reais no navegador ou use motor de motion dedicado + áudio sincronizado medido via `ebur128` (`code-driven-motion-storytelling` + `video-delivery-qa`). **Jamais entregue slideshow silencioso de PNGs estáticos com fade linear como se fosse demo de motion.** Em vídeo/Reel publicado via Buffer, garanta quadro de capa limpo para `thumbnailOffset: 1000`.
 - **Inspeção visual obrigatória:** revise cada imagem/slide e — em vídeo — **múltiplos quadros intermediários e de transição** (não apenas folha de contato) em largura de celular (~360 px) antes de submeter para aprovação, distinguindo verificação automática, revisão visual do modelo e revisão humana.
 
+- **Meça antes de mostrar:** escreva o `gate.json` e rode `python3 biblioteca/skills/visual-delivery-qa/scripts/visual_gate.py inspect gate.json` nas telas exportadas. Saída 2 significa *não medido*, nunca aprovado; um P0 aberto impede a prévia. Post leve do dia: uma revisão basta.
+- **O que o verificador não vê:** logo de terceiro é mesmo da empresa citada? Texto encosta no desenho ou cruza a borda de um cartão? Alguma imagem foi esticada? O conselho está na ordem em que uma pessoa assustada precisa? Peça a outro agente que não fez a peça para responder olhando só as imagens.
+- **Recompensa só depois de pronta:** "comente X que eu te mando" só entra se o arquivo existe, foi aberto no celular e há quem ou o que entregue a DM. Sem isso, feche com uma pergunta ou um convite para enviar a alguém.
+
 ### 4. Aprovação
 Envie a prévia visual (imagens/carrossel/GIF), as legendas (LinkedIn e Instagram), o peso, as fontes e a data/hora sugerida. Nada sai sem aprovação explícita.
 
@@ -65,7 +72,7 @@ Envie a prévia visual (imagens/carrossel/GIF), as legendas (LinkedIn e Instagra
 Siga `references/publicacao.md`: mídia permanente em `public/midia/` (`emanuelaraujo.com.br/midia/…`), Buffer respeitando o tipo real da peça (vídeo/Reel, GIF, carrossel de MP4/JPG ou imagem estática; sem PDF), checagem de status e duplicatas após agendar.
 
 ### 6. Histórico e aprendizado contínuo
-Registre cada post em `historico.md`:
+Registre cada post em `historico.md` e uma linha em `conteudo/pecas.jsonl` (gancho, tema, estrutura, objetos, meio e convite, com `metrics` vazio). **O repositório é público:** números de alcance ficam só em `conteudo/pecas.local.jsonl`, fora do Git, e saem do Buffer quando preciso. Com menos de 8 posts e 1.000 contas alcançadas por grupo, a comparação é impressão, não aprendizado:
 
 | Data | Título | Peso | Pilar | Formato | Canais | Alcance | Reações | Comentários |
 |---|---|---|---|---|---|---|---|---|

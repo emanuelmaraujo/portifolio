@@ -60,3 +60,5 @@ conteudo/edicoes/**/*.jpg
 conteudo/edicoes/**/*.png
 conteudo/edicoes/**/post.html
 __pycache__/
+# Métricas dos posts: o repositório é público
+conteudo/pecas.local.jsonl

@@ -49,6 +49,23 @@
       "central_skills": [
         "social-content-production",
         "visual-delivery-qa"
+      ],
+      "mandatory_references": [
+        "skills/social-content-production/references/editorial.md",
+        "skills/social-content-production/references/brand-memory.md",
+        "skills/social-content-production/references/engagement.md",
+        "skills/social-content-production/references/creative-gates.md",
+        "skills/social-content-production/references/visual-thesis.md",
+        "skills/social-content-production/references/carousel.md",
+        "skills/social-content-production/references/reels.md",
+        "skills/social-content-production/references/social-art-direction.md",
+        "skills/social-content-production/scripts/creative_memory.py",
+        "skills/visual-delivery-qa/references/creative-gates.md",
+        "skills/visual-delivery-qa/references/preflight.md",
+        "skills/visual-delivery-qa/references/review-protocol.md",
+        "skills/visual-delivery-qa/references/visual-thesis.md",
+        "skills/visual-delivery-qa/scripts/visual_gate.py",
+        "skills/commercial-image-production/scripts/open_images.py"
       ]
     },
     "editorial_autoral": {
@@ -62,6 +79,23 @@
         "graphic-design-production",
         "editorial-diagram-design",
         "visual-delivery-qa"
+      ],
+      "mandatory_references": [
+        "skills/social-content-production/references/editorial.md",
+        "skills/social-content-production/references/brand-memory.md",
+        "skills/social-content-production/references/engagement.md",
+        "skills/social-content-production/references/creative-gates.md",
+        "skills/social-content-production/references/visual-thesis.md",
+        "skills/social-content-production/references/carousel.md",
+        "skills/social-content-production/references/reels.md",
+        "skills/social-content-production/references/social-art-direction.md",
+        "skills/social-content-production/scripts/creative_memory.py",
+        "skills/visual-delivery-qa/references/creative-gates.md",
+        "skills/visual-delivery-qa/references/preflight.md",
+        "skills/visual-delivery-qa/references/review-protocol.md",
+        "skills/visual-delivery-qa/references/visual-thesis.md",
+        "skills/visual-delivery-qa/scripts/visual_gate.py",
+        "skills/commercial-image-production/scripts/open_images.py"
       ]
     },
     "motion_avancado_ao_vivo": {
@@ -93,11 +127,41 @@
     "carrossel_tecnico": [
       "skills/social-content-production/SKILL.md",
       "skills/graphic-design-production/SKILL.md",
-      "skills/visual-delivery-qa/SKILL.md"
+      "skills/visual-delivery-qa/SKILL.md",
+      "skills/social-content-production/references/editorial.md",
+      "skills/social-content-production/references/brand-memory.md",
+      "skills/social-content-production/references/engagement.md",
+      "skills/social-content-production/references/creative-gates.md",
+      "skills/social-content-production/references/visual-thesis.md",
+      "skills/social-content-production/references/carousel.md",
+      "skills/social-content-production/references/reels.md",
+      "skills/social-content-production/references/social-art-direction.md",
+      "skills/social-content-production/scripts/creative_memory.py",
+      "skills/visual-delivery-qa/references/creative-gates.md",
+      "skills/visual-delivery-qa/references/preflight.md",
+      "skills/visual-delivery-qa/references/review-protocol.md",
+      "skills/visual-delivery-qa/references/visual-thesis.md",
+      "skills/visual-delivery-qa/scripts/visual_gate.py",
+      "skills/commercial-image-production/scripts/open_images.py"
     ],
     "antes_depois_visual": [
       "skills/social-content-production/SKILL.md",
-      "skills/visual-delivery-qa/SKILL.md"
+      "skills/visual-delivery-qa/SKILL.md",
+      "skills/social-content-production/references/editorial.md",
+      "skills/social-content-production/references/brand-memory.md",
+      "skills/social-content-production/references/engagement.md",
+      "skills/social-content-production/references/creative-gates.md",
+      "skills/social-content-production/references/visual-thesis.md",
+      "skills/social-content-production/references/carousel.md",
+      "skills/social-content-production/references/reels.md",
+      "skills/social-content-production/references/social-art-direction.md",
+      "skills/social-content-production/scripts/creative_memory.py",
+      "skills/visual-delivery-qa/references/creative-gates.md",
+      "skills/visual-delivery-qa/references/preflight.md",
+      "skills/visual-delivery-qa/references/review-protocol.md",
+      "skills/visual-delivery-qa/references/visual-thesis.md",
+      "skills/visual-delivery-qa/scripts/visual_gate.py",
+      "skills/commercial-image-production/scripts/open_images.py"
     ],
     "diagrama_tecnico": [
       "skills/editorial-diagram-design/SKILL.md",
