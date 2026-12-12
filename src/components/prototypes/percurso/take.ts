@@ -82,3 +82,15 @@ export const HOT_P: Record<number, Record<string, Box>> = {
 export const NOTION = { skills: "" };
 /** The tag the table draws as "Atualizações" opens the Radar, where the updates are published. */
 export const RADAR = "/radar";
+
+/**
+ * Depth of the rests that have one, rendered by mesa.py in depth mode (distance from the lens mapped 0.45 m → 1 to
+ * 2.4 m → 0, the same scale for every rest, near edges widened by 3 px) and published as d<frame>.webp next to the
+ * frames. `focus` is the depth of the plane the keys are drawn on (the median depth under the keys of that rest, or
+ * of the centre where there are none): that plane holds still while the picture leans, so the buttons stay on it.
+ * The second act (120) has none: its layers stand up after the take was rendered.
+ */
+export const DEPTH: Partial<Record<"l" | "p", Record<number, { focus: number }>>> = {
+  l: { 76: { focus: 0.627 }, 187: { focus: 0.439 }, 208: { focus: 0.392 }, 236: { focus: 0.392 }, 264: { focus: 0.392 }, 308: { focus: 0.463 }, 330: { focus: 0.463 } },
+  p: { 76: { focus: 0.522 }, 187: { focus: 0.549 }, 208: { focus: 0.325 }, 236: { focus: 0.325 }, 264: { focus: 0.325 }, 308: { focus: 0.522 }, 330: { focus: 0.518 } },
+};

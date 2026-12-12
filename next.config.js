@@ -11,6 +11,8 @@ const moved = [
 export default {
   env: { NEXT_PUBLIC_PORTFOLIO_SITE_URL: siteUrl },
   reactStrictMode: true,
+  // The site has several root layouts (one per route group); a whole-document 404 needs this.
+  experimental: { globalNotFound: true },
   redirects: async () => [
     ...moved.map(([source, destination]) => ({ source, destination, permanent: true })),
     // The earlier site moved under /portifolio when the scrolled take became the front door.

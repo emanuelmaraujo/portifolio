@@ -289,3 +289,16 @@ test("the redesigned Acervo opens practical guides and supplies lightweight sugg
   assert.equal(legacy.status, 308);
   assert.ok(legacy.headers.get("location").endsWith("/radar/p/keycloak"));
 });
+
+test("an unknown address answers 404 with the drafting-table page, readable without WebGL", async () => {
+  const response = await fetch(local + "/endereco/que/nao/existe");
+  assert.equal(response.status, 404);
+  const html = await response.text();
+  assert.ok(html.includes('lang="pt-BR"'));
+  assert.ok(html.includes("Esta página saiu da"));
+  assert.ok(html.includes('name="robots" content="noindex'));
+  // Every way out is a plain link in the HTML, and the plate is a responsive picture before any canvas draws.
+  for (const href of ['href="/"', 'href="/portifolio/pt"', 'href="/projetos"', 'href="/en"']) assert.ok(html.includes(href), href);
+  assert.ok(html.includes('type="image/avif"') && html.includes("plate-960.avif 960w"));
+  for (const asset of ["plate-1344.avif", "plate-960.webp", "depth.webp"]) assert.equal((await fetch(`${local}/fora-da-planta/${asset}`)).status, 200, asset);
+});

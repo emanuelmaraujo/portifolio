@@ -1,0 +1,34 @@
+/* 404 "Fora da planta". Same paper, brass and vermilion as the home take; one plate, one headline, three ways out. */
+.fp { --paper: #ece4d8; --ink: #17130f; --muted: #5c5349; --line: #e2552b; margin: 0; min-height: 100svh; background: #2a2622; color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; }
+.fp-plate { position: fixed; inset: 0; overflow: hidden; }
+.fp-plate img, .fp-plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fp-plate img { object-fit: cover; object-position: 72% 50%; transform: scale(1.026); }
+.fp-plate canvas { opacity: 0; transition: opacity .5s ease; }
+/* A paper wash behind the copy: the construction lines stay, but quieter under the text. */
+.fp-plate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(236, 228, 216, .62) 0%, rgba(236, 228, 216, .4) 38%, rgba(236, 228, 216, 0) 60%); pointer-events: none; }
+.fp-plate[data-gl="on"] canvas { opacity: 1; }
+.fp-main { position: relative; z-index: 1; min-height: 100svh; box-sizing: border-box; display: grid; align-content: center; padding: clamp(24px, 6vw, 88px); max-width: 44rem; }
+.fp-eyebrow { font-family: var(--font-mono), ui-monospace, monospace; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.25rem; }
+.fp-eyebrow b { color: var(--line); font-weight: 500; }
+.fp h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: .98; letter-spacing: -.035em; font-weight: 500; margin: 0; text-wrap: balance; animation: fp-lift .9s cubic-bezier(.2, .7, .2, 1) both; }
+.fp h1 em { font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: var(--line); letter-spacing: -.01em; }
+.fp-lead { font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.55; color: var(--muted); max-width: 30rem; margin: 1.5rem 0 2rem; }
+.fp-ways { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.fp-ways a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(23, 19, 15, .22); color: var(--ink); text-decoration: none; font-size: .95rem; background: rgba(236, 228, 216, .72); backdrop-filter: blur(6px); transition: background-color .2s, border-color .2s, color .2s; }
+.fp-ways a:hover { border-color: var(--ink); }
+.fp-ways a.fp-go { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.fp-ways a.fp-go:hover { background: var(--line); border-color: var(--line); }
+.fp-ways a:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; }
+.fp-en { margin: 2.25rem 0 0; font-size: .85rem; color: var(--muted); }
+.fp-en a { color: inherit; text-underline-offset: 3px; }
+.fp-en a:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; border-radius: 2px; }
+@keyframes fp-lift { from { transform: translateY(18px); } }
+/* Tall screens: the plate becomes a band at the top, cropped to the bob, the edge and the fallen block; the copy sits on plain paper below. */
+@media (max-aspect-ratio: 4/5) {
+  .fp { background: var(--paper); }
+  .fp-plate { position: absolute; inset: 0 0 auto 0; height: 50svh; }
+  .fp-plate img { object-position: 90% 50%; }
+  .fp-plate::after { background: linear-gradient(to bottom, rgba(236, 228, 216, 0) 62%, var(--paper) 100%); }
+  .fp-main { align-content: start; max-width: none; padding-top: calc(50svh - 1.5rem); }
+}
+@media (prefers-reduced-motion: reduce) { .fp h1 { animation: none; } .fp-plate canvas { transition: none; } }

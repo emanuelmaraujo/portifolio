@@ -24,6 +24,7 @@ export default function Table({ links, projects, lang }: { links: string[]; proj
   const [variant, setVariant] = useState<number[]>(() => [...DEFAULTS]);
   const [said, setSaid] = useState("");
   const state = useRef({ rest, on, variant }); state.current = { rest, on, variant };
+  const wake = useRef(() => {});
 
   // The film tells where it rests, which act it is in, and which layer it is switching on.
   useEffect(() => {
@@ -45,12 +46,20 @@ export default function Table({ links, projects, lang }: { links: string[]; proj
     if (!el || !box || !ctx) return;
     [el.width, el.height] = take === "p" ? [1080, 1920] : [1920, 1080];
     const dir = `${BASE}${lang === "en" ? "/en" : ""}/${take}`, bank = new Map<string, HTMLImageElement>();
-    const img = (name: string) => { let im = bank.get(name); if (!im) { im = load(`${dir}/${name}.webp`); bank.set(name, im); } return im; };
+    // The loop runs while something on the canvas moves or an image it needs is still on its way, then sleeps.
+    let waiting = false;
+    const img = (name: string) => {
+      let im = bank.get(name);
+      if (!im) { im = load(`${dir}/${name}.webp`); im.onload = () => wake.current(); bank.set(name, im); }
+      if (!ok(im)) waiting = true;
+      return im;
+    };
     const alpha = LAYERS.map(() => 1), mix = { from: -1, to: -1, t: 1 };
     let gauge = { from: 8, to: 8, t: 1 }, raf = 0, last = performance.now(), scene = 0, live = false;
     const ease = (now: number, goal: number, k: number) => now + (goal - now) * k;
     const tick = (time: number) => {
-      raf = requestAnimationFrame(tick);
+      raf = 0; waiting = false;
+      let moving = false;
       const dt = Math.min((time - last) / 1000, 0.05), k = Math.min(1, dt * 7); last = time;
       const s = state.current;
       if (s.rest !== scene) { scene = s.rest; mix.from = mix.to = -1; mix.t = 1; LAYERS.forEach((_, i) => { alpha[i] = 1; }); gauge = { from: 8, to: 8, t: 1 }; }
@@ -60,7 +69,7 @@ export default function Table({ links, projects, lang }: { links: string[]; proj
         const count = s.on.filter(Boolean).length;
         if (count !== gauge.to) gauge = { from: gauge.to, to: count, t: 0 };
         gauge.t = Math.min(1, gauge.t + dt * 4);
-        let moving = gauge.t < 1;
+        moving = gauge.t < 1;
         LAYERS.forEach((_, i) => { const goal = s.on[i] ? 1 : 0; if (Math.abs(alpha[i] - goal) > 0.004) { alpha[i] = ease(alpha[i], goal, k); moving = true; } else alpha[i] = goal; });
         show = moving || count < LAYERS.length;
         const base = img("s120-base");
@@ -76,6 +85,7 @@ export default function Table({ links, projects, lang }: { links: string[]; proj
         if (mix.to < 0) mix.from = mix.to = v;
         if (v !== mix.to) { mix.from = mix.to; mix.to = v; mix.t = 0; }
         mix.t = Math.min(1, mix.t + dt * 3.2);
+        moving = mix.t < 1;
         show = v !== DEFAULTS[n] || mix.t < 1;
         const a = img(`s${scene}-${mix.from}`), b = img(`s${scene}-${mix.to}`);
         if (show && ok(a) && ok(b)) { ctx.drawImage(a, 0, 0, el.width, el.height); ctx.globalAlpha = mix.t; ctx.drawImage(b, 0, 0, el.width, el.height); }
@@ -83,10 +93,14 @@ export default function Table({ links, projects, lang }: { links: string[]; proj
         else for (let i = 0; i < VARIANTS[n]; i++) img(`s${scene}-${i}`);
       }
       if (show !== live) { live = show; box.dataset.live = show ? "1" : ""; }
+      if (moving || (waiting && (scene === PROTEJO || STOPS.includes(scene)))) wake.current();
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    wake.current = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    wake.current();
+    return () => { cancelAnimationFrame(raf); raf = 0; wake.current = () => {}; for (const im of bank.values()) im.onload = null; };
   }, [take, lang]);
+  // Anything that changes what the canvas draws wakes it.
+  useEffect(() => { wake.current(); }, [rest, on, variant]);
 
   const hot = (take === "p" ? HOT_P : HOT)[rest] || {};
   const place = (id: string) => { const b = hot[id]; return b ? { left: b[0] * 100 + "%", top: b[1] * 100 + "%", width: (b[2] - b[0]) * 100 + "%", height: (b[3] - b[1]) * 100 + "%" } : undefined; };

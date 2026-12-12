@@ -79,3 +79,27 @@ viewport after adding any transformed full-bleed element.
 1. Write a form function in `scene/forms.ts` and add it to `makers` and to `FormName`.
 2. Give it a pose in `POSES` in `scene/engine.ts`.
 3. Use it with `data-form="name"` on a chapter, and describe it with `data-caption`.
+
+## The front door take and the 404
+
+The home page (`src/components/prototypes/percurso/`) is a different engine from the one above: a rendered film of 378
+positions scrubbed by scroll and drawn by one WebGL quad in `Scroll.tsx`. Its rules:
+
+- **The loop sleeps.** `Scroll.tsx` and `Table.tsx` draw only while something changes: scroll, pointer, zoom, a frame
+  arriving or the depth lean easing. Everything else calls `wake()`. `data-idle="1"` on `.px-p` marks the rest. Measured
+  in Chromium after all frames loaded: 0 `requestAnimationFrame` calls per second at rest (was about 120).
+- **Frugal loading.** A first pass fetches the rests and every eighth frame (about 4.7 MB at 4 s on desktop, was
+  27.8 MB). The fine pass starts on the first scroll, or after 6 s when the main thread is idle, nearest frame first.
+  `saveData`, 2g/3g and `prefers-reduced-data` keep only every second frame (`data-frugal`).
+- **2.5D at the rests.** When the film holds still at a rest, the frame leans with the pointer and a slow drift, using
+  a depth map rendered by Blender for that exact frame (`l|p/d<id>.webp`, View Z mapped 0.45 m to 2.4 m, dilated so
+  edges do not tear). `DEPTH` in `take.ts` holds each map's focus: the depth under the table's buttons, so the HTML
+  buttons stay aligned while the scene around them moves. The lean is off under `prefers-reduced-motion` and during
+  travel.
+- **LCP.** The full-viewport poster is not an LCP candidate in Chrome, so the H1 is. Its entrance moves but never
+  fades (`p-lift`): an opacity entrance delays LCP until the animation ends.
+
+The 404 (`src/app/global-not-found.tsx`, `src/components/fora/`) reuses the same displacement shader on one generated
+plate and its depth map (provenance in `docs/provenance/fora-da-planta.md`). The `<picture>` is the page; the canvas only
+draws over it on a fine pointer without reduced motion, reuses the picture's decoded file and sleeps when the pointer
+rests. Keep the lean at or below 0.02: above that the dilated depth shows as a second edge on the plumb bob.

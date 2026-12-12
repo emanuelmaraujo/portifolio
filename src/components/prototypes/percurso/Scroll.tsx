@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ARM, ARM_AT, ARM_STEP, BASE, FRAMES, REST_ID, SEQ, SHARED, TIMELINE } from "./take";
+import { ARM, ARM_AT, ARM_STEP, BASE, DEPTH, FRAMES, REST_ID, SEQ, SHARED, TIMELINE } from "./take";
 
 /**
  * Plays the rendered take of the drafting table against the page's own scroll. The scroll position picks the frame
@@ -11,6 +11,14 @@ import { ARM, ARM_AT, ARM_STEP, BASE, FRAMES, REST_ID, SEQ, SHARED, TIMELINE } f
  * One box follows the picture exactly, through its crop, its slow push in and the drift of the pointer: the keys
  * drawn on the table are real buttons inside it (see Table.tsx). When the camera stands still on a rest, the root
  * says which frame it is on, and the table comes alive.
+ *
+ * At the rests where the render also gave its depth (take.ts, DEPTH), the picture turns 2.5D: scrolling through the
+ * rest dollies the camera a little and the mouse leans it, each point moving by its own distance from the lens. The
+ * plane the keys are drawn on stays put, so the buttons over the picture stay on their keys.
+ *
+ * The loop sleeps when nothing moves and wakes on scroll, pointer, resize and arriving frames. Frames load coarse to
+ * fine; past the first pass they load nearest to where the visitor is, and with Save-Data or a slow link only every
+ * other frame is fetched.
  *
  * Text lives in the DOM. Without WebGL or scripts the first frame and all the text remain.
  */
@@ -25,14 +33,20 @@ const frameAt = (s: number) => {
 
 const VERTEX = `attribute vec2 p; varying vec2 v; void main() { v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
 const FRAGMENT = `precision highp float;
-uniform sampler2D uFrame;
-uniform vec2 uScale, uOffset, uPointer;
-uniform float uZoom, uTime;
+uniform sampler2D uFrame, uDepth;
+uniform vec2 uScale, uOffset, uPointer, uLean;
+uniform float uZoom, uTime, uDepthOn, uFocus;
 varying vec2 v;
 float hash(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
   vec2 uv = (v - 0.5) * uZoom + 0.5 + uPointer * 0.006;
   vec2 t = uv * uScale + uOffset;
+  if (uDepthOn > 0.001) {
+    // Each point moves by its distance from the plane of the keys; a few fixed-point steps find which surface is seen.
+    vec2 shift = uLean * uDepthOn, s = t;
+    for (int i = 0; i < 6; i++) s = t - shift * (texture2D(uDepth, s).r - uFocus);
+    t = s;
+  }
   vec3 c = texture2D(uFrame, t).rgb;
   c *= mix(1.0, 0.8, smoothstep(0.5, 1.05, length(v - 0.5) * 1.3));
   c += (hash(v * 917.0 + uTime) - 0.5) * 0.022;
@@ -72,9 +86,15 @@ export default function Scroll({ lang = "pt" }: { lang?: "pt" | "en" }) {
       const at = gl.getAttribLocation(program, "p");
       gl.enableVertexAttribArray(at);
       gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([214, 200, 180, 255]));
+      // Unit 1 holds the depth of the current rest, unit 0 the frame. Unit 0 stays active for the frame uploads.
+      for (const [unit, texel] of [[1, [128, 128, 128, 255]], [0, [214, 200, 180, 255]]] as const) {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(texel));
+      }
+      gl.uniform1i(gl.getUniformLocation(program, "uFrame"), 0);
+      gl.uniform1i(gl.getUniformLocation(program, "uDepth"), 1);
     }
 
     // Which set of frames: the portrait take when it exists and the screen is tall.
@@ -90,19 +110,76 @@ export default function Scroll({ lang = "pt" }: { lang?: "pt" | "en" }) {
     }).filter(pin => !pin.missing);
 
     // Frames arrive coarse to fine, so the whole take can be scrubbed early and sharpens as the rest lands.
+    // The first pass (every 8th frame and every rest) is fetched at once. The rest waits for the first scroll, or for
+    // a quiet moment, and then goes nearest to where the visitor is. Save-Data or a slow link never goes finer than
+    // every other frame.
+    const link = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const frugal = !!link?.saveData || /(^|-)(2g|3g)$/.test(link?.effectiveType || "") || matchMedia("(prefers-reduced-data: reduce)").matches;
+    const finest = frugal ? 2 : 1;
+    root.dataset.frugal = frugal ? "1" : "";
     const blobs: (Blob | null)[] = Array(FRAMES).fill(null), cache = new Map<number, ImageBitmap>();
-    let ready = 0;
-    const order: number[] = [];
-    for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < FRAMES; i += step) if (!order.includes(i)) order.push(i);
-    const load = () => Promise.all(Array.from({ length: 4 }, async () => {
-      while (order.length && !disposed) {
-        const i = order.shift()!;
-        try { const r = await fetch(`${BASE}${lang === "en" && i >= SHARED ? "/en" : ""}/${dir}/${SEQ[i]}.webp`); if (r.ok) blobs[i] = await r.blob(); } catch { /* A frame that fails is skipped. */ }
-        ready++;
-        if (loading) loading.textContent = pad(Math.round((ready / FRAMES) * 100));
-        if (ready === FRAMES) root.dataset.loaded = "1";
+    const restIndex = TIMELINE.filter(([, f], i) => i > 0 && TIMELINE[i - 1][1] === f).map(([, f]) => f - 1);
+    const first = new Set<number>(restIndex);
+    for (let i = 0; i < FRAMES; i += 8) first.add(i);
+    const wanted = Array.from({ length: FRAMES }, (_, i) => first.has(i) || i % finest === 0);
+    const total = wanted.filter(Boolean).length;
+    const queue = [...first].sort((a, b) => a - b);
+    let ready = 0, fine = false, here = 0;
+    const next = () => {
+      if (queue.length) return queue.shift()!;
+      if (!fine) return -1;
+      // Nearest missing frame to the current position, coarse steps first within reach.
+      let best = -1, score = Infinity;
+      for (let i = 0; i < FRAMES; i++) {
+        if (!wanted[i] || blobs[i] || pending.has(i)) continue;
+        const sc = Math.abs(i - here) + (i % 4 ? 6 : 0) + (i % 2 ? 6 : 0);
+        if (sc < score) { score = sc; best = i; }
       }
-    }));
+      return best;
+    };
+    const pending = new Set<number>();
+    let workers = 0;
+    const work = async () => {
+      workers++;
+      for (let i = next(); i >= 0 && !disposed; i = next()) {
+        pending.add(i);
+        try { const r = await fetch(`${BASE}${lang === "en" && i >= SHARED ? "/en" : ""}/${dir}/${SEQ[i]}.webp`); if (r.ok) blobs[i] = await r.blob(); } catch { /* A frame that fails is skipped. */ }
+        pending.delete(i);
+        if (!blobs[i]) wanted[i] = false;
+        ready++;
+        if (loading) loading.textContent = pad(Math.round((ready / total) * 100));
+        if (ready >= total) root.dataset.loaded = "1";
+        wake();
+      }
+      workers--;
+    };
+    const load = () => { for (let k = workers; k < 4; k++) void work(); };
+    const refine = () => { if (fine || disposed) return; fine = true; root.dataset.fine = "1"; load(); };
+    const quiet = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const later = setTimeout(() => (quiet ? quiet(refine, { timeout: 4000 }) : refine()), 6000);
+
+    // The depth of each rest, for the 2.5D lean. Fetched when the camera gets near that rest.
+    const depths = new Map<number, ImageBitmap | null>();
+    let depthShown = -1;
+    const depthFor = (id: number) => {
+      const meta = DEPTH[dir as "l" | "p"]?.[id];
+      if (!gl || !meta || reduced || depths.has(id)) return;
+      depths.set(id, null);
+      fetch(`${BASE}/${dir}/d${id}.webp`).then(r => (r.ok ? r.blob() : Promise.reject()))
+        .then(b => createImageBitmap(b, { imageOrientation: "flipY" }))
+        .then(bitmap => { if (disposed) bitmap.close(); else { depths.set(id, bitmap); wake(); } })
+        .catch(() => { /* No depth: the rest stays flat. */ });
+    };
+    const bindDepth = (id: number) => {
+      const bitmap = depths.get(id);
+      if (!gl || !bitmap || depthShown === id) return !!bitmap;
+      gl.activeTexture(gl.TEXTURE1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.uniform1f(uniform("uFocus"), DEPTH[dir as "l" | "p"]![id].focus);
+      depthShown = id;
+      return true;
+    };
     const nearest = (index: number) => {
       for (let d = 0; d < FRAMES; d++) {
         if (blobs[index + d]) return index + d;
@@ -147,6 +224,7 @@ export default function Scroll({ lang = "pt" }: { lang?: "pt" | "en" }) {
         if (!disposed) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap); shown = id; root.dataset.gl = "on"; tone(bitmap); }
       } catch { /* Keep the last frame that worked. */ }
       decoding = false;
+      wake();
     };
 
     let W = 1, H = 1, zoom = 1;
@@ -198,18 +276,22 @@ export default function Scroll({ lang = "pt" }: { lang?: "pt" | "en" }) {
     const halt = () => cancelAnimationFrame(gliding);
     const click = (event: Event) => { const b = (event.target as Element).closest<HTMLElement>("[data-go]"); if (b) { event.preventDefault(); if (b.dataset.glide) glide(Number(b.dataset.go), 1700); else go(Number(b.dataset.go)); } };
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    const move = (event: PointerEvent) => { if (event.pointerType === "mouse") { pointer.tx = (event.clientX / W) * 2 - 1; pointer.ty = 1 - (event.clientY / H) * 2; } };
+    const move = (event: PointerEvent) => { if (event.pointerType === "mouse") { pointer.tx = (event.clientX / W) * 2 - 1; pointer.ty = 1 - (event.clientY / H) * 2; wake(); } };
 
-    let where = target(), time = 0, last = performance.now(), act = -1, zoomed = 1, resting = 0, arming = 0;
+    let where = target(), time = 0, last = performance.now(), act = -1, zoomed = 1, resting = 0, arming = 0, lean = 0, leanX = 0, leanY = 0;
     const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
+      raf = 0;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now; time += dt;
       const goal = target();
       where = reduced || Math.abs(goal - where) < 0.0004 ? goal : where + (goal - where) * Math.min(1, dt * 6.5);
       const s = where, frame = frameAt(s);
 
-      show(nearest(Math.min(FRAMES - 1, Math.max(0, Math.round(frame) - 1))));
+      const index = Math.min(FRAMES - 1, Math.max(0, Math.round(frame) - 1));
+      here = index;
+      if (!fine && s > 0.004) refine();
+      const wantFrame = nearest(index);
+      show(wantFrame);
       const near = Math.round(frame), still = RESTS.includes(near) && Math.abs(frame - near) < 0.02 && Math.abs(goal - where) < 0.003 ? near : 0;
       if (still !== resting) { resting = still; root.dataset.rest = still ? String(REST_ID[still] ?? still) : ""; }
       // Between the bare table and the armed one, the film is switching one layer on: say which.
@@ -217,38 +299,68 @@ export default function Scroll({ lang = "pt" }: { lang?: "pt" | "en" }) {
       if (layer !== arming) { arming = layer; root.dataset.arm = layer ? String(layer) : ""; }
 
       // At a rest the picture keeps breathing: a slow push in for as long as the camera stands still.
-      let rest = 0;
-      for (let i = 1; i < TIMELINE.length; i++) if (TIMELINE[i][1] === TIMELINE[i - 1][1] && s >= TIMELINE[i - 1][0] && s <= TIMELINE[i][0]) rest = (s - TIMELINE[i - 1][0]) / (TIMELINE[i][0] - TIMELINE[i - 1][0]);
-      zoomed += ((reduced ? 1 : 1 - rest * 0.012) - zoomed) * Math.min(1, dt * 5);
+      let rest = 0, restFrame = 0;
+      for (let i = 1; i < TIMELINE.length; i++) if (TIMELINE[i][1] === TIMELINE[i - 1][1] && s >= TIMELINE[i - 1][0] && s <= TIMELINE[i][0]) { rest = (s - TIMELINE[i - 1][0]) / (TIMELINE[i][0] - TIMELINE[i - 1][0]); restFrame = TIMELINE[i][1]; }
+      // Fetch the depth of the rest ahead while the camera travels to it.
+      for (const f of RESTS) if (Math.abs(frame - f) < 24) depthFor(REST_ID[f] ?? f);
+      const zoomGoal = reduced ? 1 : 1 - rest * 0.012;
+      zoomed += (zoomGoal - zoomed) * Math.min(1, dt * 5);
       if (Math.abs(zoomed - zoom) > 0.0002) { zoom = zoomed; place(); }
       pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4); pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
       const px = reduced ? 0 : pointer.x, py = reduced ? 0 : pointer.y;
       if (table) table.style.transform = `scale(${(1 / zoom).toFixed(5)}) translate(${(-px * 0.006 * W).toFixed(2)}px, ${(py * 0.006 * H).toFixed(2)}px)`;
+
+      // 2.5D: only on the exact rest frame its depth was rendered for, faded in away from the edges of the rest.
+      const depthId = restFrame ? REST_ID[restFrame] ?? restFrame : 0;
+      const onFrame = !!restFrame && shown === restFrame - 1 && rest > 0.04 && rest < 0.96 && bindDepth(depthId);
+      const leanGoal = onFrame ? 1 : 0;
+      lean = shown === restFrame - 1 ? lean + (leanGoal - lean) * Math.min(1, dt * 4) : 0;
+      if (Math.abs(lean - leanGoal) < 0.002) lean = leanGoal;
+      // Scrolling through the rest dollies the camera out and back; the mouse leans it.
+      leanX = Math.sin(Math.PI * rest) * 0.022 + px * 0.012; leanY = py * 0.008;
+
       if (gl) {
         gl.uniform2f(uniform("uPointer"), px, py);
         gl.uniform1f(uniform("uZoom"), zoom);
         gl.uniform1f(uniform("uTime"), reduced ? 0 : time);
+        gl.uniform1f(uniform("uDepthOn"), lean);
+        gl.uniform2f(uniform("uLean"), leanX * (tall ? 1.6 : 1), -leanY);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
+      root.dataset.depth = lean > 0.5 ? "1" : "";
 
       for (const panel of panels) {
         const state = s < panel.from ? "" : s > panel.to ? "past" : "on";
         if (state !== panel.state) { panel.state = state; panel.el.dataset.on = state === "on" ? "1" : ""; panel.el.dataset.past = state === "past" ? "1" : ""; }
         if (state === "on") panel.el.style.setProperty("--k", ((s - panel.from) / (panel.to - panel.from)).toFixed(3));
       }
-      let index = 0;
-      marks.forEach((m, i) => { if (s >= m) index = i; });
-      if (index !== act) {
-        act = index; root.dataset.act = String(index); root.style.setProperty("--act", String(index));
-        stops.forEach(b => { if (b.dataset.acts) b.setAttribute("aria-current", b.dataset.acts.split(",").includes(String(index)) ? "true" : "false"); });
+      let mark = 0;
+      marks.forEach((m, i) => { if (s >= m) mark = i; });
+      if (mark !== act) {
+        act = mark; root.dataset.act = String(mark); root.style.setProperty("--act", String(mark));
+        stops.forEach(b => { if (b.dataset.acts) b.setAttribute("aria-current", b.dataset.acts.split(",").includes(String(mark)) ? "true" : "false"); });
       }
       root.style.setProperty("--s", s.toFixed(4));
       if (counter) { const text = pad(Math.round(frame)); if (counter.textContent !== text) counter.textContent = text; }
       if (s > 0.004 && !root.dataset.moved) root.dataset.moved = "1";
-    };
 
-    const resize = () => { fit(); place(); };
+      // Keep going only while something still moves; otherwise sleep until an event wakes the loop.
+      const busy = Math.abs(goal - where) > 0 || Math.abs(pointer.tx - pointer.x) > 0.0005 || Math.abs(pointer.ty - pointer.y) > 0.0005
+        || Math.abs(zoomGoal - zoomed) > 0.0002 || lean !== leanGoal || decoding || (wantFrame >= 0 && wantFrame !== shown);
+      if (busy) wake();
+      else root.dataset.idle = "1";
+    };
+    function wake() {
+      if (raf || disposed || document.hidden) return;
+      if (root!.dataset.idle) { delete root!.dataset.idle; last = performance.now(); }
+      raf = requestAnimationFrame(tick);
+    }
+
+    const resize = () => { fit(); place(); wake(); };
+    const visible = () => { if (!document.hidden) wake(); };
+    addEventListener("scroll", wake, { passive: true });
     addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("visibilitychange", visible);
     addEventListener("resize", resize);
     addEventListener("wheel", halt, { passive: true });
     addEventListener("touchstart", halt, { passive: true });
@@ -256,10 +368,14 @@ export default function Scroll({ lang = "pt" }: { lang?: "pt" | "en" }) {
     resize();
     load();
     root.dataset.ready = "1";
-    raf = requestAnimationFrame(tick);
+    wake();
     return () => {
       disposed = true;
+      clearTimeout(later);
       cancelAnimationFrame(raf);
+      removeEventListener("scroll", wake);
+      document.removeEventListener("visibilitychange", visible);
+      for (const bitmap of depths.values()) bitmap?.close();
       removeEventListener("pointermove", move);
       removeEventListener("resize", resize);
       removeEventListener("wheel", halt);
