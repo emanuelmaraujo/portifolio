@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Inter","JetBrains Mono"],"facts":["apuracao.md"],"must_say":["Windows Hello","passkey"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"11/05/2026","status":"verified","source":"Microsoft Source LATAM"},{"text":"FIDO","status":"verified","source":"Microsoft Source LATAM, mitigação"}],
+ "concept":{"thesis":"A verificação em duas etapas protege a entrada; o golpista no meio leva a sessão que a Microsoft abre depois.","rejected":["lista de dicas genéricas de phishing","print de e-mail falso"],"specific_because":"o diagrama mostra o ponto exato em que o código deixa de proteger, e o passo prático é da própria Microsoft"}}

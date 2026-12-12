@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#f5f4f0;--tinta:#14161d;--apoio:#575b66;--linha:#c9c6bd;--azul:#2450d8;--golpe:#c63d14}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.abs{position:absolute}
+.col{left:88px;right:88px;top:92px;bottom:56px;display:flex;flex-direction:column}
+.kick{font-size:30px;font-weight:800;letter-spacing:.05em;color:var(--apoio)}
+h1{margin-top:34px;font-size:96px;font-weight:900;letter-spacing:-.05em;line-height:.98}
+h1 span{color:var(--golpe)}
+.dia{position:relative;height:390px;margin-top:40px}
+.no{position:absolute;top:86px;width:262px;height:150px;border-radius:24px;background:#fff;border:3px solid var(--linha);display:flex;flex-direction:column;justify-content:center;padding:0 22px}
+.no .k{font-size:34px;font-weight:700;color:var(--apoio)}
+.no .n{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.meio{border:3px dashed var(--golpe)}
+.meio .n{color:var(--golpe)}
+.chip{position:absolute;font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;border-radius:10px;padding:6px 14px;white-space:nowrap}
+.cred{background:#e7e5df;color:var(--tinta)}
+.tok{background:var(--azul);color:#fff}
+.copia{background:var(--golpe);color:#fff}
+.lbl{position:absolute;font-size:26px;font-weight:700;color:var(--apoio);white-space:nowrap}
+.tese{margin-top:10px;font-size:42px;font-weight:800;line-height:1.22;letter-spacing:-.01em}
+.tese b{color:var(--azul)}
+.faz{margin-top:auto;border-top:3px solid var(--tinta);padding-top:26px;font-size:34px;font-weight:600;line-height:1.45}
+.faz b{font-weight:900}
+.rod{margin-top:22px;font-size:32px;font-weight:600;color:#666a73}
+</style></head><body>
+<section class="slide" id="s1" data-dur="12">
+<div class="abs col">
+  <div class="kick">OUTLOOK · TEAMS · MICROSOFT 365</div>
+  <h1>Senha certa, código certo. <span>Quem entrou foi o golpista.</span></h1>
+  <div class="dia">
+    <svg width="904" height="420" style="position:absolute;left:0;top:0">
+      <defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8d8a82"/></marker></defs>
+      <line x1="264" y1="130" x2="314" y2="130" stroke="#8d8a82" stroke-width="4" marker-end="url(#m)"/>
+      <line x1="585" y1="130" x2="635" y2="130" stroke="#8d8a82" stroke-width="4" marker-end="url(#m)"/>
+      <line x1="640" y1="192" x2="592" y2="192" stroke="#8d8a82" stroke-width="4" marker-end="url(#m)"/>
+      <line x1="319" y1="192" x2="271" y2="192" stroke="#8d8a82" stroke-width="4" marker-end="url(#m)"/>
+      <line id="lc" x1="452" y1="240" x2="452" y2="312" stroke="#c63d14" stroke-width="4" stroke-dasharray="8 8"/>
+    </svg>
+    <div class="no" style="left:0"><div class="k">faz o login</div><div class="n">Você</div></div>
+    <div class="no meio" style="left:321px"><div class="k">no meio</div><div class="n">página falsa</div></div>
+    <div class="no" style="left:642px"><div class="k">login real</div><div class="n">Microsoft</div></div>
+    <div class="chip cred" id="cr" style="top:18px">senha + código</div>
+    <div class="chip tok" id="tk" style="top:256px">sessão</div>
+    <div class="chip copia" id="cp" style="top:318px;left:300px">cópia da sessão</div>
+  </div>
+  <div class="tese" id="tese">A verificação em duas etapas protege a entrada. <b>O golpista leva a sessão que abre depois.</b></div>
+  <div class="faz" id="faz"><b>O que segura:</b> login resistente a phishing, como Windows Hello, chave de segurança ou passkey.</div>
+  <div class="rod">ilustração · fonte: Microsoft, 11/05/2026</div>
+</div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2),o=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function at(el,x,op){el.style.left=x+'px';el.style.opacity=op;}
+function setT(id,t){
+  // credenciais: Você -> meio -> Microsoft
+  const c=e((t-0.6)/2.0); at($('cr'),10+c*600,t<0.4?0:o((t-0.4)/0.3));
+  // sessão: Microsoft -> meio -> Você
+  const k=e((t-3.6)/2.2); at($('tk'),760-k*750,t<3.4?0:o((t-3.4)/0.3));
+  // cópia fica com o golpista ao passar pelo meio
+  const cp=o((t-4.7)/0.5); $('cp').style.opacity=cp; $('lc').style.opacity=cp; $('cp').style.translate=`0 ${(1-cp)*-40}px`;
+  $('tese').style.opacity=o((t-6.4)/0.6);
+  $('faz').style.opacity=o((t-7.6)/0.6);
+}
+window.setT=setT;setT('s1',99);
+</script>
+</body></html>
