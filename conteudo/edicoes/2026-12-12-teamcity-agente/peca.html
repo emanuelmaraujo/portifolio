@@ -1,36 +1,58 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&family=JetBrains+Mono:wght@600;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
 <style>
-:root{--fundo:#0d100d;--verde:#9be38f;--apoio:#9aa896;--texto:#f2f6f0;--alerta:#ffcc33}
+:root{--fundo:#0c0f0d;--card:#141a16;--borda:#27322a;--texto:#eef3ec;--apoio:#93a290;--verde:#8fe089;--ambar:#ffc93c}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#333;font-family:Inter,sans-serif}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--texto)}
 .abs{position:absolute}
-.tag{left:88px;top:92px;font-size:32px;font-weight:800;letter-spacing:.04em;color:var(--apoio)}
-h1{left:88px;right:88px;top:170px;font-size:118px;font-weight:900;letter-spacing:-.05em;line-height:.98}
-.log{left:88px;right:88px;top:640px;font-family:"JetBrains Mono",monospace;font-size:38px;font-weight:600;line-height:1.5;color:#c9d4c6;white-space:nowrap}
-mark{background:linear-gradient(var(--alerta),var(--alerta)) no-repeat 0 0/var(--hl,0%) 100%;color:var(--fundo);padding:0 4px}
-.nota{left:88px;right:88px;top:900px;font-size:44px;font-weight:800;line-height:1.25}
-.nota span{color:var(--alerta)}
-.fix{left:88px;right:88px;top:1110px;font-size:40px;font-weight:800;color:var(--verde)}
-.rod{left:88px;bottom:64px;font-size:32px;font-weight:600;color:var(--apoio)}
+.kick{left:88px;top:92px;font-size:30px;font-weight:800;letter-spacing:.05em;color:var(--apoio)}
+h1{left:88px;top:150px;font-size:100px;font-weight:900;letter-spacing:-.05em;line-height:.98}
+h1 span{color:var(--ambar)}
+.no{background:var(--card);border:3px solid var(--borda);border-radius:26px;padding:26px 30px}
+.no .k{font-size:30px;font-weight:700;color:var(--apoio);letter-spacing:.04em}
+.no .n{font-size:40px;font-weight:900;margin-top:4px;letter-spacing:-.02em}
+.tok{display:inline-block;margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;border-radius:10px;padding:4px 14px}
+.real{border-color:#2f5a33}.real .tok{background:#1d3220;color:var(--verde)}
+.falso{border:3px dashed var(--ambar)}.falso .tok{background:#3a3010;color:var(--ambar)}
+.srv{width:330px}
+.log{left:88px;right:88px;top:845px;background:#070907;border:3px solid var(--borda);border-radius:22px;padding:26px 32px;font-family:"JetBrains Mono",monospace;font-size:31px;line-height:1.55;color:#b9c6b5}
+.log .p{color:var(--apoio)}
+mark{background:linear-gradient(var(--ambar),var(--ambar)) no-repeat 0 0/var(--hl,0%) 100%;color:var(--fundo);padding:0 4px;border-radius:4px}
+.ler{left:88px;right:88px;top:1066px;font-size:36px;font-weight:700;line-height:1.35}
+.ler b{color:var(--ambar)}
+.fix{left:88px;top:1184px;font-size:32px;font-weight:800;color:var(--verde)}
+.rod{left:88px;bottom:52px;font-size:30px;font-weight:600;color:#8a9887}
 </style></head><body>
-<section class="slide" id="s1" data-dur="8">
-  <div class="abs tag">TEAMCITY ON-PREMISES · JÁ EXPLORADA</div>
-  <h1 class="abs">Seu agente de build é mesmo seu?</h1>
-  <div class="abs log" id="log">different authorization token <mark id="hl">"9f3a…"</mark></div>
-  <div class="abs nota" id="nota">Token preenchido no log <span>pode ser alguém se passando pelo agente.</span></div>
+<section class="slide" id="s1" data-dur="11">
+  <div class="abs kick">TEAMCITY ON-PREMISES · CVE-2026-136858</div>
+  <h1 class="abs">Seu agente de build<br><span>é mesmo seu?</span></h1>
+
+  <svg class="abs" width="1080" height="1350" style="left:0;top:0" viewBox="0 0 1080 1350">
+    <path id="l1" d="M418 560 C 540 560, 560 465, 662 465" fill="none" stroke="#3f7a44" stroke-width="6" stroke-linecap="round"/>
+    <path id="l2" d="M418 620 C 540 620, 560 705, 662 705" fill="none" stroke="#ffc93c" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round"/>
+  </svg>
+
+  <div class="abs no srv" style="left:88px;top:480px"><div class="k">SERVIDOR</div><div class="n">TeamCity</div><div class="tok" style="background:#1c221d;color:var(--apoio)">grava no log</div></div>
+  <div class="abs no real" id="a" style="left:662px;top:380px;width:330px"><div class="k">AGENTE</div><div class="n">linux-07</div><div class="tok">token a1c4…</div></div>
+  <div class="abs no falso" id="b" style="left:662px;top:620px;width:330px"><div class="k">AGENTE FALSO?</div><div class="n">linux-07</div><div class="tok">token 9f3a…</div></div>
+
+  <div class="abs log" id="log"><span class="p">teamcity-server.log</span><br>…of the existing agent, but<br>different authorization token <mark id="hl">"9f3a…"</mark></div>
+  <div class="abs ler" id="ler">Token vazio é normal. <b>Preenchido pode ser alguém se passando pelo agente.</b></div>
   <div class="abs fix" id="fix">Atualize: 2026.1.7 · 2026.2.3 · 2026.3</div>
-  <div class="abs rod">trecho ilustrativo · fonte: JetBrains, CISA</div>
+  <div class="abs rod">ilustração · fontes: JetBrains (02/12) e CISA (10/12)</div>
 </section>
 <script>
 const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+const L1=$('l1').getTotalLength(),L2=$('l2').getTotalLength();
+function draw(id,len,k,dash){const p=$(id);if(dash){p.style.opacity=k>0?1:0;p.setAttribute('stroke-dasharray',`14 14`);p.style.clipPath=`inset(0 0 0 ${(1-k)*100}%)`;}else{p.style.strokeDasharray=len;p.style.strokeDashoffset=len*(1-k);}}
+function fade(id,t0,t,dx=0,dy=30){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`${(1-k)*dx}px ${(1-k)*dy}px`;}
 function setT(id,t){
-  const a=e((t-0.5)/0.5);$('log').style.opacity=a;
-  $('hl').style.setProperty('--hl',(e((t-1.4)/0.8)*100)+'%');
-  const n=e((t-2.6)/0.6);$('nota').style.opacity=n;$('nota').style.translate=`0 ${(1-n)*40}px`;
-  $('fix').style.opacity=e((t-3.8)/0.5);
+  fade('a',0.3,t,0,20); draw('l1',L1,e((t-0.7)/0.6));
+  fade('b',1.8,t,60,0); draw('l2',L2,e((t-2.4)/0.7),true);
+  fade('log',3.4,t); $('hl').style.setProperty('--hl',(e((t-4.3)/0.8)*100)+'%');
+  fade('ler',5.4,t); fade('fix',6.4,t);
 }
 window.setT=setT;setT('s1',99);
 </script>
