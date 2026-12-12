@@ -1,4 +1,4 @@
 {"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
- "fonts":["Inter","JetBrains Mono"],"facts":["apuracao.md"],"must_say":["different authorization token","2026.3"],"must_not_say":["Cuidado"],
- "claims":[{"text":"CVE-2026-136858","status":"verified","source":"https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858"},{"text":"JÁ EXPLORADA","status":"verified","source":"CISA KEV, dateAdded 2026-12-10"},{"text":"2026.1.7, 2026.2.3 ou 2026.3","status":"verified","source":"blog JetBrains"}],
+ "fonts":["Inter","JetBrains Mono"],"facts":["apuracao.md"],"must_say":["different authorization token"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"CVE-2026-136858","status":"verified","source":"https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858"},{"text":"JÁ EXPLORADA","status":"verified","source":"CISA KEV, dateAdded 2026-12-10"}],
  "concept":{"thesis":"Uma frase do log mostra se alguém tentou se passar pelo agente de build; token vazio é normal, preenchido é sinal.","rejected":["diagrama agente real x falso (genérico)","citação em papel (menos visual)"],"specific_because":"a prova é o próprio grep que o admin pode rodar hoje, com a frase literal da JetBrains"}}

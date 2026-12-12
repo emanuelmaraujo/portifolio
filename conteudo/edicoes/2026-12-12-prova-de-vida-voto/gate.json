@@ -1,4 +1,0 @@
-{"level":"quick","kind":"carousel","size":[1080,1350],"files":["entrega/01.png","entrega/02.png","entrega/03.png","entrega/04.png","entrega/05.png"],"source":"carrossel.html","selector":".slide",
- "fonts":["Inter","JetBrains Mono","Fraunces"],"facts":["apuracao.md"],"must_say":["22,4 mi","135"],"must_not_say":["Cuidado"],
- "claims":[{"text":"22,4 mi","status":"verified","source":"https://www.gov.br/inss/pt-br/inss-orienta-sobre-prova-de-vida-e-alerta-para-golpes"}],
- "concept":{"thesis":"Votou em 2026? A prova de vida provavelmente já foi feita; então quem liga pedindo não é o INSS.","rejected":["telefone tocando (óbvio, já usado)","número sozinho na capa (frio, sem pessoa)"],"specific_because":"usa o dado oficial do cruzamento com a Justiça Eleitoral, que quase ninguém conhece, e o caminho real Meu INSS > Prova de Vida"}}

@@ -1,0 +1,4 @@
+{"level":"quick","kind":"carousel","size":[1080,1350],"files":["entrega/01.png","entrega/02.png","entrega/03.png"],"source":"carrossel.html","selector":".slide",
+ "fonts":["Inter","JetBrains Mono"],"facts":["apuracao.md"],"must_say":["2.26.17.4"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"2.26.17.4","status":"verified","source":"https://www.whatsapp.com/security/advisories/2026"},{"text":"JÁ FOI USADA","status":"verified","source":"CISA KEV dateAdded 2026-12-09"}],
+ "concept":{"thesis":"Uma resposta de anúncio podia vazar o IP no WhatsApp Android; confira se está na 2.26.17.4 ou acima.","rejected":["carrossel longo explicando o mecanismo","comparação com outras falhas do mesmo boletim"],"specific_because":"o número da versão é a única coisa que a pessoa precisa conferir"}}
