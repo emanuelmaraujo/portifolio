@@ -7,7 +7,7 @@
 body{background:#333;font-family:Inter,sans-serif}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--texto)}
 .abs{position:absolute}
-.col{left:72px;right:72px;top:150px;bottom:40px;display:flex;flex-direction:column;gap:34px}
+.col{left:72px;right:72px;top:150px;bottom:64px;display:flex;flex-direction:column;gap:28px}
 .col .fonte{margin-top:auto}
 .cloud{font-size:32px;font-weight:600;color:var(--apoio)}
 .kick{left:72px;top:84px;font-size:32px;font-weight:800;color:var(--apoio);letter-spacing:.02em;display:flex;gap:18px;align-items:center}
@@ -21,10 +21,11 @@ h1{font-size:94px;font-weight:900;letter-spacing:-.045em;line-height:.98}
 .tag{font-family:Inter;font-size:30px;font-weight:800;border-radius:10px;padding:4px 14px}
 mark{background:linear-gradient(var(--alerta),var(--alerta)) no-repeat 0 0/var(--hl,0%) 100%;color:var(--fundo);padding:0 2px}
 .ilu{margin-top:14px;font-family:Inter;font-size:32px;color:#97a593}
-.faz{background:#f2f0e8;color:#141713;border-radius:24px;padding:34px 40px}
+.faz{background:#f2f0e8;color:#141713;border-radius:24px;padding:28px 38px}
 .faz h2{font-size:42px;font-weight:900;letter-spacing:-.02em}
-.faz ol{margin-top:14px;list-style:none;font-size:34px;font-weight:600;line-height:1.42}
-.faz li b{font-weight:900}
+.faz p,.faz2 p{margin-top:10px;font-size:34px;font-weight:600;line-height:1.38}
+.faz2{border:3px solid var(--alerta);border-radius:24px;padding:28px 38px}
+.faz2 h2{font-size:40px;font-weight:900;color:var(--alerta)}
 .fonte{font-size:32px;color:#97a593;line-height:1.3}
 </style></head><body>
 <section class="slide" id="s1" data-dur="11">
@@ -36,22 +37,21 @@ mark{background:linear-gradient(var(--alerta),var(--alerta)) no-repeat 0 0/var(-
       <div class="l" id="o1"><span>…authorization token ""</span><span class="tag" style="background:#1f2c1f;color:var(--verde)">vazio: normal</span></div>
       <div class="l" id="o2"><span>…authorization token <mark id="hl">"9f3a…"</mark></span><span class="tag" style="background:#3a3210;color:var(--alerta)">preenchido: olhe</span></div>
     </div>
-    <div class="ilu" id="ilu">Linhas ilustrativas. A frase procurada é a da JetBrains.</div>
+    <div class="ilu" id="ilu">Linhas ilustrativas. Inclua os logs antigos (*).</div>
   </div>
   <div class="faz" id="faz">
-    <h2>Apareceu token preenchido?</h2>
-    <ol>
-      <li><b>1.</b> Guarde os logs antes de mexer.</li>
-      <li><b>2.</b> Atualize (2026.1.7, 2026.2.3 ou 2026.3) ou instale o plugin de patch.</li>
-      <li><b>3.</b> Troque os segredos usados nos builds e não confie nos artefatos.</li>
-    </ol>
+    <h2>Todo TeamCity On-Premises: atualize já.</h2>
+    <p>2026.1.7, 2026.2.3 ou 2026.3, ou o plugin de patch (2021.2+), que dispensa reinício.</p>
   </div>
-  <div class="cloud" id="cloud">Usa o TeamCity Cloud? A JetBrains diz que não precisa fazer nada.</div>
+  <div class="faz2" id="faz2">
+    <h2>Achou token preenchido?</h2>
+    <p>Guarde os logs, troque os segredos dos builds e não confie nos artefatos.</p>
+  </div>
   <div class="fonte">Fontes: JetBrains, 02/12/2026 · CISA KEV, 10/12/2026.</div></div>
 </section>
 <script>
 const cl=x=>x<0?0:x>1?1:x, ease=x=>1-Math.pow(1-cl(x),3);
-const CMD='grep "different authorization token" teamcity-server.log';
+const CMD='grep "different authorization token" teamcity-server.log*';
 function setT(id,t){
   const q=s=>document.getElementById(s);
   const n=Math.round(cl((t-0.4)/2.2)*CMD.length); q('typed').textContent=CMD.slice(0,n);
@@ -62,7 +62,7 @@ function setT(id,t){
   q('hl').style.setProperty('--hl',(ease((t-4.2)/0.7)*100)+'%');
   q('ilu').style.opacity=ease((t-4.4)/0.5);
   const f=ease((t-5.4)/0.6); q('faz').style.opacity=f; q('faz').style.translate=`0 ${(1-f)*40}px`;
-  q('cloud').style.opacity=ease((t-6.4)/0.5);
+  const g=ease((t-6.4)/0.6); q('faz2').style.opacity=g; q('faz2').style.translate=`0 ${(1-g)*40}px`;
 }
 window.setT=setT;setT('s1',99);
 </script>

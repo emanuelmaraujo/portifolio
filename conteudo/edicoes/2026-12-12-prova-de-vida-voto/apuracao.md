@@ -10,3 +10,5 @@ Fonte primária: INSS, "INSS orienta sobre prova de vida e alerta para golpes", 
 - Verificar: serviço "Prova de Vida" no site ou app Meu INSS mostra a situação e a data da última atualização; ou Central 135.
 - "Nunca retorne número que ligou para você": conselho do autor, coerente com a orientação de procurar os canais oficiais.
 - Comprovante e carimbo do slide 1 são ilustração (sem marca ou layout oficial).
+- Aviso legítimo (fonte): pelo Meu INSS, pelo banco ou pelo WhatsApp oficial do Governo do Brasil (selo azul). Atualização no Meu INSS "pode levar algum tempo".
+- Banco: a fonte cita como canal de aviso/contato se a pendência continuar, não como forma de prova de vida (por isso fora das pílulas do slide 3).
