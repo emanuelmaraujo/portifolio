@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{display:flex;gap:30px;background:#777;padding:30px;font-family:Inter}.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:90px 80px}</style></head><body>
+<!-- A obvio: diagrama agente falso -->
+<div class="s" style="background:#f3f4f8;color:#14161c"><div style="font-size:30px;font-weight:800;letter-spacing:.06em">TEAMCITY · CVE-2026-136858</div>
+<div style="margin-top:80px;font-size:100px;font-weight:900;line-height:1;letter-spacing:-.04em">Um agente de build falso leva seus segredos.</div>
+<div style="margin-top:120px;display:flex;justify-content:space-between"><div style="width:280px;height:280px;border-radius:30px;background:#fff;border:4px solid #14161c"></div><div style="width:280px;height:280px;border-radius:30px;background:#fff;border:4px dashed #e0457b"></div></div></div>
+<!-- B terminal grep -->
+<div class="s" style="background:#0c0f0c;color:#d7f5d0;font-family:'JetBrains Mono'"><div style="font-family:Inter;font-size:30px;font-weight:800;color:#7c8f78;letter-spacing:.04em">TEAMCITY · CVE-2026-136858 · JÁ EXPLORADA</div>
+<div style="margin-top:70px;font-family:Inter;font-size:96px;font-weight:900;line-height:1;letter-spacing:-.04em;color:#fff">Seu agente de build é mesmo seu?</div>
+<div style="margin-top:80px;font-size:30px;line-height:1.6;color:#7c8f78">$ grep "different authorization token" \<br>&nbsp;&nbsp;teamcity-server.log</div>
+<div style="margin-top:30px;font-size:28px;line-height:1.6;background:#141a14;border-radius:16px;padding:26px">… agent "linux-07" … token <span style="color:#7c8f78">""</span> <span style="color:#7c8f78">← normal</span><br>… agent "linux-07" … token <span style="background:#ffcc33;color:#111">"9f3a…"</span> <span style="color:#ffcc33">← olhe isso</span></div></div>
+<!-- C papel citação -->
+<div class="s" style="background:#fbf7ef;color:#1a1a1a"><div style="font-size:30px;font-weight:800;letter-spacing:.06em;color:#7a6f5e">TEAMCITY ON-PREMISES</div>
+<div style="margin-top:80px;font-size:96px;font-weight:900;line-height:1;letter-spacing:-.04em">Procure esta frase no seu log hoje.</div>
+<div style="margin-top:100px;font-family:'JetBrains Mono';font-size:46px;line-height:1.4;border-left:12px solid #ffcc33;padding-left:36px">of the existing agent, but different authorization token</div></div>
+</body></html>
