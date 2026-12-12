@@ -170,26 +170,6 @@ main { position: relative; z-index: 1; }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* Anchored labels follow points of the 3D figure. */
-.anchors { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: clip; }
-.tag {
-  position: absolute;
-  top: 0;
-  left: 0;
-  translate: -50% -50%;
-  opacity: 0;
-  white-space: nowrap;
-  font: 500 0.68rem/1.2 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--soft);
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(8, 9, 11, 0.72);
-  transition: color 0.3s, border-color 0.3s, background 0.3s;
-  will-change: transform;
-}
-.tag.is-active { color: var(--ink); background: var(--accent); border-color: var(--accent); }
 
 /* Hero --------------------------------------------------------------------- */
 .hero { justify-content: flex-end; padding-bottom: clamp(88px, 13vh, 130px); gap: 36px; }
@@ -227,10 +207,6 @@ main { position: relative; z-index: 1; }
 .log li span { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; padding-top: 2px; }
 .log--warn { color: var(--warn); }
 .log--ok { color: var(--ok); }
-.tag--agent { display: grid; gap: 3px; border-radius: 12px; text-align: center; padding: 8px 12px; }
-.tag--agent b { font-weight: 600; }
-.tag--agent i { font-style: normal; text-transform: none; letter-spacing: 0.01em; font-size: 0.66rem; opacity: 0.8; max-width: 22ch; white-space: normal; }
-.tag--core { border-color: var(--accent); color: var(--accent); translate: -50% 320%; }
 .orchestration-detail { min-height: 0; padding-top: 0; }
 .steps-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-bottom: 40px; counter-reset: s; }
 .steps-list li { padding: 0 14px 0 0; font-size: 0.86rem; color: var(--soft); border-top: 1px solid var(--line-strong); padding-top: 14px; display: grid; gap: 4px; align-content: start; }
@@ -283,7 +259,9 @@ main { position: relative; z-index: 1; }
 .phone:nth-child(2) figcaption { margin-top: 40px; }
 .phone figcaption span { display: block; margin-top: 4px; }
 .order-flow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
-.order-flow li { font: 500 0.74rem/1 var(--mono); letter-spacing: 0.04em; padding: 10px 13px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--soft); animation: order 7.2s linear calc(var(--i) * 1.2s) infinite; }
+.order-flow li { font: 500 0.74rem/1 var(--mono); letter-spacing: 0.04em; padding: 10px 13px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--soft); }
+/* The tickets light in order twice when the chapter comes near, then rest. */
+[data-near] .order-flow li { animation: order 7.2s linear calc(var(--i) * 1.2s) 2; }
 @keyframes order { 0%, 16% { background: var(--accent); border-color: var(--accent); color: var(--ink); } 17%, 100% { background: transparent; border-color: var(--line-strong); color: var(--soft); } }
 .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
@@ -305,7 +283,11 @@ a.lab-item:hover { border-color: var(--accent); }
 .portrait figcaption span { font: 500 0.6rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .contact { justify-content: flex-end; padding-bottom: 28px; overflow: clip; }
 .marquee { margin: clamp(40px, 9vh, 90px) calc(var(--pad) * -1) 0; overflow: hidden; user-select: none; }
-.marquee div { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee div { display: flex; width: max-content; }
+/* The words slide as the reader scrolls through the ending and stop when the scroll stops. */
+@supports (animation-timeline: view()) {
+  .marquee div { animation: marquee linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+}
 .marquee span { display: flex; }
 .marquee i { font: italic 400 clamp(4rem, 13vw, 11rem) / 1.05 var(--serif); color: transparent; -webkit-text-stroke: 1px var(--line-strong); white-space: nowrap; }
 .marquee i::after { content: "→"; -webkit-text-stroke: 0; color: var(--accent); font-size: 0.5em; margin: 0 0.5em; vertical-align: middle; }
@@ -416,15 +398,12 @@ a.lab-item:hover { border-color: var(--accent); }
 @media (max-width: 899px) and (orientation: portrait), (max-width: 599px) {
   .language { margin-left: auto; }
   .col, .hero .col { width: 100%; }
-  .hint, .trajectory .anchors { display: none; }
   .hero { justify-content: flex-end; }
   .layer:last-child { min-height: 0; }
   .edges li, .tap-steps li { grid-template-columns: 1fr; gap: 4px; }
   .orchestration { min-height: 0; }
   .sticky { position: static; min-height: 0; padding-block: 0 40px; }
   .orchestration .col { background: rgba(8, 9, 11, 0.78); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
-  .tag--agent i { display: none; }
-  .tag--agent { padding: 6px 8px; font-size: 0.58rem; }
   .steps-list { grid-template-columns: 1fr 1fr; gap: 18px 0; }
   .principles, .points, .lab { grid-template-columns: 1fr; }
   .stats, .facts { gap: 14px; }

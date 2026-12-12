@@ -1,6 +1,6 @@
 # Motion and 3D architecture
 
-The site has one visual engine and a small set of rules about who animates what. This file records those rules and the
+The site has two visual systems (the particle engine for the archive pages, the 2.5D dioramas for the portfolio) and a small set of rules about who animates what. This file records those rules and the
 decisions behind them.
 
 ## Who owns what
@@ -14,6 +14,27 @@ decisions behind them.
 React and the engine communicate through data attributes on each chapter (`data-form`, `data-active`, `data-turn`, ...)
 and three window events: `scene:chapter`, `scene:quality` and `scene:preference`. The attribute contract is documented
 at the top of `scene/engine.ts`.
+
+## The 2.5D portfolio (/portifolio)
+
+Since December 2026 the portfolio pages no longer mount the particle engine. Each chapter is a diorama of generated
+layers (`src/components/site/depth/`), and the engine above now serves only the archive pages (blog, projetos).
+
+| Piece | Owns | Files |
+|---|---|---|
+| `World.tsx` | The only loop: writes `--q`, `--e` on every `[data-scene]` (and `--p` where view timelines are missing) and `--dx`, `--dy` on `<html>`; sets `data-near` on scenes around the screen; picks the tier; sleeps when nothing moves (`data-idle`) | `depth/World.tsx` |
+| CSS | Every move: layers at depth `--z` become `translate3d` from those variables; CSS 3D rings, orbit and plaques; the static pose | `depth/depth.css` |
+| `DepthPlate` | WebGL depth displacement over the hero and contact plates, tier `high` only; the `<picture>` underneath is the content | `depth/DepthPlate.tsx` |
+| Scenes | Markup of each diorama, all `aria-hidden`; the chapter text and its buttons carry meaning and keyboard paths | `depth/Scenes.tsx`, `TorvyaScene.tsx`, `OrbitScene.tsx` |
+| Assets | Generated masters (outside `public/`) prepared into AVIF + WebP and a typed registry | `scripts/scenes.py`, `depth/assets.ts`, `docs/provenance/portifolio-2-5d.md` |
+
+Tiers (`data-depth` on `<html>`): `static` (reduced motion or motion Off) and the pre-JS page show the composed pose;
+`lite` moves layers with scroll only; `balanced` (touch) adds opt-in device tilt; `high` (fine pointer) adds cursor
+parallax and the depth shader. On phones each scene is a window at the top of its chapter that dims as the text rises
+(`--e`). The vertical parallax is a view-timeline animation of each scene (`ply-depth` in `depth.css`), so the
+compositor runs it; only scenes with `data-near` animate or carry `will-change`. Decorative cycles (flow packets, order
+tickets) run a few rounds when their chapter comes near, and the closing marquee follows the scroll: nothing on the page
+loops forever. Fonts use `display: optional`, so nothing reflows when they arrive. The Torvya plaque faces are drawn by `scene/plaque-faces.ts`, shared with the WebGL plaques.
 
 ## Decisions
 

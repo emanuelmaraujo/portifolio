@@ -36,7 +36,7 @@ const en = {
     primary: "See the work", secondary: "How I work with agents",
     facets: ["AI Engineering", "Cybersecurity", "IT Leadership", "Software Engineering", "Entrepreneurship"],
     hint: "Scroll. The system rearranges itself.",
-    plate: "systems", drag: "Drag the figure", tiltOn: "Use device motion", tiltOff: "Stop device motion",
+    tiltOn: "Use device motion", tiltOff: "Stop device motion",
   },
   trajectory: {
     label: "Trajectory", title: "Built in layers.",
@@ -61,7 +61,7 @@ const en = {
   },
   pillars: {
     label: "Pillars", title: "Three pillars, one practice.",
-    intro: "Security, intelligent systems and leadership are one job seen from three sides. Choose a pillar: the field rebuilds itself into its figure, and the evidence comes with it.",
+    intro: "Security, intelligent systems and leadership are one job seen from three sides. Choose a pillar: the room changes to its own, and the evidence comes with it.",
     swipe: "Swipe to change pillar", practiceLabel: "In practice", evidenceLabel: "Evidence",
     items: [
       { form: "aegis", name: "Security & governance", caption: "Aegis · controls in depth around what matters",
@@ -96,7 +96,6 @@ const en = {
     intro: "This is the loop I run in my own repositories. An orchestrator hands work to coding agents, tests gate the result, an independent review reads the diff and a person approves. Run it to follow one task through.",
     run: "Run a task", running: "Running…", again: "Run again", stop: "Stop", approve: "Approve", changes: "Request changes", badge: "Illustration",
     waiting: "Your turn. The run is waiting for a human decision.", note: "Illustrative run of the real workflow. The steps come from the workflow files in my repositories.",
-    core: "Orchestrator",
     agents: [
       { name: "Brief", role: "Issue with scope and acceptance criteria", log: "Brief accepted: scope, acceptance criteria, forbidden areas." },
       { name: "Context", role: "AGENTS.md contract, context map, Skills", log: "Context loaded: shared AGENTS.md contract and the Skills this task needs." },
@@ -162,7 +161,7 @@ const en = {
       steps: [["Tap or scan", "NFC and QR lead to the same short code."], ["Resolve at the edge", "A worker looks the code up and redirects."], ["Update any time", "The owner changes the destination in the panel."]],
       spec: "100 × 100 mm · NFC + QR · unique code per plaque",
       stack: ["Next.js", "Supabase", "Cloudflare Workers", "Vercel"],
-      hint: "Rendered in WebGL from the product layout. The QR pattern is decorative.",
+      hint: "Drawn in code from the product layout and set in CSS 3D. The QR pattern is decorative.",
       flow: {
         title: "Follow one tap", tap: "Simulate a tap", note: "Illustration of the flow. The code and the destinations are examples.",
         nodes: [["Plaque", "NFC chip and QR carry the same short code"], ["Edge resolver", "A worker looks the code up"], ["Destination", "Where the customer lands"]],
@@ -240,7 +239,7 @@ const pt: typeof en = {
     primary: "Ver os projetos", secondary: "Como trabalho com agentes",
     facets: ["Engenharia de IA", "Cibersegurança", "Liderança de TI", "Engenharia de Software", "Empreendedorismo"],
     hint: "Role a página. O sistema se reorganiza.",
-    plate: "sistemas", drag: "Arraste a figura", tiltOn: "Usar movimento do aparelho", tiltOff: "Parar movimento do aparelho",
+    tiltOn: "Usar movimento do aparelho", tiltOff: "Parar movimento do aparelho",
   },
   trajectory: {
     label: "Trajetória", title: "Construída em camadas.",
@@ -265,7 +264,7 @@ const pt: typeof en = {
   },
   pillars: {
     label: "Pilares", title: "Três pilares, uma prática.",
-    intro: "Segurança, sistemas inteligentes e liderança são o mesmo trabalho visto de três lados. Escolha um pilar: o campo se reconstrói na figura dele e as evidências vêm junto.",
+    intro: "Segurança, sistemas inteligentes e liderança são o mesmo trabalho visto de três lados. Escolha um pilar: a sala muda para a dele e as evidências vêm junto.",
     swipe: "Deslize para trocar de pilar", practiceLabel: "Na prática", evidenceLabel: "Evidências",
     items: [
       { form: "aegis", name: "Segurança e governança", caption: "Égide · controles em profundidade ao redor do que importa",
@@ -300,7 +299,6 @@ const pt: typeof en = {
     intro: "Este é o ciclo que uso nos meus repositórios. Um orquestrador distribui o trabalho a agentes de código, os testes barram o que não passa, uma revisão independente lê o diff e uma pessoa aprova. Execute para acompanhar uma tarefa.",
     run: "Executar uma tarefa", running: "Executando…", again: "Executar de novo", stop: "Parar", approve: "Aprovar", changes: "Pedir ajustes", badge: "Ilustração",
     waiting: "Sua vez. A execução aguarda uma decisão humana.", note: "Execução ilustrativa do fluxo real. As etapas vêm dos arquivos de workflow dos meus repositórios.",
-    core: "Orquestrador",
     agents: [
       { name: "Briefing", role: "Issue com escopo e critérios de aceite", log: "Briefing aceito: escopo, critérios de aceite e áreas proibidas." },
       { name: "Contexto", role: "Contrato AGENTS.md, mapa de contexto, Skills", log: "Contexto carregado: contrato AGENTS.md compartilhado e as Skills necessárias." },
@@ -366,7 +364,7 @@ const pt: typeof en = {
       steps: [["Aproxime ou escaneie", "NFC e QR levam ao mesmo código curto."], ["Resolução na borda", "Um worker consulta o código e redireciona."], ["Atualize quando quiser", "O dono troca o destino no painel."]],
       spec: "100 × 100 mm · NFC + QR · código único por placa",
       stack: en.work.torvya.stack,
-      hint: "Renderizado em WebGL a partir do layout do produto. O QR é decorativo.",
+      hint: "Desenhado em código a partir do layout do produto, em CSS 3D. O QR é decorativo.",
       flow: {
         title: "Acompanhe um toque", tap: "Simular um toque", note: "Ilustração do fluxo. O código e os destinos são exemplos.",
         nodes: [["Placa", "Chip NFC e QR levam ao mesmo código curto"], ["Resolução na borda", "Um worker consulta o código"], ["Destino", "Onde o cliente chega"]],

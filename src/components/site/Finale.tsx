@@ -11,15 +11,15 @@ export default function Finale() {
   useEffect(() => {
     const chapter = ref.current?.closest<HTMLElement>("[data-form]");
     if (!chapter || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const sequence = ["3", "2", "1", "0", "", ""]; // strata from the base up, then the beam, then rest
+    const sequence = ["3", "2", "1", "0"]; // strata from the base up, then the beam, which stays lit
     let step = 0, timer = 0;
     const tick = () => {
-      const group = sequence[step++ % sequence.length];
-      if (group) chapter.dataset.active = group; else delete chapter.dataset.active;
+      chapter.dataset.active = sequence[step++];
+      if (step >= sequence.length) clearInterval(timer);
     };
     const observer = new IntersectionObserver(([entry]) => {
       clearInterval(timer);
-      if (entry.isIntersecting) timer = window.setInterval(tick, 620);
+      if (entry.isIntersecting) { step = 0; timer = window.setInterval(tick, 620); }
       else delete chapter.dataset.active;
     }, { threshold: 0.35 });
     observer.observe(chapter);

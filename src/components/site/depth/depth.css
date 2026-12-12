@@ -1,0 +1,198 @@
+/*
+ * The 2.5D world of /portifolio. World.tsx writes --p, --q, --e on each [data-scene] and --dx, --dy on <html>.
+ * Every layer (.ply) has a depth --z: 0 is the far wall, 1 the nearest plane. Layers move by depth, so the scene reads
+ * as space. Only transform and opacity change while scrolling: nothing here triggers layout or paint of the text.
+ *
+ * Without JavaScript, before World runs, with reduced motion or with motion set to Off (data-depth="static"), the
+ * variables are ignored and every scene holds its composed pose.
+ */
+
+.scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
+.scene .frame { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; contain: layout paint; }
+/* The text column sits on one side; the scene's subject on the other. A scrim keeps the text on solid ground. */
+.scene .frame::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 9, 11, 0.94) 0, rgba(8, 9, 11, 0.72) 34%, rgba(8, 9, 11, 0) 58%),
+              linear-gradient(to top, var(--ink) 0, rgba(8, 9, 11, 0) 22%), linear-gradient(to bottom, var(--ink) 0, rgba(8, 9, 11, 0) 16%); }
+.chapter[data-side^="-"] .scene .frame::after { background: linear-gradient(270deg, rgba(8, 9, 11, 0.94) 0, rgba(8, 9, 11, 0.72) 34%, rgba(8, 9, 11, 0) 58%),
+              linear-gradient(to top, var(--ink) 0, rgba(8, 9, 11, 0) 22%), linear-gradient(to bottom, var(--ink) 0, rgba(8, 9, 11, 0) 16%); }
+
+.ply { position: absolute; display: block; --reach-x: 26px; --reach-y: 90px; }
+/* Only layers around the screen are promoted (World sets data-near); promoting all of them cost ~100 extra layers. */
+html[data-depth]:not([data-depth="static"]) [data-near] .ply { will-change: transform; }
+.ply img { display: block; width: 100%; height: auto; }
+.ply--plate, .ply--frame { inset: -6% -4%; }
+.ply--plate img, .ply--frame img { width: 100%; height: 100%; object-fit: cover; }
+/* The depth plate: the picture is the content; the WebGL canvas fades in over it only once it has drawn. */
+.depth-plate { position: absolute; inset: 0; }
+.depth-plate img, .depth-plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.depth-plate img { object-fit: cover; object-position: var(--ox, 50%) var(--oy, 50%); }
+.depth-plate canvas { opacity: 0; transition: opacity 0.5s ease; }
+.depth-plate[data-gl="on"] canvas { opacity: 1; }
+/* Mirrored rooms for chapters whose text sits on the right. The light then comes from the right too, consistently. */
+.chapter[data-side^="-"] .ply--plate { scale: -1 1; }
+
+html[data-depth="high"] .ply, html[data-depth="balanced"] .ply {
+  transform: translate3d(calc(var(--dx, 0) * var(--z, 0) * var(--reach-x) * -1), calc(var(--p, 0) * var(--z, 0) * var(--reach-y) * -1), 0);
+}
+html[data-depth="lite"] .ply { --reach-y: 40px; transform: translate3d(0, calc(var(--p, 0) * var(--z, 0) * -40px), 0); }
+
+/* Where the browser ties animations to scroll, the vertical parallax is a view-timeline animation of the scene, run by
+   the compositor; --p is then not written. The timeline spans the scene from entering below to leaving above, which is
+   --p going from -1 to 1. The pointer part stays in the keyframes through --dx. */
+@supports (animation-timeline: view()) {
+  [data-scene] { view-timeline: --scene block; }
+  /* Only scenes around the screen (data-near) animate: an animated layer is a composited layer. */
+  html[data-depth="high"] [data-near] .ply, html[data-depth="balanced"] [data-near] .ply, html[data-depth="lite"] [data-near] .ply {
+    animation: ply-depth linear both; animation-timeline: --scene; animation-range: cover 0% cover 100%;
+  }
+  html[data-depth="high"] [data-near] .prumo-plumb, html[data-depth="balanced"] [data-near] .prumo-plumb {
+    animation: ply-depth linear both, plumb-sway linear both; animation-timeline: --scene, --scene; animation-range: cover 0% cover 100%;
+  }
+}
+@keyframes ply-depth {
+  from { transform: translate3d(calc(var(--dx, 0) * var(--z, 0) * var(--reach-x) * -1), calc(var(--z, 0) * var(--reach-y)), 0); }
+  to { transform: translate3d(calc(var(--dx, 0) * var(--z, 0) * var(--reach-x) * -1), calc(var(--z, 0) * var(--reach-y) * -1), 0); }
+}
+@keyframes plumb-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+
+/* Hero ------------------------------------------------------------------- */
+.scene--hero .frame::after { background: linear-gradient(90deg, rgba(8, 9, 11, 0.9) 0, rgba(8, 9, 11, 0.55) 30%, rgba(8, 9, 11, 0) 52%), linear-gradient(to top, var(--ink) 0, rgba(8, 9, 11, 0) 26%); }
+.hero-monolith { right: 7vw; bottom: 9vh; width: min(25vw, 380px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.7)); }
+.hero-shaft { inset: 0; background: radial-gradient(38vw 30vh at calc(28% + var(--dx, 0) * 4%) 8%, rgba(255, 91, 34, 0.16), transparent 70%); mix-blend-mode: screen; }
+/* The plate is painted at once: it is the LCP on phones, and fading it in held that paint back by ~2 s. */
+.scene--hero .ply:not(.ply--plate) { animation: rise 1.6s var(--ease) both; animation-delay: calc(var(--z) * 0.35s); }
+@supports (animation-timeline: view()) {
+  html[data-depth="high"] [data-near] .scene--hero .ply:not(.ply--plate), html[data-depth="balanced"] [data-near] .scene--hero .ply:not(.ply--plate), html[data-depth="lite"] [data-near] .scene--hero .ply:not(.ply--plate) {
+    animation: rise 1.6s var(--ease) both, ply-depth linear both; animation-delay: calc(var(--z) * 0.35s), 0s;
+    animation-timeline: auto, --scene; animation-range: normal, cover 0% cover 100%;
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 calc(var(--z) * 40px); } }
+
+/* Trajectory: the slabs of a career, laid one on another ------------------- */
+.strata { position: absolute; right: 8vw; bottom: 14vh; width: min(30vw, 460px); height: 64vh; --step: clamp(40px, 7vh, 84px); }
+.stratum { position: absolute; left: 0; right: 0; bottom: calc(var(--i) * var(--step));
+  opacity: 0; translate: 0 -46vh; transition: translate 1s var(--spring), opacity 0.6s var(--ease), filter 0.6s var(--ease); filter: brightness(0.7); }
+.stratum .ply { position: relative; --reach-y: 60px; }
+.stratum.is-laid { opacity: 1; translate: 0 0; }
+.stratum.is-on { filter: brightness(1.12) drop-shadow(0 0 22px rgba(255, 91, 34, 0.35)); }
+.stratum-year { position: absolute; right: calc(100% + 18px); bottom: 30%; font: 500 0.66rem/1 var(--mono); letter-spacing: 0.12em; color: var(--muted); white-space: nowrap; transition: color 0.4s; }
+.stratum.is-on .stratum-year { color: var(--accent); }
+.strata-floor { opacity: 0.75; }
+
+/* Pillars: three rooms, one in focus ---------------------------------------- */
+.chapter .scene--pillars .pillar-room { opacity: 0; scale: -1.06 1.06; filter: blur(6px); transition: opacity 0.9s var(--ease), scale 1.2s var(--ease), filter 0.9s var(--ease); }
+.chapter .scene--pillars .pillar-room.is-on { opacity: 1; scale: -1 1; filter: none; }
+
+/* Orchestration: a ring in real perspective --------------------------------- */
+.ring-stage { left: 50%; right: 0; top: 0; bottom: 0; perspective: 1200px; perspective-origin: 50% 30%; --r: min(17.5vw, 270px); --tilt: 64deg; --spin: calc(var(--q, 0) * -50deg); }
+.ring { position: absolute; left: 50%; top: 58%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(var(--tilt)) rotateZ(var(--spin)); }
+.node { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateZ(var(--a)); }
+.wire { position: absolute; left: 0; top: -1px; width: var(--r); height: 2px; background: linear-gradient(90deg, rgba(255, 91, 34, 0.5), rgba(237, 232, 223, 0.18)); transform-origin: 0 50%; transition: background 0.4s, box-shadow 0.4s; }
+.node.is-past .wire { background: linear-gradient(90deg, rgba(255, 91, 34, 0.7), rgba(255, 91, 34, 0.35)); }
+.node.is-on .wire { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.node.is-on .wire::after { content: ""; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #ffd9c7; box-shadow: 0 0 14px var(--accent); animation: packet 0.9s var(--ease) both; }
+@keyframes packet { from { translate: 0 0; } to { translate: calc(var(--r) - 8px) 0; } }
+.node-body { position: absolute; left: var(--r); top: 0; width: 112px; transform-origin: 0 0;
+  transform: rotateZ(calc(-1 * var(--a) - var(--spin))) rotateX(calc(-1 * var(--tilt))) translate(-50%, -100%); }
+.node-body > * { transition: translate 0.6s var(--spring), filter 0.4s; }
+.node-body .ply { position: relative; filter: brightness(0.62) saturate(0.8); }
+.node.is-past .node-body .ply { filter: brightness(0.85); }
+.node.is-on .node-body .ply { filter: brightness(1.15) drop-shadow(0 0 18px rgba(255, 91, 34, 0.45)); translate: 0 -16px; }
+.node-body span { display: block; margin-top: 8px; text-align: center; font: 500 0.6rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.node-body b { color: var(--accent); font-weight: 500; }
+.node.is-on .node-body span { color: var(--bone); }
+.frame[data-state="waiting"] .node:last-child .node-body .ply { filter: brightness(1.2) drop-shadow(0 0 24px rgba(255, 91, 34, 0.6)); }
+.core { position: absolute; left: 50%; top: 58%; width: min(11vw, 170px); translate: -50% -78%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); transition: filter 0.6s; }
+.frame[data-state="running"] .core { filter: drop-shadow(0 0 40px rgba(255, 91, 34, 0.5)); }
+.orchestra-floor { opacity: 0.7; }
+
+/* Projects ------------------------------------------------------------------ */
+.prumo-floor, .kreps-floor { opacity: 0.8; }
+.prumo-plumb { left: 12vw; bottom: 10vh; width: min(22vw, 330px); transform-origin: 50% 0; filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.7)); }
+html[data-depth="high"] .prumo-plumb, html[data-depth="balanced"] .prumo-plumb { rotate: calc(var(--p, 0) * 3deg); }
+.kreps-printer { left: 12vw; bottom: 12vh; width: min(24vw, 360px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.7)); }
+
+/* Torvya: two plaques in CSS 3D on a counter ------------------------------- */
+.scene--torvya .frame::after { z-index: 1; }
+.plaques { left: 52%; right: 2vw; top: 12vh; bottom: 10vh; z-index: 2; perspective: 1100px; pointer-events: auto; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; --s: min(17vw, 250px); }
+.plaques[data-held] { cursor: grabbing; }
+.plaque { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); transform-style: preserve-3d;
+  --x: -58%; --zpos: -140px; --base: 24deg; --lift: 0px;
+  transform: translate3d(var(--x), var(--lift), var(--zpos)) rotateY(calc(var(--base) + var(--yaw, 0deg))) rotateX(-4deg);
+  transition: transform 0.9s var(--spring); }
+.plaques[data-held] .plaque { transition-duration: 0.25s; }
+.plaque--connect { --x: 58%; --base: -24deg; }
+.plaque.is-on { --x: 0%; --zpos: 60px; --base: 0deg; --lift: -12px; z-index: 1; }
+.plaque-body { position: absolute; inset: 0; transform-style: preserve-3d; }
+.plaque-body > * { position: absolute; inset: 0; border-radius: 9%; }
+.plaque-face { width: 100%; height: 100%; transform: translateZ(7px); background: #fff; }
+.plaque-back { transform: rotateY(180deg) translateZ(7px); background: #f2f4f9; }
+/* The acrylic body: slices through the thickness read as a solid edge when the plaque turns. */
+.plaque-edge { transform: translateZ(0); background: rgba(200, 220, 255, 0.35); box-shadow: 0 0 0 1px rgba(210, 225, 255, 0.5) inset; }
+.plaque-edge::before, .plaque-edge::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; box-shadow: inherit; }
+.plaque-edge::before { transform: translateZ(4px); }
+.plaque-edge::after { transform: translateZ(-4px); }
+.plaque-glass { transform: translateZ(8px); background: linear-gradient(calc(115deg + var(--dx, 0) * 30deg), rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.18)); pointer-events: none; }
+.plaque-shadow { position: absolute; left: 6%; right: 6%; bottom: -16%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent); transform: translateZ(-30px) rotateX(80deg); }
+/* A filter on a 3D body flattens it (the back would paint over the face), so only the printed face is dimmed. */
+.plaque-face, .plaque-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.plaque-face { transition: filter 0.6s; }
+.plaque:not(.is-on) .plaque-face { filter: brightness(0.62); }
+.rings { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.rings i { position: absolute; left: calc(var(--s) * -0.7); top: calc(var(--s) * -0.7); width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); border-radius: 50%; border: 1.5px solid var(--accent); opacity: 0; }
+.frame[data-phase="1"] .rings i { animation: ring 1.1s var(--ease) both; }
+.frame[data-phase="1"] .rings i:nth-child(2) { animation-delay: 0.18s; }
+.frame[data-phase="1"] .rings i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes ring { from { opacity: 0.9; scale: 0.4; } to { opacity: 0; scale: 1.25; } }
+.grab-hint { position: absolute; left: 50%; bottom: 0; translate: -50% 0; padding: 9px 14px 9px 34px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(8, 9, 11, 0.6); font: 500 0.62rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); white-space: nowrap; transition: opacity 0.4s; }
+.grab-hint::before { content: ""; position: absolute; left: 13px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; border: 1.5px solid var(--accent); }
+html[data-touched] .grab-hint, html:not([data-depth]) .grab-hint, html[data-depth="static"] .grab-hint { opacity: 0; }
+
+/* The lab and writing: a quiet horizon behind full-width text -------------- */
+.scene--horizon .frame { opacity: 0.4; }
+.scene--horizon .frame::after { background: linear-gradient(to bottom, var(--ink), rgba(8, 9, 11, 0.4) 40%, var(--ink)); }
+
+/* Credentials: an orbit of the issuers' badges ------------------------------ */
+.orbit-stage { left: 50%; right: 0; top: 0; bottom: 0; perspective: 1200px; perspective-origin: 50% 30%; --r: min(14vw, 210px); --tilt: 68deg; --spin: calc(var(--turn) + var(--q, 0) * -40deg); }
+.orbit-stage[data-picked] { --spin: var(--turn); }
+.orbit { position: absolute; left: 50%; top: 56%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(var(--tilt)) rotateZ(var(--spin)); transition: transform 0.9s var(--spring); }
+.badge-node { position: absolute; left: 0; top: 0; width: 76px; height: 76px; transform-origin: 0 0;
+  transform: rotateZ(var(--a)) translateX(var(--r)) rotateZ(calc(-1 * var(--a) - var(--spin))) rotateX(calc(-1 * var(--tilt))) translate(-50%, -100%);
+  transition: transform 0.9s var(--spring); transform-style: preserve-3d; }
+.badge-node img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(0.7) brightness(0.75) drop-shadow(0 16px 20px rgba(0, 0, 0, 0.6)); transition: filter 0.4s, translate 0.6s var(--spring), scale 0.6s var(--spring); }
+.badge-node.is-on img { filter: drop-shadow(0 0 22px rgba(255, 91, 34, 0.5)); translate: 0 -22px; scale: 1.3; }
+.orbit-core { position: absolute; left: 50%; top: 56%; width: min(8vw, 120px); translate: -50% -70%; }
+.orbit-floor { opacity: 0.6; }
+
+/* Contact: the closing room; the mark's steps light it from below ---------- */
+.contact-glow { inset: 0; background: radial-gradient(40vw 40vh at 72% 88%, rgba(255, 91, 34, 0.3), transparent 70%); opacity: 0; transition: opacity 0.6s var(--ease); }
+.contact[data-active="3"] .contact-glow { opacity: 0.35; }
+.contact[data-active="2"] .contact-glow { opacity: 0.6; }
+.contact[data-active="1"] .contact-glow { opacity: 0.8; }
+.contact[data-active="0"] .contact-glow { opacity: 1; }
+
+/* Phones and portrait tablets: the scene is a window at the top of each chapter, and the text rises over it. --- */
+@media (max-width: 899px) and (orientation: portrait), (max-width: 599px) {
+  .scene .frame { height: 56svh; opacity: calc(1 - var(--e, 0) * 0.72); }
+  html:not([data-depth]) .scene .frame, html[data-depth="static"] .scene .frame { opacity: 1; }
+  .scene .frame::after, .chapter[data-side^="-"] .scene .frame::after, .scene--hero .frame::after { background: linear-gradient(to top, var(--ink) 0, rgba(8, 9, 11, 0) 40%), linear-gradient(to bottom, rgba(8, 9, 11, 0.7) 0, rgba(8, 9, 11, 0) 22%); }
+  .ply--plate, .ply--frame { inset: -4% -30%; }
+  .hero-monolith { right: 50%; translate: 50% 0; bottom: 14svh; width: min(40vw, 200px); }
+  .strata { right: 50%; translate: 50% 0; bottom: 12svh; width: min(58vw, 280px); height: 40svh; --step: clamp(22px, 4.2svh, 40px); }
+  .stratum-year { display: none; }
+  .ring-stage, .orbit-stage { left: 0; --r: min(32vw, 150px); }
+  .ring, .core, .orbit, .orbit-core { top: 62%; }
+  .core { width: min(24vw, 110px); }
+  .node-body { width: 64px; }
+  .node-body span { display: none; }
+  .badge-node { width: 52px; height: 52px; }
+  .orbit-core { width: min(18vw, 80px); }
+  .prumo-plumb, .kreps-printer { left: 50%; translate: -50% 0; bottom: 6svh; width: min(40vw, 200px); }
+  .plaques { left: 0; right: 0; top: 10svh; bottom: 8svh; --s: min(38vw, 190px); }
+  .scene--horizon { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ply, .stratum, .plaque, .orbit, .badge-node, .pillar-room { transition: none !important; animation: none !important; }
+}

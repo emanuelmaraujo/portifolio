@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { links, type Copy } from "./content";
+import { OrchestraScene } from "./depth/Scenes";
 
 type Line = { agent: number; text: string; tone?: "warn" | "ok" };
 
 /**
- * An illustrative agent run. Each step lights its node in the 3D ring and writes one line to the log. The sequence
+ * An illustrative agent run. Each step lifts its object in the ring and writes one line to the log. The sequence
  * mirrors the reviewed workflow: checks fail once, the agent fixes, an independent review reads the diff, and then the
  * run stops and waits. Nothing is approved until the visitor decides, which is the point of the whole section.
  * No agent is executed here: the lines are scripted.
@@ -52,15 +53,8 @@ export default function Orchestration({ t, caption }: { t: Copy["orchestration"]
 
   return (
     <>
-      <section id="orchestration" className="chapter orchestration" data-form="orchestra" data-caption={caption} data-side="1" data-active={active < 0 ? 0 : active + 1} data-dim="0.5" data-lift="0.9" aria-labelledby="orchestration-title">
-        <div className="anchors" aria-hidden="true">
-          <span className={"tag tag--core" + (state === "running" ? " is-active" : "")} data-anchor="core">{t.core}</span>
-          {a.map((agent, i) => (
-            <span className={"tag tag--agent" + (i === active ? " is-active" : "")} data-anchor={"agent" + i} key={agent.name}>
-              <b>{String(i + 1).padStart(2, "0")} {agent.name}</b><i>{agent.role}</i>
-            </span>
-          ))}
-        </div>
+      <section id="orchestration" className="chapter orchestration" data-form="orchestra" data-caption={caption} data-side="1" data-active={active < 0 ? 0 : active + 1} data-scene="orchestra" aria-labelledby="orchestration-title">
+        <OrchestraScene active={active} state={state} names={a.map(agent => agent.name)} />
         <div className="sticky">
           <div className="col">
             <p className="label" data-reveal><span>03</span>{t.label}</p>
@@ -99,7 +93,7 @@ export default function Orchestration({ t, caption }: { t: Copy["orchestration"]
           </div>
         </div>
       </section>
-      <section className="chapter orchestration-detail" data-form="orchestra" data-caption={caption} data-side="1" data-dim="0.25" aria-label={t.label}>
+      <section className="chapter orchestration-detail" data-form="orchestra" data-caption={caption} data-side="1" aria-label={t.label}>
         <div className="wide panel" data-spot>
           <ol className="steps-list">
             {a.map((agent, i) => <li key={agent.name}><span>{String(i + 1).padStart(2, "0")}</span><b>{agent.name}</b>{agent.role}</li>)}

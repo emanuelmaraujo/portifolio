@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import type { Copy } from "./content";
+import { PillarScene } from "./depth/Scenes";
 
 const external = (href: string) => href.startsWith("http");
 
 /**
- * The three pillars. Each one has its own figure: choosing a pillar changes `data-form`, and the field rebuilds itself
- * into that figure while the chapter stays on screen. On wide screens the pillars are tabs; on phones the panels are
+ * The three pillars. Each one has its own room in the diorama: choosing a pillar moves the camera into that room while
+ * the chapter stays on screen. On wide screens the pillars are tabs; on phones the panels are
  * cards on a horizontal snap track, and the card in view chooses the pillar.
  */
 export default function Pillars({ t }: { t: Copy["pillars"] }) {
@@ -36,8 +37,8 @@ export default function Pillars({ t }: { t: Copy["pillars"] }) {
   };
 
   return (
-    <section id="pillars" className="chapter pillars" data-form={item.form} data-caption={item.caption} data-side="-1.15" data-dim="0.3" aria-labelledby="pillars-title">
-      <div className="grab grab--left" data-grab aria-hidden="true" />
+    <section id="pillars" className="chapter pillars" data-form={item.form} data-caption={item.caption} data-side="-1.15" data-scene="pillars" aria-labelledby="pillars-title">
+      <PillarScene selected={selected} />
       <div className="col">
         <p className="label" data-reveal><span>02</span>{t.label}</p>
         <h2 id="pillars-title" data-reveal>{t.title}</h2>

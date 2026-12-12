@@ -4,11 +4,14 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { copy, siteUrl, type Locale } from "./content";
 import "./site.css";
 import "./experience.css";
+import "./depth/depth.css";
 import "./reading.css";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["italic"], variable: "--font-serif", display: "swap" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "optional" });
+// "optional" never swaps a font in after the first paint. With "swap", the nav (mono) and the headline (sans) reflowed
+// when the files arrived, the page's only layout shift (0.075). The fonts are preloaded, so they are normally in time.
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "optional" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["italic"], variable: "--font-serif", display: "optional" });
 
 /** `viewport-fit=cover` lets the layout use the safe-area insets on phones with a notch or a home indicator. */
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#08090b", colorScheme: "dark" };

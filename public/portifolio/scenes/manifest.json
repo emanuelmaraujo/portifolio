@@ -1,0 +1,838 @@
+{
+ "hero-floor": {
+  "kind": "plate",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "hero-floor-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 9.6
+   },
+   {
+    "file": "hero-floor-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 11.3
+   },
+   {
+    "file": "hero-floor-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 21.3
+   },
+   {
+    "file": "hero-floor-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 23.5
+   }
+  ]
+ },
+ "hero-depth": {
+  "kind": "depth",
+  "width": 672,
+  "height": 378,
+  "widths": [
+   672
+  ],
+  "files": [
+   {
+    "file": "hero-depth-672.avif",
+    "w": 672,
+    "h": 378,
+    "kb": 2.1
+   },
+   {
+    "file": "hero-depth-672.webp",
+    "w": 672,
+    "h": 378,
+    "kb": 3.2
+   }
+  ]
+ },
+ "hero-slabs": {
+  "kind": "frame",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "hero-slabs-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 7.8
+   },
+   {
+    "file": "hero-slabs-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 13.1
+   },
+   {
+    "file": "hero-slabs-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 12.8
+   },
+   {
+    "file": "hero-slabs-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 20.4
+   }
+  ]
+ },
+ "hero-monolith": {
+  "kind": "object",
+  "width": 774,
+  "height": 903,
+  "widths": [
+   480,
+   774
+  ],
+  "files": [
+   {
+    "file": "hero-monolith-480.avif",
+    "w": 480,
+    "h": 560,
+    "kb": 18.6
+   },
+   {
+    "file": "hero-monolith-480.webp",
+    "w": 480,
+    "h": 560,
+    "kb": 29.8
+   },
+   {
+    "file": "hero-monolith-774.avif",
+    "w": 774,
+    "h": 903,
+    "kb": 45.0
+   },
+   {
+    "file": "hero-monolith-774.webp",
+    "w": 774,
+    "h": 903,
+    "kb": 69.2
+   }
+  ]
+ },
+ "pillar-aegis": {
+  "kind": "plate",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "pillar-aegis-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 16.5
+   },
+   {
+    "file": "pillar-aegis-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 22.0
+   },
+   {
+    "file": "pillar-aegis-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 31.4
+   },
+   {
+    "file": "pillar-aegis-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 40.9
+   }
+  ]
+ },
+ "pillar-lattice": {
+  "kind": "plate",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "pillar-lattice-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 19.4
+   },
+   {
+    "file": "pillar-lattice-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 27.6
+   },
+   {
+    "file": "pillar-lattice-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 35.3
+   },
+   {
+    "file": "pillar-lattice-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 49.7
+   }
+  ]
+ },
+ "pillar-keystone": {
+  "kind": "plate",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "pillar-keystone-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 15.1
+   },
+   {
+    "file": "pillar-keystone-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 19.2
+   },
+   {
+    "file": "pillar-keystone-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 28.9
+   },
+   {
+    "file": "pillar-keystone-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 35.6
+   }
+  ]
+ },
+ "orch-core": {
+  "kind": "object",
+  "width": 803,
+  "height": 801,
+  "widths": [
+   360,
+   640
+  ],
+  "files": [
+   {
+    "file": "orch-core-360.avif",
+    "w": 360,
+    "h": 359,
+    "kb": 12.2
+   },
+   {
+    "file": "orch-core-360.webp",
+    "w": 360,
+    "h": 359,
+    "kb": 20.0
+   },
+   {
+    "file": "orch-core-640.avif",
+    "w": 640,
+    "h": 638,
+    "kb": 27.4
+   },
+   {
+    "file": "orch-core-640.webp",
+    "w": 640,
+    "h": 638,
+    "kb": 45.8
+   }
+  ]
+ },
+ "prumo-plumb": {
+  "kind": "object",
+  "width": 653,
+  "height": 1105,
+  "widths": [
+   480,
+   653
+  ],
+  "files": [
+   {
+    "file": "prumo-plumb-480.avif",
+    "w": 480,
+    "h": 812,
+    "kb": 16.9
+   },
+   {
+    "file": "prumo-plumb-480.webp",
+    "w": 480,
+    "h": 812,
+    "kb": 29.5
+   },
+   {
+    "file": "prumo-plumb-653.avif",
+    "w": 653,
+    "h": 1105,
+    "kb": 25.0
+   },
+   {
+    "file": "prumo-plumb-653.webp",
+    "w": 653,
+    "h": 1105,
+    "kb": 41.3
+   }
+  ]
+ },
+ "torvya-counter": {
+  "kind": "plate",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "torvya-counter-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 11.6
+   },
+   {
+    "file": "torvya-counter-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 16.4
+   },
+   {
+    "file": "torvya-counter-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 21.7
+   },
+   {
+    "file": "torvya-counter-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 28.3
+   }
+  ]
+ },
+ "kreps-printer": {
+  "kind": "object",
+  "width": 823,
+  "height": 903,
+  "widths": [
+   480,
+   820
+  ],
+  "files": [
+   {
+    "file": "kreps-printer-480.avif",
+    "w": 480,
+    "h": 527,
+    "kb": 13.2
+   },
+   {
+    "file": "kreps-printer-480.webp",
+    "w": 480,
+    "h": 527,
+    "kb": 22.2
+   },
+   {
+    "file": "kreps-printer-820.avif",
+    "w": 820,
+    "h": 900,
+    "kb": 31.6
+   },
+   {
+    "file": "kreps-printer-820.webp",
+    "w": 820,
+    "h": 900,
+    "kb": 48.5
+   }
+  ]
+ },
+ "horizon": {
+  "kind": "plate",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "horizon-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 14.9
+   },
+   {
+    "file": "horizon-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 21.3
+   },
+   {
+    "file": "horizon-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 28.4
+   },
+   {
+    "file": "horizon-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 39.1
+   }
+  ]
+ },
+ "contact": {
+  "kind": "plate",
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   960,
+   1344
+  ],
+  "files": [
+   {
+    "file": "contact-960.avif",
+    "w": 960,
+    "h": 540,
+    "kb": 10.9
+   },
+   {
+    "file": "contact-960.webp",
+    "w": 960,
+    "h": 540,
+    "kb": 12.7
+   },
+   {
+    "file": "contact-1344.avif",
+    "w": 1344,
+    "h": 756,
+    "kb": 22.7
+   },
+   {
+    "file": "contact-1344.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 25.1
+   }
+  ]
+ },
+ "contact-depth": {
+  "kind": "depth",
+  "width": 672,
+  "height": 378,
+  "widths": [
+   672
+  ],
+  "files": [
+   {
+    "file": "contact-depth-672.avif",
+    "w": 672,
+    "h": 378,
+    "kb": 1.9
+   },
+   {
+    "file": "contact-depth-672.webp",
+    "w": 672,
+    "h": 378,
+    "kb": 2.7
+   }
+  ]
+ },
+ "strata-1": {
+  "kind": "object",
+  "width": 1153,
+  "height": 710,
+  "widths": [
+   480,
+   900
+  ],
+  "files": [
+   {
+    "file": "strata-1-480.avif",
+    "w": 480,
+    "h": 296,
+    "kb": 11.2
+   },
+   {
+    "file": "strata-1-480.webp",
+    "w": 480,
+    "h": 296,
+    "kb": 19.1
+   },
+   {
+    "file": "strata-1-900.avif",
+    "w": 900,
+    "h": 554,
+    "kb": 29.3
+   },
+   {
+    "file": "strata-1-900.webp",
+    "w": 900,
+    "h": 554,
+    "kb": 48.4
+   }
+  ]
+ },
+ "strata-2": {
+  "kind": "object",
+  "width": 1036,
+  "height": 525,
+  "widths": [
+   480,
+   900
+  ],
+  "files": [
+   {
+    "file": "strata-2-480.avif",
+    "w": 480,
+    "h": 243,
+    "kb": 10.1
+   },
+   {
+    "file": "strata-2-480.webp",
+    "w": 480,
+    "h": 243,
+    "kb": 16.1
+   },
+   {
+    "file": "strata-2-900.avif",
+    "w": 900,
+    "h": 456,
+    "kb": 25.6
+   },
+   {
+    "file": "strata-2-900.webp",
+    "w": 900,
+    "h": 456,
+    "kb": 43.7
+   }
+  ]
+ },
+ "strata-3": {
+  "kind": "object",
+  "width": 1155,
+  "height": 555,
+  "widths": [
+   480,
+   900
+  ],
+  "files": [
+   {
+    "file": "strata-3-480.avif",
+    "w": 480,
+    "h": 231,
+    "kb": 9.7
+   },
+   {
+    "file": "strata-3-480.webp",
+    "w": 480,
+    "h": 231,
+    "kb": 14.7
+   },
+   {
+    "file": "strata-3-900.avif",
+    "w": 900,
+    "h": 432,
+    "kb": 23.7
+   },
+   {
+    "file": "strata-3-900.webp",
+    "w": 900,
+    "h": 432,
+    "kb": 39.3
+   }
+  ]
+ },
+ "strata-4": {
+  "kind": "object",
+  "width": 1044,
+  "height": 517,
+  "widths": [
+   480,
+   900
+  ],
+  "files": [
+   {
+    "file": "strata-4-480.avif",
+    "w": 480,
+    "h": 238,
+    "kb": 9.7
+   },
+   {
+    "file": "strata-4-480.webp",
+    "w": 480,
+    "h": 238,
+    "kb": 14.8
+   },
+   {
+    "file": "strata-4-900.avif",
+    "w": 900,
+    "h": 446,
+    "kb": 25.4
+   },
+   {
+    "file": "strata-4-900.webp",
+    "w": 900,
+    "h": 446,
+    "kb": 40.1
+   }
+  ]
+ },
+ "strata-5": {
+  "kind": "object",
+  "width": 958,
+  "height": 545,
+  "widths": [
+   480,
+   900
+  ],
+  "files": [
+   {
+    "file": "strata-5-480.avif",
+    "w": 480,
+    "h": 273,
+    "kb": 12.2
+   },
+   {
+    "file": "strata-5-480.webp",
+    "w": 480,
+    "h": 273,
+    "kb": 19.5
+   },
+   {
+    "file": "strata-5-900.avif",
+    "w": 900,
+    "h": 512,
+    "kb": 28.1
+   },
+   {
+    "file": "strata-5-900.webp",
+    "w": 900,
+    "h": 512,
+    "kb": 48.1
+   }
+  ]
+ },
+ "orch-brief": {
+  "kind": "object",
+  "width": 321,
+  "height": 294,
+  "widths": [
+   200,
+   321
+  ],
+  "files": [
+   {
+    "file": "orch-brief-200.avif",
+    "w": 200,
+    "h": 183,
+    "kb": 4.1
+   },
+   {
+    "file": "orch-brief-200.webp",
+    "w": 200,
+    "h": 183,
+    "kb": 6.1
+   },
+   {
+    "file": "orch-brief-321.avif",
+    "w": 321,
+    "h": 294,
+    "kb": 6.9
+   },
+   {
+    "file": "orch-brief-321.webp",
+    "w": 321,
+    "h": 294,
+    "kb": 10.9
+   }
+  ]
+ },
+ "orch-context": {
+  "kind": "object",
+  "width": 346,
+  "height": 257,
+  "widths": [
+   200,
+   346
+  ],
+  "files": [
+   {
+    "file": "orch-context-200.avif",
+    "w": 200,
+    "h": 149,
+    "kb": 3.5
+   },
+   {
+    "file": "orch-context-200.webp",
+    "w": 200,
+    "h": 149,
+    "kb": 6.0
+   },
+   {
+    "file": "orch-context-346.avif",
+    "w": 346,
+    "h": 257,
+    "kb": 6.8
+   },
+   {
+    "file": "orch-context-346.webp",
+    "w": 346,
+    "h": 257,
+    "kb": 12.4
+   }
+  ]
+ },
+ "orch-implement": {
+  "kind": "object",
+  "width": 285,
+  "height": 314,
+  "widths": [
+   200,
+   285
+  ],
+  "files": [
+   {
+    "file": "orch-implement-200.avif",
+    "w": 200,
+    "h": 220,
+    "kb": 7.3
+   },
+   {
+    "file": "orch-implement-200.webp",
+    "w": 200,
+    "h": 220,
+    "kb": 12.8
+   },
+   {
+    "file": "orch-implement-285.avif",
+    "w": 285,
+    "h": 314,
+    "kb": 10.1
+   },
+   {
+    "file": "orch-implement-285.webp",
+    "w": 285,
+    "h": 314,
+    "kb": 19.1
+   }
+  ]
+ },
+ "orch-verify": {
+  "kind": "object",
+  "width": 270,
+  "height": 272,
+  "widths": [
+   200,
+   270
+  ],
+  "files": [
+   {
+    "file": "orch-verify-200.avif",
+    "w": 200,
+    "h": 201,
+    "kb": 4.6
+   },
+   {
+    "file": "orch-verify-200.webp",
+    "w": 200,
+    "h": 201,
+    "kb": 7.9
+   },
+   {
+    "file": "orch-verify-270.avif",
+    "w": 270,
+    "h": 272,
+    "kb": 6.4
+   },
+   {
+    "file": "orch-verify-270.webp",
+    "w": 270,
+    "h": 272,
+    "kb": 11.1
+   }
+  ]
+ },
+ "orch-review": {
+  "kind": "object",
+  "width": 244,
+  "height": 324,
+  "widths": [
+   200,
+   244
+  ],
+  "files": [
+   {
+    "file": "orch-review-200.avif",
+    "w": 200,
+    "h": 266,
+    "kb": 6.2
+   },
+   {
+    "file": "orch-review-200.webp",
+    "w": 200,
+    "h": 266,
+    "kb": 11.3
+   },
+   {
+    "file": "orch-review-244.avif",
+    "w": 244,
+    "h": 324,
+    "kb": 7.2
+   },
+   {
+    "file": "orch-review-244.webp",
+    "w": 244,
+    "h": 324,
+    "kb": 13.9
+   }
+  ]
+ },
+ "orch-approve": {
+  "kind": "object",
+  "width": 190,
+  "height": 308,
+  "widths": [
+   190
+  ],
+  "files": [
+   {
+    "file": "orch-approve-190.avif",
+    "w": 190,
+    "h": 308,
+    "kb": 4.8
+   },
+   {
+    "file": "orch-approve-190.webp",
+    "w": 190,
+    "h": 308,
+    "kb": 7.6
+   }
+  ]
+ }
+}

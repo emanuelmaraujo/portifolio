@@ -3,16 +3,15 @@
 import { useRef } from "react";
 import type { Copy } from "./content";
 import { useCentredChild } from "./hooks";
+import { StrataScene } from "./depth/Scenes";
 
-/** Career as strata. The step nearest the middle of the screen lights its layer in the 3D stack. */
+/** Career as strata. The step nearest the middle of the screen lays its slab on the ones before it. */
 export default function Trajectory({ t, caption }: { t: Copy["trajectory"]; caption: string }) {
   const root = useRef<HTMLElement>(null);
   const active = useCentredChild(root, ".layer");
   return (
-    <section ref={root} id="trajectory" className="chapter trajectory" data-form="strata" data-caption={caption} data-side="1" data-active={active} data-dim="0.42" aria-labelledby="trajectory-title">
-      <div className="anchors" aria-hidden="true">
-        {t.layers.map((layer, i) => <span className={"tag" + (i === active ? " is-active" : "")} data-anchor={"layer" + i} key={layer.name}>{layer.when}</span>)}
-      </div>
+    <section ref={root} id="trajectory" className="chapter trajectory" data-form="strata" data-caption={caption} data-side="1" data-active={active} data-scene="strata" aria-labelledby="trajectory-title">
+      <StrataScene active={active} years={t.layers.map(layer => layer.when)} />
       <div className="col">
         <p className="label" data-reveal><span>01</span>{t.label}</p>
         <h2 id="trajectory-title" data-reveal>{t.title}</h2>
