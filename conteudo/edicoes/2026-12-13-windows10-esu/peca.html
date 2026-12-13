@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#e9edf2;--tinta:#111827;--apoio:#4b5563;--acento:#0f766e;--alerta:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.col{position:absolute;left:88px;right:88px;top:92px;bottom:56px;display:flex;flex-direction:column}
+.tag{font-size:32px;font-weight:800;letter-spacing:.05em;color:var(--apoio)}
+h1{margin-top:22px;font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:.98}
+h1 span{color:var(--acento)}
+.janela{margin-top:32px;background:#fff;border-radius:24px;box-shadow:0 16px 50px rgba(17,24,39,.12);overflow:hidden}
+.jt{height:56px;background:#f3f4f6;display:flex;align-items:center;padding:0 28px;font-size:34px;font-weight:600;color:var(--apoio)}
+.jc{padding:28px 40px 32px}
+.trilha{font-size:32px;font-weight:600;color:var(--apoio)}
+.titulo{margin-top:8px;font-size:58px;font-weight:900;letter-spacing:-.02em}
+.link{margin-top:26px;display:inline-block;font-size:46px;font-weight:800;color:var(--acento);padding:6px 12px;margin-left:-12px;border-radius:12px;background:linear-gradient(#ccfbf1,#ccfbf1) no-repeat 0 0/var(--hl,0%) 100%}
+.tese{margin-top:30px;font-size:46px;font-weight:900;letter-spacing:-.02em;line-height:1.12}
+.tese b{color:var(--alerta)}
+.info{margin-top:auto;padding-top:22px;font-size:36px;font-weight:600;line-height:1.4;color:var(--tinta)}
+.info b{font-weight:900}
+.rod{margin-top:18px;font-size:30px;font-weight:600;color:#5b6472}
+</style></head><body>
+<section class="slide" id="s1" data-dur="10">
+<div class="col">
+  <div class="tag">WINDOWS 10</div>
+  <h1>Seu Windows 10 ainda recebe correção? <span>Depende de um clique.</span></h1>
+  <div class="janela" id="jan">
+    <div class="jt">Configurações</div>
+    <div class="jc">
+      <div class="trilha">Atualização e Segurança</div>
+      <div class="titulo">Windows Update</div>
+      <div class="link" id="lk">Inscrever-se agora</div>
+    </div>
+  </div>
+  <div class="tese" id="tese">Sem essa inscrição, <b>nenhuma correção desde outubro de 2025.</b></div>
+  <div class="info" id="info"><b>Correções até 12/10/2027.</b> Pede versão 22H2 atualizada e conta Microsoft de administrador.<br><b>PC ingressado em domínio (AD ou Entra) ou MDM</b> fica de fora.</div>
+  <div class="rod">tela ilustrativa · fonte: Microsoft</div>
+</div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=40){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+  fade('jan',0.5,t);
+  $('lk').style.setProperty('--hl',(e((t-1.6)/0.8)*100)+'%');
+  fade('tese',3.0,t); fade('info',4.6,t);
+}
+window.setT=setT;setT('s1',99);
+</script>
+</body></html>

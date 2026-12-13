@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Inter"],"facts":["apuracao.md"],"must_say":["Inscrever-se agora","12/10/2027"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"12/10/2027","status":"verified","source":"microsoft.com/pt-br/windows/extended-security-updates"},{"text":"outubro de 2025","status":"verified","source":"microsoft.com/pt-br/windows/end-of-support"},{"text":"22H2","status":"verified","source":"página ESU da Microsoft"}],
+ "concept":{"thesis":"Windows 10 sem inscrição no ESU está sem correção desde outubro de 2025; a inscrição gratuita vai até 12/10/2027 e fica num link do Windows Update.","rejected":["contagem regressiva do fim do suporte","comparação Windows 10 x 11"],"specific_because":"mostra a tela e o link exatos onde a pessoa confere hoje"}}
