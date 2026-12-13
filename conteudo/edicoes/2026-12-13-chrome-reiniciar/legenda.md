@@ -1,6 +1,6 @@
 <!-- canal: linkedin -->
 Há quantos dias seu Chrome não fecha?
-Só em dezembro, o Google soltou duas atualizações com 502 correções de segurança no total (229 no dia 1º e 273 no dia 8). O Chrome baixa tudo sozinho, mas só aplica quando você reinicia o navegador.
-É rápido, no computador: menu de três pontos > Ajuda > Sobre o Google Chrome > Reiniciar. Se o botão não aparecer, você já está na versão nova. E as abas voltam sozinhas (só as anônimas não).
+Em uma semana, o Google soltou 502 correções de segurança. Elas só valem depois que você reinicia.
+No computador: menu > Ajuda > Sobre o Google Chrome > Reiniciar. As abas voltam sozinhas.
 Qual o seu recorde de abas abertas?
-Fonte: https://support.google.com/chrome/answer/95414?hl=pt-BR
+Fonte: https://chromereleases.googleblog.com
