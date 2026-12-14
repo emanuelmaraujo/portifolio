@@ -1,0 +1,4 @@
+{"level":"quick","kind":"carousel","size":[1080,1350],"files":["entrega/01.png","entrega/02.png","entrega/03.png"],"source":"carrossel.html","selector":".slide",
+ "fonts":["DM Sans"],"facts":["apuracao.md"],"must_say":["Dispositivos conectados","Desconectar"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"4","status":"verified","source":"faq.whatsapp.com/1317564962315842"},{"text":"30 dias","status":"verified","source":"faq.whatsapp.com/378279804439436"}],
+ "concept":{"thesis":"Até 4 aparelhos podem ficar com seu WhatsApp aberto e só saem sozinhos após 30 dias sem uso; a lista e o botão Desconectar estão em Dispositivos conectados.","rejected":["golpe de clonagem com isca e estrago","lista de dicas genéricas de WhatsApp"],"specific_because":"mostra a tela real onde a pessoa confere e o número que ela não sabia"}}

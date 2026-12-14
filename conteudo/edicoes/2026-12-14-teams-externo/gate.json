@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Manrope"],"facts":["apuracao.md"],"must_say":["Externo","e-mail"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"Por padrão, outra empresa pode te chamar","status":"verified","source":"learn.microsoft.com external-guest-access"},{"text":"Basta saber seu e-mail","status":"verified","source":"learn.microsoft.com external-guest-access"}],
+ "concept":{"thesis":"No Teams, por padrão, alguém de outra empresa pode te chamar sabendo só seu e-mail; o rótulo Externo denuncia o falso suporte.","rejected":["fluxo de ataque passo a passo","alerta genérico de phishing"],"specific_because":"mostra a tela e o rótulo que a pessoa vê de fato e a configuração que o admin muda"}}
