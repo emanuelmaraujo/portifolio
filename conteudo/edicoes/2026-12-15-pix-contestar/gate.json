@@ -1,0 +1,4 @@
+{"level":"quick","kind":"carousel","size":[1080,1350],"files":["entrega/01.png","entrega/02.png","entrega/03.png"],"source":"carrossel.html","selector":".slide",
+ "fonts":["Space Grotesk"],"facts":["apuracao.md"],"must_say":["Contestar","80"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"80","status":"verified","source":"BCB Guia MED v4.4, seção 6"},{"text":"Contestar Pix","status":"verified","source":"BCB Requisitos Mínimos (telas de exemplo)"}],
+ "concept":{"thesis":"Todo app de banco tem, na área Pix, uma opção para contestar Pix de golpe em até 80 dias, sem atendimento humano; quanto antes, maior a chance.","rejected":["golpe do Pix com isca e estrago","lista genérica de dicas contra golpe"],"specific_because":"mostra o botão real e o prazo que a pessoa não sabe"}}

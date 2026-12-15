@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#0f1c19;--tinta:#eef6f2;--apoio:#9fb5ad;--acento:#43e0a0;--card:#18302a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:"Space Grotesk",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.abs{position:absolute}
+.tag{left:88px;top:92px;font-size:32px;font-weight:700;letter-spacing:.08em;color:var(--apoio)}
+h1{font-size:104px;font-weight:700;letter-spacing:-.045em;line-height:1}
+h1 em{font-style:normal;color:var(--acento)}
+.pg{right:88px;bottom:60px;font-size:32px;font-weight:700;color:var(--apoio)}
+.rod{left:88px;bottom:60px;font-size:30px;font-weight:500;color:var(--apoio)}
+.grade{left:88px;right:88px;top:700px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ic{height:230px;border-radius:32px;background:var(--card);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;font-size:38px;font-weight:600;color:var(--apoio)}
+.ic i{width:64px;height:64px;border-radius:18px;border:5px solid currentColor;margin-bottom:auto}
+.ic.on{background:var(--acento);color:#0f1c19;outline:6px solid rgba(67,224,160,var(--o,0));outline-offset:10px}
+.num{font-size:380px;font-weight:700;letter-spacing:-.06em;line-height:.8;color:var(--acento)}
+.passo{display:flex;align-items:center;gap:28px;font-size:54px;font-weight:700;height:120px;border-bottom:3px solid #24403a}
+.passo .n{width:66px;height:66px;border-radius:50%;background:var(--card);color:var(--acento);display:flex;align-items:center;justify-content:center;font-size:32px;flex:none}
+em.bl{display:block;font-style:normal;color:var(--acento)}
+</style></head><body>
+
+<section class="slide" id="s1" data-dur="5">
+  <div class="abs tag">PIX</div>
+  <h1 class="abs" style="left:88px;right:88px;top:180px">Caiu num golpe no Pix? <em>Procure este botão no app do banco.</em></h1>
+  <div class="abs grade">
+    <div class="ic">Pagar</div>
+    <div class="ic">Transferir</div>
+    <div class="ic">Extrato</div>
+    <div class="ic">Limites</div>
+    <div class="ic">Chaves</div>
+    <div class="ic on" id="bt">Contestar Pix</div>
+  </div>
+  <div class="abs rod">tela ilustrativa</div><div class="abs pg">1/3</div>
+</section>
+
+<section class="slide" id="s2" data-dur="5">
+  <div class="abs tag">O PRAZO</div>
+  <div class="abs num" id="n" style="left:70px;top:210px;white-space:nowrap">80<span style="font-size:150px;letter-spacing:-.03em"> dias</span></div>
+  <div class="abs" id="n2" style="left:88px;right:88px;top:560px;font-size:68px;font-weight:700;letter-spacing:-.03em;line-height:1.1">para contestar, a partir do dia do Pix.</div>
+  <div class="abs" id="n3" style="left:88px;right:88px;top:820px;font-size:50px;font-weight:600;color:var(--apoio);line-height:1.25">Mas não espere: a devolução depende de <b style="color:var(--tinta)">ainda haver dinheiro na conta de quem recebeu.</b></div>
+  <div class="abs rod">fonte: Banco Central, guia do MED</div><div class="abs pg">2/3</div>
+</section>
+
+<section class="slide" id="s3" data-dur="7">
+  <div class="abs tag">NO APP DO BANCO</div>
+  <div class="abs" style="left:88px;right:88px;top:190px">
+    <div class="passo" id="p1"><span class="n">1</span>Área Pix</div>
+    <div class="passo" id="p2" style="color:var(--acento)"><span class="n">2</span>Contestar Pix</div>
+    <div class="passo" id="p3"><span class="n">3</span>Escolha o Pix no extrato</div>
+    <div class="passo" id="p4"><span class="n">4</span>Diga o que aconteceu</div>
+  </div>
+  <div class="abs" id="v" style="left:88px;right:88px;top:820px;font-size:80px;font-weight:700;letter-spacing:-.04em;line-height:1">Sem ligar, sem fila.</div>
+  <div class="abs" id="v2" style="left:88px;right:88px;top:900px;font-size:80px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--acento)">Guarde o protocolo.</div>
+  <div class="abs" id="m" style="left:88px;right:88px;top:1060px;font-size:36px;font-weight:500;color:var(--apoio)">O nome do botão muda de banco para banco.</div>
+  <div class="abs rod">fonte: Banco Central, guia do MED</div><div class="abs pg">3/3</div>
+</section>
+
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=40){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+ if(id==='s1'){const p=t<1.2?0:(t<3.6?0.5+0.5*Math.sin((t-1.2)*6):1);$('bt').style.setProperty('--o',p);}
+ if(id==='s2'){const k=e((t-0.2)/0.6);$('n').style.opacity=k;$('n').style.scale=0.9+0.1*k;fade('n2',1.0,t);fade('n3',2.2,t);}
+ if(id==='s3'){['p1','p2','p3','p4'].forEach((p,i)=>fade(p,0.3+i*0.45,t,0));fade('v',2.6,t);fade('v2',2.9,t);fade('m',3.4,t);}
+}
+window.setT=setT;['s1','s2','s3'].forEach(s=>setT(s,99));
+</script>
+</body></html>
