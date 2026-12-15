@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#eef1f7;--tinta:#141a2b;--apoio:#4f5872;--acento:#2f55d4;--alerta:#c2331f;--card:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Outfit,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.col{position:absolute;left:88px;right:88px;top:92px;bottom:60px;display:flex;flex-direction:column}
+.tag{font-size:32px;font-weight:800;letter-spacing:.06em;color:var(--apoio)}
+h1{margin-top:26px;font-size:80px;font-weight:800;letter-spacing:-.025em;line-height:1.04}
+h1 span{color:var(--acento)}
+.card{background:var(--card);border-radius:28px;padding:36px 40px;box-shadow:0 18px 50px rgba(20,30,60,.10)}
+.arq{display:flex;align-items:center;gap:26px}
+.ico{width:70px;height:86px;border-radius:10px;background:#2b5bd8;flex:none;position:relative}
+.ico:after{content:"";position:absolute;left:16px;right:16px;top:24px;height:36px;border-top:6px solid #fff;border-bottom:6px solid #fff}
+.nm{font-size:42px;font-weight:700}
+.chip{display:inline-block;margin-top:10px;font-size:32px;font-weight:800;color:#fff;background:var(--alerta);border-radius:10px;padding:4px 16px;outline:5px solid rgba(194,51,31,var(--o,0));outline-offset:7px}
+.txt{font-size:52px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.txt b{color:var(--acento)}
+.sub{font-size:38px;font-weight:600;line-height:1.35;color:var(--apoio)}
+.rod{margin-top:auto;display:flex;justify-content:space-between;font-size:30px;font-weight:600;color:#5c657e}
+.aviso{margin-top:26px;border-radius:20px;padding:26px 30px;font-size:36px;font-weight:700;line-height:1.3}
+.neg{background:#ffe1dc;color:#8a1d0e}
+.dest{font-size:32px;font-weight:600;color:var(--apoio)}
+.env{margin-top:18px;font-size:38px;font-weight:600;line-height:1.35;background:#f3f5fa;border-radius:18px;padding:24px 28px}
+.env u{white-space:nowrap;text-decoration:none;background:#ffe9a8;border-radius:6px;padding:0 6px}
+.bt{margin-top:22px;display:inline-block;font-size:34px;font-weight:800;color:#fff;background:#5f677d;border-radius:14px;padding:14px 34px}
+</style></head><body>
+<section class="slide" id="s1" data-dur="5">
+<div class="col">
+  <div class="tag">CLASSIFICAÇÃO DE DADOS</div>
+  <h1>Todo mundo sabe que esse arquivo é confidencial. <span>Menos o sistema.</span></h1>
+  <div class="card" id="c1" style="margin-top:60px">
+    <div class="arq"><div class="ico"></div><div><div class="nm">contrato_cliente.docx</div><div class="chip" id="ch1">Confidencial</div></div></div>
+  </div>
+  <div class="txt" id="t1" style="margin-top:60px">Classificar é pôr um rótulo no arquivo. <b>É o rótulo que o sistema lê para proteger.</b></div>
+  <div class="rod"><span>tela ilustrativa · fonte: Microsoft Purview</span><span>1/3</span></div>
+</div>
+</section>
+<section class="slide" id="s2" data-dur="6">
+<div class="col">
+  <div class="tag">O RÓTULO VIAJA JUNTO</div>
+  <h1>Encaminhou para fora? <span>Com criptografia no rótulo, continua protegido.</span></h1>
+  <div class="card" id="c2" style="margin-top:60px">
+    <div class="dest">Aberto por alguém de fora da empresa</div>
+    <div class="arq" style="margin-top:22px"><div class="ico"></div><div><div class="nm">copia_final.docx</div><div class="chip">Confidencial</div></div></div>
+    <div class="aviso neg" id="a2">Você não tem permissão para abrir este arquivo.</div>
+  </div>
+  <div class="sub" id="t2" style="margin-top:44px">Só quem a empresa autorizou abre. Mesmo fora dela, mesmo com outro nome.</div>
+  <div class="rod"><span>tela ilustrativa · fonte: Microsoft Purview</span><span>2/3</span></div>
+</div>
+</section>
+<section class="slide" id="s3" data-dur="7">
+<div class="col">
+  <div class="tag">DLP</div>
+  <h1>E o DLP barra <span>antes de sair.</span></h1>
+  <div class="card" id="c3" style="margin-top:56px">
+    <div class="dest">Para: fornecedor@externo.com</div>
+    <div class="env" style="display:flex;align-items:center;gap:22px"><div class="ico"></div><div><div style="font-weight:700">contrato_cliente.docx</div><div class="chip" style="font-size:32px;margin-top:6px">Confidencial</div></div></div>
+    <div class="aviso neg" id="a3">Este anexo é Confidencial. Envio bloqueado.</div>
+    <div class="bt">Enviar</div>
+  </div>
+  <div class="txt" id="t3" style="margin-top:48px">Vale para e-mail, Teams, OneDrive <b>e até no Copilot.</b></div>
+  <div class="rod"><span>tela ilustrativa · fonte: Microsoft Purview</span><span>3/3</span></div>
+</div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=40){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+ if(id==='s1'){fade('c1',0.4,t);const k=e((t-1.2)/0.4);$('ch1').style.opacity=k;$('ch1').style.setProperty('--o',t<1.6?0:(t<3.4?0.5+0.5*Math.sin((t-1.6)*6):0));fade('t1',2.2,t);}
+ if(id==='s2'){fade('c2',0.4,t);fade('a2',1.6,t,20);fade('t2',2.8,t);}
+ if(id==='s3'){fade('c3',0.4,t);fade('a3',1.8,t,20);fade('t3',3.2,t);}
+}
+window.setT=setT;['s1','s2','s3'].forEach(s=>setT(s,99));
+</script>
+</body></html>

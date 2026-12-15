@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#1d1b26;--tinta:#f5f3fa;--apoio:#b2aec4;--acento:#ffcf4a;--card:#2b2838}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Sora,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.col{position:absolute;left:88px;right:88px;top:92px;bottom:60px;display:flex;flex-direction:column}
+.tag{font-size:32px;font-weight:800;letter-spacing:.06em;color:var(--apoio)}
+h1{margin-top:26px;font-size:76px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h1 span{color:var(--acento)}
+.painel{margin-top:56px;background:var(--card);border-radius:30px;padding:40px 44px}
+.cam{font-size:32px;font-weight:600;color:var(--apoio)}
+.linha{margin-top:30px;display:flex;align-items:center;gap:30px;background:#353144;border-radius:22px;padding:30px 32px}
+.op{flex:1;font-size:42px;font-weight:700;line-height:1.2}
+.chave{flex:none;width:150px;height:84px;border-radius:42px;background:var(--bg,#3ecf8e);position:relative;outline:5px solid rgba(255,207,74,var(--o,0));outline-offset:8px}
+.bola{position:absolute;top:8px;left:var(--x,74px);width:68px;height:68px;border-radius:50%;background:#fff}
+.est{margin-top:22px;font-size:34px;font-weight:700;color:var(--apoio)}
+.tese{margin-top:auto;font-size:52px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tese b{color:var(--acento)}
+.rod{margin-top:34px;font-size:30px;font-weight:600;color:#8f8aa3}
+</style></head><body>
+<section class="slide" id="s1" data-dur="9">
+<div class="col">
+  <div class="tag">CHATGPT</div>
+  <h1>Colou planilha da empresa no ChatGPT pessoal? <span>Pode virar treino. Vem ligado.</span></h1>
+  <div class="painel" id="pn">
+    <div class="cam">Configurações &gt; Controles de dados</div>
+    <div class="linha"><div class="op">Melhorar o modelo para todo mundo</div><div class="chave" id="ch"><div class="bola" id="bo"></div></div></div>
+    <div class="est" id="est">Ligado</div>
+  </div>
+  <div class="tese" id="tese">Desligue aqui. <b>E não avalie a resposta com o polegar: isso envia a conversa mesmo assim.</b></div>
+  <div class="rod">tela ilustrativa · contas pessoais · fonte: OpenAI</div>
+</div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=40){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+  fade('pn',0.5,t);
+  const o=t<1.6?0:(t<3.2?0.5+0.5*Math.sin((t-1.6)*6):0);$('ch').style.setProperty('--o',o);
+  const k=e((t-3.2)/0.35);$('bo').style.setProperty('--x',(74-66*k)+'px');
+  $('ch').style.setProperty('--bg',k>0.5?'#5a566b':'#3ecf8e');$('est').textContent=k>0.5?'Desligado':'Ligado';
+  fade('tese',4.0,t);
+}
+window.setT=setT;setT('s1',99);
+</script>
+</body></html>
