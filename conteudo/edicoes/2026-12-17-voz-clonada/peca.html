@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#121417;--tinta:#f6f4f0;--apoio:#a8acb3;--acento:#ff8a5c;--card:#1d2126}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:"Bricolage Grotesque",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.col{position:absolute;left:88px;right:88px;top:92px;bottom:60px;display:flex;flex-direction:column}
+.tag{font-size:32px;font-weight:800;letter-spacing:.06em;color:var(--apoio)}
+h1{margin-top:26px;font-size:86px;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h1 span{color:var(--acento)}
+.lig{margin-top:56px;background:var(--card);border-radius:32px;padding:40px 44px}
+.quem{display:flex;align-items:center;gap:26px}
+.av{width:96px;height:96px;border-radius:50%;background:#3a4048;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:#d9dce1;flex:none}
+.nm{font-size:46px;font-weight:800}
+.st{font-size:32px;font-weight:600;color:var(--apoio);margin-top:4px}
+.onda{margin-top:34px;height:90px;display:flex;align-items:center;gap:10px}
+.onda i{flex:1;border-radius:6px;background:var(--acento);height:calc(var(--h)*1px)}
+.fala{margin-top:30px;font-size:44px;font-weight:700;line-height:1.25}
+.tese{margin-top:auto;font-size:58px;font-weight:800;letter-spacing:-.015em;line-height:1.1}
+.tese b{color:var(--acento)}
+.rod{margin-top:34px;font-size:30px;font-weight:600;color:#8d929a}
+</style></head><body>
+<section class="slide" id="s1" data-dur="9">
+<div class="col">
+  <div class="tag">VOZ CLONADA POR IA</div>
+  <h1>É a voz do seu filho pedindo dinheiro. <span>Pode não ser ele.</span></h1>
+  <div class="lig" id="lig">
+    <div class="quem"><div class="av">?</div><div><div class="nm">Número desconhecido</div><div class="st">diz que é seu filho</div></div></div>
+    <div class="onda" id="onda"></div>
+    <div class="fala" id="fala">“Bati o carro. Preciso de um Pix agora, não conta pra ninguém.”</div>
+  </div>
+  <div class="tese" id="tese">Combine hoje uma palavra secreta com a família. <b>Quem não souber, você desliga.</b></div>
+  <div class="rod">situação ilustrativa · fonte: FBI (EUA), dez/2024</div>
+</div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+const N=28;$('onda').innerHTML=Array.from({length:N},()=>'<i></i>').join('');
+function fade(id,t0,t,dy=40){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+  fade('lig',0.4,t);
+  const bars=$("onda").children,a=t<1.2?0:1,tt=t<8.5?t:8.5;
+  for(let i=0;i<N;i++){const h=14+a*70*Math.abs(Math.sin(i*0.9+tt*7)*Math.cos(i*0.37+tt*3));bars[i].style.setProperty('--h',h.toFixed(1));}
+  fade('fala',1.4,t,20); fade('tese',4.2,t);
+}
+window.setT=setT;setT('s1',99);
+</script>
+</body></html>

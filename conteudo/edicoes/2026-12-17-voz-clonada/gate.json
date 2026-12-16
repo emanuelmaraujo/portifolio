@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Bricolage Grotesque"],"facts":["apuracao.md"],"must_say":["voz","palavra secreta"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"É a voz do seu filho pedindo dinheiro. Pode não ser ele.","status":"verified","source":"ic3.gov PSA241203"},{"text":"Combine hoje uma palavra secreta com a família","status":"verified","source":"ic3.gov PSA241203"}],
+ "concept":{"thesis":"Golpistas clonam a voz de parente com IA para pedir dinheiro urgente; uma palavra secreta combinada com a família resolve.","rejected":["robô falando","hacker de capuz","lista de dicas genérica"],"specific_because":"mostra a ligação que a pessoa recebe e uma ação que dá para fazer hoje no grupo da família"}}
