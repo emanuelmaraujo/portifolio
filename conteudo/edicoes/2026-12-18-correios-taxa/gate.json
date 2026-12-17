@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Manrope"],"facts":["apuracao.md"],"must_say":["Correios","link"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"Os Correios mandam SMS de taxa.","status":"verified","source":"correios.com.br/falecomoscorreios/seguranca"},{"text":"Link para pagar, não.","status":"verified","source":"correios.com.br/falecomoscorreios/seguranca"},{"text":"Abra você o app dos Correios ou digite correios.com.br.","status":"verified","source":"correios.com.br/falecomoscorreios/seguranca"}],
+ "concept":{"thesis":"Os Correios avisam taxa por SMS, mas nunca mandam link para pagamento; quem paga deve abrir o app ou o site por conta própria.","rejected":["hacker de capuz","caixa de encomenda com cadeado","lista de dicas genérica"],"specific_because":"mostra o SMS que a pessoa recebe e marca exatamente o elemento que denuncia o golpe: o link"}}

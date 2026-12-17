@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#0f1a17;--tinta:#eef5f1;--apoio:#9db3a9;--menta:#3ee0a1;--ambar:#ffb547;--card:#17251f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:"Space Grotesk",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.col{position:absolute;left:88px;right:88px;top:92px;bottom:60px;display:flex;flex-direction:column}
+.tag{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;letter-spacing:.03em;color:var(--apoio)}
+h1{margin-top:24px;font-size:86px;font-weight:700;letter-spacing:-.03em;line-height:1.03}
+h1 span{color:var(--menta)} h1 em{font-style:normal;color:var(--ambar)}
+.dlg{margin-top:70px;background:#fff;color:#1b1b1b;border-radius:24px;padding:46px 48px;position:relative}
+.ap{font-size:50px;font-weight:700}.ed{font-size:34px;font-weight:500;color:#6b6b6b;margin-top:4px}
+.pq{margin-top:32px;font-size:38px;font-weight:600;color:#444}
+.pm{margin-top:16px;font-size:46px;font-weight:600;line-height:1.5}
+.bt{margin-top:40px;display:flex;justify-content:flex-end;gap:22px}
+.bt div{font-size:42px;font-weight:700;padding:20px 40px;border-radius:12px;border:3px solid #c9c9c9}
+.bt .ok{background:#1f5fd1;border-color:#1f5fd1;color:#fff;transform:scale(var(--s,1))}
+.cur{position:absolute;width:44px;height:44px;right:110px;bottom:30px;opacity:0}
+.lista{margin-top:60px}
+.ln{display:flex;align-items:center;gap:30px;padding:42px 0;border-bottom:2px solid #284037;font-size:54px;font-weight:600}
+.ln .ic{width:76px;height:76px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;background:#1f3a2f;color:var(--menta)}
+.ln.mal{border:0;color:var(--ambar)} .ln.mal .ic{background:#3d2e12;color:var(--ambar)}
+.cit{margin-top:auto;font-size:44px;font-weight:500;line-height:1.35;color:var(--apoio)}
+.cit b{color:var(--tinta);font-weight:700}
+.card{margin-top:50px;background:var(--card);border-radius:24px;padding:40px 44px;border-left:8px solid var(--menta)}
+.card .q{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700;color:var(--menta)}
+.card .c{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:40px;font-weight:700;line-height:1.35}
+.card .d{margin-top:16px;font-size:44px;font-weight:500;line-height:1.3;color:#cfe0d8}
+.rod{margin-top:auto;display:flex;justify-content:space-between;font-size:30px;font-weight:500;color:#7f978c}
+</style></head><body>
+<section class="slide" id="s1" data-dur="6">
+<div class="col">
+  <div class="tag">MICROSOFT 365</div>
+  <h1>Ninguém roubou sua senha. <span>Você clicou em Aceitar.</span></h1>
+  <div class="dlg" id="dl">
+    <div class="ap">Leitor de PDF Online</div><div class="ed">editor não verificado</div>
+    <div class="pq">Este app quer permissão para:</div>
+    <div class="pm">• Ler seu e-mail<br>• Ler seus contatos</div>
+    <div class="bt"><div>Cancelar</div><div class="ok" id="ok">Aceitar</div></div>
+    <svg class="cur" id="cur" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.6L9.5 21z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>
+  </div>
+  <div class="rod" style="margin-top:auto"><span>tela ilustrativa · fonte: Microsoft</span><span>1/3</span></div>
+</div>
+</section>
+<section class="slide" id="s2" data-dur="6">
+<div class="col">
+  <div class="tag">DEPOIS DO SUSTO</div>
+  <h1>Trocar a senha <em>não tira esse acesso.</em></h1>
+  <div class="lista">
+    <div class="ln" id="l1"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#3ee0a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Senha trocada</div>
+    <div class="ln" id="l2"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#3ee0a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>MFA ativo</div>
+    <div class="ln mal" id="l3"><div class="ic">!</div><span>O app segue lendo seu <span style="white-space:nowrap">e-mail</span></span></div>
+  </div>
+  <div class="cit" id="c2">O app tem a própria autorização. <b>A Microsoft avisa: trocar senha e exigir MFA não resolvem esse ataque.</b></div>
+  <div class="rod" style="margin-top:40px"><span>fonte: Microsoft Learn</span><span>2/3</span></div>
+</div>
+</section>
+<section class="slide" id="s3" data-dur="7">
+<div class="col">
+  <div class="tag">O QUE FAZER HOJE</div>
+  <h1>O acesso sai <span>por onde entrou.</span></h1>
+  <div class="card" id="k1"><div class="q">VOCÊ</div><div class="c">myapps.microsoft.com</div><div class="d">Veja quais apps têm acesso à sua conta e remova o que não reconhece.</div></div>
+  <div class="card" id="k2"><div class="q">ADMIN</div><div class="c">Entra › Enterprise apps › Consent and permissions</div><div class="d">Usuário aceita só app de editor verificado. Ative o pedido de aprovação para o resto.</div></div>
+  <div class="rod"><span>fonte: Microsoft Learn</span><span>3/3</span></div>
+</div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=40){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+ if(id==='s1'){fade('dl',0.3,t);const c=$('cur'),m=e((t-1.4)/0.9);c.style.opacity=t<1.4?0:1;c.style.translate=`${(1-m)*-260}px ${(1-m)*-140}px`;
+   const p=t>2.5&&t<2.8?0.92:1;$('ok').style.setProperty('--s',p);}
+ if(id==='s2'){fade('l1',0.4,t,20);fade('l2',0.9,t,20);fade('l3',1.7,t,20);fade('c2',2.8,t);}
+ if(id==='s3'){fade('k1',0.5,t,30);fade('k2',1.3,t,30);}
+}
+window.setT=setT;['s1','s2','s3'].forEach(s=>setT(s,99));
+</script>
+</body></html>
