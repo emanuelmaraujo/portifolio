@@ -1,0 +1,35 @@
+{
+ "p0": 0,
+ "p1": 0,
+ "p2": 1,
+ "findings": [
+  {
+   "severity": "P2",
+   "code": "remote-assets",
+   "where": "peca.html",
+   "what": "the master depends on the network; package fonts and images with it"
+  }
+ ],
+ "exemptions": [],
+ "not_checked": [],
+ "renderer": [
+  {
+   "renderer": "playwright default",
+   "ok": false,
+   "why": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  {
+   "renderer": "installed chromium_headless_shell-1243",
+   "ok": true,
+   "version": "158.0.8127.88"
+  }
+ ],
+ "sha256": {
+  "entrega/01.png": "7c1b5e5e78bb3eac2ee80faa5ce6a5a7472a4e03513febed30f6b33aa0699077"
+ },
+ "proofs": [
+  "proof/phone-1.png",
+  "proof/grid-thumb.png"
+ ],
+ "measured": true
+}
