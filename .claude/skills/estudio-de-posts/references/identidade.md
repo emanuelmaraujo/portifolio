@@ -55,6 +55,16 @@ Quando o formato escolhido for o vídeo rápido padronizado em `cenas.py`:
   - **Logo obrigatória:** toda peça leva a logo do perfil no canto superior direito. O `animar.cjs` injeta sozinho a partir de `config/perfil.json` (cor clara em fundo escuro, escura em fundo claro); use `data-sem-logo` no slide só se ele pedir.
   - Mestre em HTML com `data-in` (segundo de entrada) e `data-fx` (`up`, `left`, `fade`, `scale`, `grow`) nos elementos e `data-dur` em cada `section.slide`; renderize com `node scripts/animar.cjs <mestre> <saida> <prefixo> [--sequencia] [--gif]`, que gera PNG final, MP4 por slide, GIF opcional e o MP4 em sequência para o LinkedIn. Na capa do carrossel, deixe o título já visível no primeiro quadro (é a miniatura do Instagram). Alternativa manual: função `setT(t)` que define o estado de cada elemento no tempo t; renderize quadro a quadro com Playwright (15 qps) e monte MP4 (libx264, CRF 24) e GIF (ffmpeg palettegen) a partir dos mesmos quadros. Inspecione vários quadros intermediários a 360 px.
 
+## 3.1 Armadilhas de produção que já custaram retrabalho
+
+- **Gate não medido:** em container novo, o `visual_gate.py` sai com código 2 ("no browser could open the master") até rodar `pip install playwright`. O navegador já está em `/opt/pw-browsers`. Saída 2 nunca é aprovação.
+- **Animação que depende de `t` precisa congelar** antes do fim (ex.: `tt=t<8.5?t:8.5`), senão o gate acusa P0 "exported file does not match master".
+- **Símbolos fora da fonte** (✓ ✔ ✖ ·, hífen não separável `&#8209;`) caem em fonte de reserva e o gate marca P0/P1. Desenhe o ícone em SVG ou use texto simples.
+- **Flex com texto solto:** num container `display:flex` com `gap`, texto e `<span>` viram itens separados e ganham espaço duplo. Envolva a frase inteira num único `<span>`.
+- **Contraste em celular:** rótulo pequeno precisa de ao menos 4,5:1. Branco sobre `#e5322d` ou `#ff4d42` não passa; use `#c42620`. Cinza de apoio em fundo claro: no mínimo `#625d4c`.
+- **Texto mínimo de 32 px** no canvas de 1080 px. Com 28 px o gate acusa letra pequena demais no celular.
+- **`e-mail` quebrando no hífen:** use `white-space:nowrap` no termo.
+
 ## 4. Evolução da Marca (Governança)
 
 A logo e a assinatura em `config/perfil.json` continuam fixas; mudar a logo exige aprovação. A paleta das peças é livre por assunto (seção 0); as cores do perfil são só um ponto de partida.

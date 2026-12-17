@@ -1,0 +1,4 @@
+{"level":"quick","kind":"carousel","size":[1080,1350],"files":["entrega/01.png","entrega/02.png","entrega/03.png","entrega/04.png"],"source":"carrossel.html","selector":".slide",
+ "fonts":["IBM Plex Sans","IBM Plex Mono"],"facts":["apuracao.md"],"must_say":["Procon","fornecedor2"],"must_not_say":["Cuidado"],
+ "claims":[{"text":"Qualquer clique baixa um .exe.","status":"verified","source":"HTML de sistemas.procon.sp.gov.br/login lido em 17/12 (apuracao.md)"},{"text":"A página aceita qualquer código.","status":"verified","source":"HTML da página (apuracao.md)"},{"text":"fornecedor2.procon.sp.gov.br é o oficial","status":"verified","source":"e-mail legítimo de 10/12 confirmado pelo Emanuel"}],
+ "concept":{"thesis":"Um golpe hospedado num subdomínio do próprio Procon-SP passa em checagem comum; só o endereço oficial digitado protege.","rejected":["hacker de capuz","cadeado"],"specific_because":"usa os prints reais marcados e separa oficial de malware"}}

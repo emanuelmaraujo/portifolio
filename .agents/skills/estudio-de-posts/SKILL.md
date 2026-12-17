@@ -15,7 +15,7 @@ Sistema local de marca pessoal, editorial e publicação do Emanuel: **conhecime
 ## Regras de base
 
 1. **Nunca publicar sem aprovação explícita** nem alterar horários/frequência aprovados sem autorização.
-2. **Dois posts por dia, intercalando o peso**: **09:30 leve** e **14:30 aprofundado** (`ritmo` no perfil), nos dois canais. Post avulso: peso oposto ao último do `historico.md` (ou o peso pedido por ele).
+2. **Dois posts por dia, só no LinkedIn e voltados a engajamento (pedido de 12/12)**: **09:30 leve** e **14:30 aprofundado** (`ritmo` no perfil). Instagram só se ele pedir. Temas de serviços que o público usa todo dia (WhatsApp, Pix, Correios, ChatGPT, Microsoft 365), com texto mínimo e direto: a peça tem de ser forte, não "fraquinha" (pedido de 15/12). Post avulso: peso oposto ao último do `historico.md` (ou o peso pedido por ele).
 3. **Experiência real primeiro no aprofundado**: projetos próprios (`Radar`, `emanuelmaraujo/skills`, portfólio, frontend, design engineering, agentes, segurança) relatados com evidência real; em notícia, relatar com fonte sem pose de especialista (`references/editorial.md`).
 4. **Sempre dentro dos pilares** (IA, cibersegurança, infra, dev/design, projetos), inclusive no leve, **com foco em segurança**: IA e agentes entram pelo ângulo de segurança. Variar é mudar ângulo e formato, não sair do tema. **Nada raso (pedido de 04/12):** toda peça precisa de (a) uma demonstração concreta — o ataque acontecendo, a tela, o comando, o número — e (b) o que fazer hoje com nome de ferramenta ou serviço real (ex.: Registrato do BC, regra de menor privilégio). Só "não clique" e "desconfie" não bastam. **Padrão de qualidade visual:** peça objetiva, clara numa olhada e marcante no feed; a complexidade vai para a legenda (`references/identidade.md`, seção 0).
 5. **Atualidade ou fundamento forte**: prefira o que está em pauta agora ou aprendizados reais dos projetos recentes (`references/pautas.md`).
@@ -63,6 +63,7 @@ Consulte `references/identidade.md` para as **famílias editoriais** e `config/s
 
 - **Meça antes de mostrar:** escreva o `gate.json` e rode `python3 biblioteca/skills/visual-delivery-qa/scripts/visual_gate.py inspect gate.json` nas telas exportadas. Saída 2 significa *não medido*, nunca aprovado; um P0 aberto impede a prévia. Post leve do dia: uma revisão basta.
 - **O que o verificador não vê:** logo de terceiro é mesmo da empresa citada? Texto encosta no desenho ou cruza a borda de um cartão? Alguma imagem foi esticada? O conselho está na ordem em que uma pessoa assustada precisa? Peça a outro agente que não fez a peça para responder olhando só as imagens.
+- **Golpe acontecendo agora, com prints do Emanuel:** siga `references/alerta-golpe.md` (oficial e golpe rotulados, apuração sem tocar no malware, tarjas, endereço malicioso desarmado na legenda).
 - **Recompensa só depois de pronta:** "comente X que eu te mando" só entra se o arquivo existe, foi aberto no celular e há quem ou o que entregue a DM. Sem isso, feche com uma pergunta ou um convite para enviar a alguém.
 
 ### 4. Aprovação
@@ -80,7 +81,7 @@ Registre cada post em `historico.md` e uma linha em `conteudo/pecas.jsonl` (ganc
 Quando autorizado (cerca de 3–7 dias depois), colete métricas reais via Buffer (`list_posts` com `includeMetrics` / `get_aggregated_post_metrics`) e sinais de tráfego/GitHub quando disponíveis. Compare janelas equivalentes, diferencie alcance de impacto real (cliques, visitas, feedback, adoção) e priorize **aprendizado qualitativo e tendências acumuladas** em vez de conclusões estatísticas artificiais ou métricas inventadas.
 
 ## Tarefa agendada (diária)
-Escolha os dois temas do dia (leve + aprofundado, assuntos diferentes e formatos adequados) → produza as peças → hospede mídias em `public/midia/` → crie no Buffer como **rascunho** (`saveToDraft: true`) nos horários 09:30 e 14:30 → apresente prévias, legendas e fontes para aprovação.
+Se os horários do dia já estiverem aprovados e agendados, não produza duplicatas: confira os agendados e ofereça o dia seguinte. Senão, escolha os dois temas do dia (leve + aprofundado, assuntos diferentes e formatos adequados) → produza as peças → hospede mídias em `public/midia/` → crie no Buffer como **rascunho** (`saveToDraft: true`), só no LinkedIn, nos horários 09:30 e 14:30 → apresente prévias, legendas e fontes para aprovação.
 
 ## Onde guardar
 No repositório do portfólio: `conteudo/pauta.md`, `conteudo/historico.md`, `conteudo/edicoes/AAAA-MM-DD-slug/`.

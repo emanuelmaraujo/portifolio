@@ -1,0 +1,42 @@
+{
+ "p0": 0,
+ "p1": 0,
+ "p2": 1,
+ "findings": [
+  {
+   "severity": "P2",
+   "code": "remote-assets",
+   "where": "carrossel.html",
+   "what": "the master depends on the network; package fonts and images with it"
+  }
+ ],
+ "exemptions": [],
+ "not_checked": [],
+ "renderer": [
+  {
+   "renderer": "playwright default",
+   "ok": false,
+   "why": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  {
+   "renderer": "installed chromium_headless_shell-1243",
+   "ok": true,
+   "version": "158.0.8127.88"
+  }
+ ],
+ "sha256": {
+  "entrega/01.png": "67e386a4fe6a52305331e9c72cca92f7d4d58d9fd20bad14acaf4c1c1926f596",
+  "entrega/02.png": "95188f3160c2afd1feea99602eff4a0abad1e1b94f02baf2d74b3c986a8c9a10",
+  "entrega/03.png": "df7b2cd156e41934d37f22cac247b3bb9ba1103bf0e483eb72104548c782c68c",
+  "entrega/04.png": "bb586ab2752829a9305e694ec11485719724205918bd6d917bdbc8c79c9ad6c5"
+ },
+ "layout_similarity": {
+  "all": 0.28,
+  "inner_slides": 0.38
+ },
+ "proofs": [
+  "proof/phone-1.png",
+  "proof/grid-thumb.png"
+ ],
+ "measured": true
+}

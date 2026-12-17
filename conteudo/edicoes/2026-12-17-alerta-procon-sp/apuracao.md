@@ -10,7 +10,7 @@ Conferido por nós em 17/12/2026 por volta de 13:05 UTC, só lendo o HTML, sem b
 - O código da página tem a função dispararDownload, que cria um link para https://sistemas.procon.sp.gov.br/sei_parts/SEI_Procon_Assinado.exe. Ela é chamada pelo botão "Entrar com certificado assinado" (depois de 2 s) e pela "Autenticação" com código (depois de 1,2 s).
 - A validação do código aceita qualquer texto com 6 ou mais caracteres que tenha letra e número.
 - Depois do download, a página mostra "Certificado baixado! Execute o arquivo..." ou "Código validado! Execute o arquivo baixado para concluir o acesso."
-- Uma requisição só de cabeçalho (HEAD) ao .exe devolveu 200, application/octet-stream, 126.384.248 bytes, Last-Modified 16/12/2026 15:16:30 GMT, Server Microsoft-IIS/7.0.
+- Uma requisição só de cabeçalho (HEAD) ao .exe devolveu 200, application/octet-stream, 126.384.248 bytes (cerca de 126 MB), Last-Modified 16/12/2026 15:16:30 GMT, Server Microsoft-IIS/7.0.
 - fornecedor2.procon.sp.gov.br/login responde com outro sistema ("Portal do Fornecedor - Procon"), feito com o design system gov.br.
 
 Não verificado:
