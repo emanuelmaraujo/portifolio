@@ -2,40 +2,117 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
 <style>
-:root{--fundo:#f1eee6;--tinta:#141414;--apoio:#5a564c;--laranja:#b23c0c;--azul:#1d4ed8}
+:root{--fundo:#050d18;--tinta:#eef4fb;--apoio:#a9c1da;--gelo:#bfe0ff;--laranja:#ff8a4c}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#333;font-family:"Archivo",sans-serif}
+body{background:#000;font-family:"Archivo",sans-serif}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
-.col{position:absolute;left:88px;right:88px;top:92px;bottom:64px;display:flex;flex-direction:column}
-.tag{font-family:"JetBrains Mono",monospace;font-size:36px;font-weight:700;letter-spacing:.03em;color:#3f3b33}
-.num{margin-top:28px;font-size:330px;font-weight:900;letter-spacing:-.06em;line-height:.86;color:var(--laranja)}
-h1{margin-top:26px;font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1.06}
-.lead{margin-top:28px;font-size:38px;font-weight:600;line-height:1.35;color:#3d3a33}
-.card{margin-top:auto;background:#fff;border-radius:30px;padding:36px 40px;box-shadow:0 18px 50px rgba(40,30,10,.12)}
-.chip{display:flex;align-items:center;gap:22px;background:#eef2fb;border-radius:22px;padding:22px 24px}
-.chip svg{flex:none}
-.ct{flex:1;font-size:36px;font-weight:700;color:#1e2a44}
-.bt{flex:none;background:var(--azul);color:#fff;font-size:34px;font-weight:800;border-radius:16px;padding:16px 28px}
-.tese{margin-top:30px;font-size:50px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
-.tese b{color:var(--azul)}
-.rod{margin-top:34px;font-size:30px;font-weight:600;color:#625d4c}
+.hero{position:absolute;left:0;right:0;top:0;height:760px;background:url(img/titanium-capa.png) 50% 46%/190% auto no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,24,.55) 0%,rgba(5,13,24,0) 22%,rgba(5,13,24,0) 58%,#050d18 100%)}
+.brilho{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(105deg,transparent 40%,rgba(200,230,255,.16) 50%,transparent 60%);background-size:300% 100%;mix-blend-mode:screen}
+.tag{position:absolute;left:88px;top:90px;font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;letter-spacing:.06em;color:var(--gelo)}
+.col{position:absolute;left:88px;right:88px;top:640px;bottom:64px;display:flex;flex-direction:column}
+.kick{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;letter-spacing:.04em;color:var(--apoio)}
+.nums{margin-top:22px;display:flex;gap:56px;align-items:flex-end}
+.n{font-size:168px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:#fff;font-variant-numeric:tabular-nums}
+.n.l{color:var(--laranja)}
+.nl{margin-top:12px;font-size:34px;font-weight:600;color:var(--apoio)}
+.frase{margin-top:34px;font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.frase span{color:var(--apoio);font-weight:600}
+.card{margin-top:auto;display:flex;align-items:center;gap:22px;border:2px solid rgba(191,224,255,.28);background:rgba(191,224,255,.07);border-radius:26px;padding:24px 26px}
+.card svg{flex:none}
+.ct{flex:1;font-size:36px;font-weight:700;line-height:1.2}
+.ct small{display:block;font-size:30px;font-weight:600;color:var(--gelo)}
+.bt{position:relative;flex:none;background:#fff;color:#0a1830;font-size:34px;font-weight:800;border-radius:16px;padding:16px 28px}
+.bt:after{content:"";position:absolute;inset:-6px;border-radius:22px;border:4px solid #fff;opacity:var(--p,0);transform:scale(calc(1 + (1 - var(--p,0))*.25))}
+.rod{margin-top:26px;font-size:32px;font-weight:600;color:#8ea6c0}
+.hint{margin-top:auto;display:flex;align-items:center;gap:16px;font-size:36px;font-weight:700;color:var(--laranja)}
+.s2 .col,.s3 .col{top:92px}
+.h2{margin-top:22px;font-size:68px;font-weight:800;letter-spacing:-.03em;line-height:1.06}
+.h2 span{color:var(--laranja)}
+.rows{margin-top:40px;display:flex;flex-direction:column;gap:30px}
+.row{display:grid;grid-template-columns:290px 1fr;gap:24px;align-items:start;border-top:2px solid rgba(191,224,255,.18);padding-top:26px}
+.big{font-size:76px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff;white-space:nowrap}
+.desc{padding-top:6px;font-size:33px;font-weight:600;line-height:1.32;color:#d6e3f1}
+.desc b{color:var(--gelo);font-weight:800}
+.list{margin-top:40px;display:flex;flex-direction:column;gap:30px}
+.it{display:flex;gap:24px;font-size:38px;font-weight:600;line-height:1.3;color:#d6e3f1}
+.it i{flex:none;width:16px;height:16px;margin-top:16px;border-radius:50%;background:var(--laranja)}
+.it b{color:#fff}
+.q{margin-top:auto;font-size:64px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.q span{color:var(--laranja)}
+.s3 .card{margin-top:34px}
+.glow{position:absolute;inset:0;background:radial-gradient(800px 600px at 85% -10%,rgba(80,140,210,.35),transparent 70%)}
+.race{margin-top:56px;display:flex;align-items:center;gap:14px}
+.st{flex:1;border-radius:20px;padding:22px 18px;background:rgba(191,224,255,.08);border:2px solid rgba(191,224,255,.2);font-size:30px;font-weight:700;line-height:1.2;text-align:center;color:#d6e3f1}
+.st.ok{border-color:rgba(255,138,76,.0);background:var(--laranja);color:#160a03}
+.ar{flex:none}
+.s2 .rod{margin-top:auto}
 </style></head><body>
-<section class="slide" id="s1" data-dur="1">
-<div class="col">
-  <div class="tag">GEMINI TITANIUM · 48 HORAS DE TESTE</div>
-  <div class="num">100+</div>
-  <h1>falhas que ninguém conhecia, achadas com uma IA do Google.</h1>
-  <div class="lead">O atacante também já usa IA. A corrida agora é entre a correção e o ataque.</div>
-  <div class="card">
-    <div class="chip">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
-      <div class="ct">Atualização disponível</div>
-      <div class="bt">Reiniciar</div>
+<section class="slide" id="s1" data-dur="5">
+  <div class="hero"></div><div class="brilho" id="br"></div>
+  <div class="tag">NOVO · GOOGLE DEEPMIND</div>
+  <div class="col">
+    <div class="kick">A IA DO GOOGLE FEITA SÓ PARA SEGURANÇA</div>
+    <div class="nums">
+      <div><div class="n l" id="n1">100+</div><div class="nl">falhas que ninguém conhecia</div></div>
+      <div><div class="n" id="n2">48h</div><div class="nl">de teste</div></div>
     </div>
-    <div class="tese">Correções tendem a sair mais rápido. <b>Só protege quem reinicia.</b></div>
+    <div class="frase">O atacante também usa IA. <span>Virou corrida entre a correção e o ataque.</span></div>
+    <div class="hint">o que ele fez nos testes <svg width="40" height="28" viewBox="0 0 40 28" fill="none" stroke="#ff8a4c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h30M24 4l10 10-10 10"/></svg></div>
+    <div class="rod">imagem e dados: Google, anúncio de 16/12/2026</div>
   </div>
-  <div class="rod">fonte: Google, anúncio de 16/12/2026</div>
-</div>
 </section>
-<script>window.setT=function(){};</script>
+<section class="slide s2" id="s2" data-dur="8">
+  <div class="glow"></div>
+  <div class="col">
+    <div class="kick">GEMINI TITANIUM · NOS TESTES</div>
+    <div class="h2">Ele não só acha a falha. <span>Explora e corrige.</span></div>
+    <div class="rows">
+      <div class="row" id="r1"><div class="big">15 min</div><div class="desc"><b>Wiz:</b> da primeira pista ao acesso sem autenticação na nuvem. Antes, 370+ horas de agentes sem nada crítico.</div></div>
+      <div class="row" id="r2"><div class="big">140</div><div class="desc"><b>Chrome:</b> falhas desconhecidas no Chromium. Patch melhor que outros modelos em 97%+ dos casos.</div></div>
+      <div class="row" id="r3"><div class="big">&lt; 2h</div><div class="desc"><b>Mandiant:</b> todos os caminhos conhecidos de escalonamento de privilégio numa rede de teste com 9 máquinas.</div></div>
+      <div class="row" id="r4"><div class="big">63,5%</div><div class="desc"><b>ExploitBench PLUS:</b> execução de código arbitrário no motor JavaScript do Chrome.</div></div>
+    </div>
+    <div class="rod">dados: Google, anúncio de 16/12/2026</div>
+  </div>
+</section>
+<section class="slide s3" id="s3" data-dur="7">
+  <div class="glow"></div>
+  <div class="col">
+    <div class="kick">E PARA QUEM DEFENDE</div>
+    <div class="list">
+      <div class="it" id="i1"><i></i><div><b>Acesso restrito.</b> Fora do Google, só parceiros aprovados usam o modelo.</div></div>
+      <div class="it" id="i2"><i></i><div><b>Os 100+ zero-days</b> estão em divulgação responsável. Os patches vêm aí.</div></div>
+      <div class="it" id="i3"><i></i><div><b>O atacante também usa IA.</b> O Google diz que já há quem use agentes para automatizar ataques.</div></div>
+    </div>
+    <div class="race" id="rc">
+      <div class="st">Falha achada<br>pela IA</div>
+      <svg class="ar" width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#a9c1da" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h26M20 4l9 8-9 8"/></svg>
+      <div class="st">Patch<br>publicado</div>
+      <svg class="ar" width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#a9c1da" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h26M20 4l9 8-9 8"/></svg>
+      <div class="st ok">Aplicado<br>em você?</div>
+    </div>
+    <div class="q" id="q">O gargalo agora é <span>o seu ciclo de patch.</span></div>
+    <div class="card" id="cd">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#bfe0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+      <div class="ct">Só protege quem aplica.<small>Atualização disponível</small></div>
+      <div class="bt" id="bt">Reiniciar</div>
+    </div>
+    <div class="rod">dados: Google, anúncio de 16/12/2026</div>
+  </div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=30){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+  if(id==='s1'){const a=e((t-0.1)/0.8);
+    $('n1').textContent=(a>=1?'100+':Math.round(a*100));
+    $('n2').textContent=Math.round(a*48)+'h';
+    $("br").style.backgroundPosition=(t<3?`${100-(t/3)*100}% 0`:"100% 0");}
+  if(id==='s2'){['r1','r2','r3','r4'].forEach((r,i)=>fade(r,0.1+i*0.35,t));}
+  if(id==='s3'){['i1','i2','i3'].forEach((r,i)=>fade(r,0.1+i*0.35,t));fade('rc',1.2,t);fade('q',1.6,t);fade('cd',2.0,t);
+    const ph=((t-2.4)%1.4+1.4)%1.4/1.4;$('bt').style.setProperty('--p',t<2.4?0:(1-ph)*0.9);}
+}
+window.setT=setT;['s1','s2','s3'].forEach(i=>setT(i,99));
+</script>
 </body></html>

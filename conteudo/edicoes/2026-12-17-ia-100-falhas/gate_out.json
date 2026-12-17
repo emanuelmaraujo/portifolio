@@ -25,7 +25,9 @@
   }
  ],
  "sha256": {
-  "entrega/01.png": "7c1b5e5e78bb3eac2ee80faa5ce6a5a7472a4e03513febed30f6b33aa0699077"
+  "entrega/01.png": "792f0ebb653e1150cba6b918cb4ba5701553927faf0a6182893638954f0edded",
+  "entrega/02.png": "65b1d3bf6bb6f70da45e252e8437ce3404fdde268ca7fe5216cb9cb013decba1",
+  "entrega/03.png": "2d5627d52ca8131589a2618845f8e71652f0f06c13c3991c227e06befeb5f90e"
  },
  "proofs": [
   "proof/phone-1.png",
