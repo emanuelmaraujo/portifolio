@@ -1,71 +1,80 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@600;700&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#333;font-family:"IBM Plex Sans",sans-serif}
-.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#111317;color:#f3f1ec}
+body{background:#333;font-family:"Inter",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0d0e11;color:#f5f3ee}
 .col{position:absolute;left:84px;right:84px;top:92px;bottom:60px;display:flex;flex-direction:column}
 .tag{display:inline-block;align-self:flex-start;background:#c42620;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:32px;font-weight:700;letter-spacing:.06em;padding:10px 20px;border-radius:8px}
-.tag.ok{background:#22683f}
-h1{margin-top:30px;font-size:84px;font-weight:700;letter-spacing:-.025em;line-height:1.05}
-h1 span{color:#ff6b5e} h1 em{font-style:normal;color:#7fd6a4}
-.lead{margin-top:22px;font-size:42px;font-weight:500;line-height:1.3;color:#c9c6bf}
-.box{margin-top:34px;border-radius:22px;padding:30px 36px;background:#1b1e24}
-.lb{font-family:"IBM Plex Mono",monospace;font-size:32px;font-weight:700}
-.url{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:46px;font-weight:700}
-.ok .lb{color:#7fd6a4} .ko{background:#2a1416;outline:3px solid #e5322d} .ko .lb{color:#ff8a80}
-.sub{margin-top:10px;font-size:36px;font-weight:500;color:#e2c9c6}
-.shot{position:relative;margin-top:40px;width:912px;border-radius:14px;overflow:visible}
+h1{margin-top:30px;font-size:82px;font-weight:800;letter-spacing:-.035em;line-height:1.04}
+h1 span{color:#ff5a4e}
+.big{font-size:150px;font-weight:900;letter-spacing:-.05em;line-height:.95;margin-top:70px}
+.big span{color:#ff5a4e}
+.lead{margin-top:36px;font-size:44px;font-weight:600;line-height:1.3;color:#c9c6bf}
+.chip{margin-top:22px;display:flex;align-items:center;gap:26px;background:#fff;color:#16171a;border-radius:24px;padding:30px 34px;box-shadow:0 0 0 6px #c42620,0 30px 80px rgba(196,38,32,.45);transform:rotate(-2deg)}
+.chip .fn{font-family:"IBM Plex Mono",monospace;font-size:40px;font-weight:700}
+.chip .fs{margin-top:6px;font-size:32px;font-weight:600;color:#5b5b5b}
+.fi{flex:none;width:86px;height:86px;border-radius:18px;background:#fde8e6;display:flex;align-items:center;justify-content:center}
+.shot{position:relative;margin-top:38px;width:912px}
 .shot img{display:block;width:912px;border-radius:14px}
 .mk{position:absolute;border:5px solid #ff4d42;border-radius:10px}
-.mk.g{border-color:#4fd08a}
-.note{margin-top:22px;display:flex;gap:20px;align-items:flex-start;font-size:40px;font-weight:600;line-height:1.28}
-.note b{flex:none;width:52px;height:52px;border-radius:50%;background:#c42620;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin-top:-2px}
-.note.g b{background:#22683f}
-.note code{font-family:"IBM Plex Mono",monospace;color:#ff8a80;font-size:36px}
-.it{display:flex;gap:26px;padding:28px 0;border-bottom:2px solid #2a2e36}
-.it .q{flex:none;width:230px;font-family:"IBM Plex Mono",monospace;font-size:32px;font-weight:700;color:#ff8a80;padding-top:6px}
-.it .a{font-size:42px;font-weight:600;line-height:1.28}
-.it .a code{font-family:"IBM Plex Mono",monospace;font-size:36px;color:#7fd6a4}
+.mk i{position:absolute;right:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:#c42620;color:#fff;font-style:normal;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center}
+.ls{margin-top:30px}
+.oks{margin-top:44px}
+.okr{display:flex;align-items:center;gap:20px;font-size:42px;font-weight:700;margin-top:18px}
+.ate{margin-top:46px;font-size:42px;font-weight:800;color:#ff5a4e}
+.li{display:flex;gap:22px;align-items:flex-start;font-size:37px;font-weight:600;line-height:1.25;margin-top:20px}
+.li b{flex:none;width:52px;height:52px;border-radius:50%;background:#c42620;color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.li em{font-style:normal;color:#ff8a80}
+.chip.sm{margin-top:34px;transform:none;padding:24px 28px}
+.chip.sm .fn{font-size:36px}
+.ck{margin-top:34px}
+.ck div{padding:26px 0;border-bottom:2px solid #262931;font-size:42px;font-weight:700;line-height:1.25}
+.ck div:last-child{border:0}
+.ck span{display:block;margin-top:6px;font-size:34px;font-weight:500;color:#b8b5ae}
 .rod{margin-top:auto;display:flex;justify-content:space-between;font-size:30px;font-weight:500;color:#9a978f}
 </style></head><body>
 
 <section class="slide" id="s1" data-dur="1"><div class="col">
 <div class="tag">ALERTA DE GOLPE</div>
-<h1 style="font-size:104px;margin-top:40px">Golpe dentro do domínio <span>do Procon-SP.</span></h1>
-<div class="lead" style="font-size:46px;margin-top:30px">E-mail e site com endereço .gov.br. Um clique e o computador baixa um malware.</div>
-<div class="box ok" style="margin-top:64px;padding:38px 40px"><div class="lb">OFICIAL - e-mail certo de 10/12</div><div class="url">fornecedor2.procon.sp.gov.br</div></div>
-<div class="box ko" style="margin-top:28px;padding:38px 40px"><div class="lb">MALWARE - e-mail falso de 16/12</div><div class="url">sistemas.procon.sp.gov.br</div><div class="sub">baixa SEI_Procon_Assinado.exe</div></div>
-<div class="rod"><span>dados da empresa ocultados · 17/12/2026</span><span>1/4</span></div>
+<div class="big">Era .gov.br.<br><span>E era golpe.</span></div>
+<div class="lead">Um e-mail do "Procon-SP" que passou em toda checagem comum.</div><div class="oks"><div class="okr"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="11" fill="#1f6b41"/><path d="M6.5 12.5l3.6 3.6L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Remetente @procon.sp.gov.br</div></div><div class="okr"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="11" fill="#1f6b41"/><path d="M6.5 12.5l3.6 3.6L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Link .gov.br</div></div><div class="okr"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="11" fill="#1f6b41"/><path d="M6.5 12.5l3.6 3.6L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Página igual ao portal</div></div></div><div class="ate">Até o clique:</div>
+<div class="chip"><div class="fi"><svg viewBox="0 0 24 24" width="46" height="46"><path d="M6 2h8l5 5v15H6z" fill="#fff" stroke="#c42620" stroke-width="1.6"/><path d="M14 2v5h5" fill="none" stroke="#c42620" stroke-width="1.6"/></svg></div><div><div class="fn">SEI_Procon_Assinado.exe</div><div class="fs">126 MB · baixado de um site .gov.br</div></div></div>
+<div class="rod"><span>caso real · dados da empresa ocultados</span><span>1/4</span></div>
 </div></section>
 
 <section class="slide" id="s2" data-dur="1"><div class="col">
-<div class="tag">1 - O E-MAIL FALSO</div>
-<h1>Remetente do Procon. <span>Link do golpe.</span></h1>
-<div class="shot"><img src="img/email-crop.png"><div class="mk" style="left:5px;top:-2px;width:361px;height:36px"></div><div class="mk" style="left:67px;top:180px;width:306px;height:36px"></div></div>
-<div class="note"><b>1</b><div>Remetente com domínio @procon.sp.gov.br. Passa em checagem comum.</div></div>
-<div class="note"><b>2</b><div>O link leva para <code>sistemas.procon.sp.gov.br</code>, não para o portal oficial.</div></div>
-<div class="rod"><span>print real, dados da empresa tarjados</span><span>2/4</span></div>
+<div class="tag">OS SINAIS NO E-MAIL</div>
+<h1>Parecia oficial. <span>Mas tinha 4 sinais.</span></h1>
+<div class="shot"><img src="img/email-crop.png"><div class="mk" style="left:6px;top:-1px;width:359px;height:34px"><i>1</i></div><div class="mk" style="left:15px;top:85px;width:692px;height:32px"><i>2</i></div><div class="mk" style="left:68px;top:181px;width:304px;height:34px"><i>3</i></div><div class="mk" style="left:6px;top:215px;width:290px;height:38px"><i>4</i></div></div>
+<div class="ls">
+<div class="li"><b>1</b><div>Remetente diferente do de sempre: <em>naoresponder15</em>.</div></div>
+<div class="li"><b>2</b><div>O próprio Outlook avisa: primeiro e-mail desse endereço.</div></div>
+<div class="li"><b>3</b><div>Link para outro endereço, não o do portal de sempre.</div></div>
+<div class="li"><b>4</b><div>Prazo correndo e código pronto no corpo: pressa.</div></div>
+</div>
+<div class="rod"><span>print real, dados tarjados</span><span>2/4</span></div>
 </div></section>
 
 <section class="slide" id="s3" data-dur="1"><div class="col">
-<div class="tag">2 - A PÁGINA FALSA</div>
-<h1>Copia o portal. <span>Qualquer clique baixa um .exe.</span></h1>
-<div class="shot" style="margin-top:34px"><img src="img/pagina-crop.png"><div class="mk" style="left:105px;top:253px;width:310px;height:59px"></div><div class="mk" style="left:683px;top:332px;width:126px;height:38px"></div></div>
-<div class="note"><b>!</b><div>O botão de certificado e a autenticação por código baixam <code>SEI_Procon_Assinado.exe</code> (126 MB). A página aceita qualquer código.</div></div>
+<div class="tag">O SINAL QUE NÃO FALHA</div>
+<h1>Site pedindo para <span>baixar programa?</span> Pare.</h1>
+<div class="shot" style="margin-top:34px"><img src="img/pagina-crop.png"><div class="mk" style="left:106px;top:254px;width:308px;height:57px"></div><div class="mk" style="left:684px;top:333px;width:124px;height:36px"></div></div>
+<div class="chip sm"><div class="fi"><svg viewBox="0 0 24 24" width="46" height="46"><path d="M6 2h8l5 5v15H6z" fill="#fff" stroke="#c42620" stroke-width="1.6"/><path d="M14 2v5h5" fill="none" stroke="#c42620" stroke-width="1.6"/></svg></div><div><div class="fn">SEI_Procon_Assinado.exe</div><div class="fs">126 MB · baixado de um site .gov.br</div></div></div>
+<div class="li" style="margin-top:30px"><b>!</b><div>Os dois botões baixam o mesmo .exe. Entrar num sistema <em>não exige instalar nada.</em></div></div>
 <div class="rod"><span>conferido no código da página, sem executar</span><span>3/4</span></div>
 </div></section>
 
 <section class="slide" id="s4" data-dur="1"><div class="col">
-<div class="tag ok">O QUE FAZER</div>
-<h1>Entre só pelo <em>endereço oficial.</em></h1>
-<div style="margin-top:30px">
-<div class="it"><div class="q">RECEBEU</div><div class="a">Não clique. Digite <code>fornecedor2.procon.sp.gov.br</code> no navegador.</div></div>
-<div class="it"><div class="q">BAIXOU</div><div class="a">Não execute. Apague o arquivo e avise o TI.</div></div>
-<div class="it"><div class="q">EXECUTOU</div><div class="a">Tire a máquina da rede agora e acione o TI.</div></div>
-<div class="it" style="border:0"><div class="q">TI</div><div class="a">Bloqueie <code>sistemas.procon.sp.gov.br</code> no filtro web e de e-mail e procure o .exe nas máquinas.</div></div>
+<div class="tag">SEJA DESCONFIADO</div>
+<h1>Endereço certo <span>não prova nada.</span></h1>
+<div class="ck">
+<div>.exe, .msi, .bat, .zip, .js para "entrar"? Golpe.<span>Login e protocolo não pedem instalação.</span></div>
+<div>Pressa e prazo? Confirme por outro canal.<span>Telefone ou site que você já conhece, nunca o link da mensagem.</span></div>
+<div>Primeiro e-mail desse remetente? Dobre a atenção.<span>Órgão que já fala com você não muda de endereço do nada.</span></div>
+<div>Já executou? Tire a máquina da rede.<span>E chame o TI na hora.</span></div>
 </div>
-<div class="rod"><span>compartilhe com quem responde ao Procon</span><span>4/4</span></div>
+<div class="rod"><span>compartilhe com quem cuida do jurídico e do SAC</span><span>4/4</span></div>
 </div></section>
 <script>window.setT=function(){};</script>
 </body></html>

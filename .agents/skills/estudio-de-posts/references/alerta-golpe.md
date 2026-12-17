@@ -28,18 +28,21 @@ Use quando o Emanuel trouxer um golpe que está acontecendo agora, com prints pr
 - Os prints tarjados ficam fora do Git (`entrega/`). No repositório entram só `carrossel.html`, `legenda.md`, `apuracao.md` e `gate.json`.
 
 ## 4. Peça
+- O objetivo é **ensinar a desconfiar**, não ensinar a acessar o serviço certo. Nada de "digite o endereço oficial" como lição principal: o golpe pode vir do endereço certo.
 - Use um carrossel estático de 4 imagens (LinkedIn), com prints reais marcados:
-  1. Capa: título forte e os dois endereços, OFICIAL e MALWARE.
-  2. O e-mail falso, com marcações vermelhas no remetente e no link.
-  3. A página falsa, com marcações nos botões que disparam o download e a frase do que o código faz.
-  4. O que fazer: RECEBEU, BAIXOU, EXECUTOU e TI (bloquear o domínio no filtro web e de e-mail, procurar o arquivo nas máquinas).
+  1. Capa: a quebra de expectativa ("Era .gov.br. E era golpe.") + o que passou nas checagens comuns (remetente, link, página) + o artefato perigoso em destaque (ex.: o chip do download `.exe` com nome e tamanho reais). Sem lista de endereços na capa.
+  2. Os sinais no e-mail, numerados sobre o print (remetente diferente do habitual, aviso de primeiro contato, link para outro endereço, pressa/prazo).
+  3. O sinal que não falha: site pedindo para baixar programa para "entrar". Marque os botões que disparam o download.
+  4. "Seja desconfiado": checklist curto de sinais (.exe/.msi/.bat/.zip/.js para login, pressa, primeiro e-mail do remetente) e o que fazer se executou (tirar da rede, chamar o TI).
 - Use prova real em vez de ilustração. A marcação explica o print.
 
 ## 5. Legenda
-- Abra com "ALERTA DE GOLPE" e o ponto em uma linha.
-- **Desarme o endereço malicioso** para não virar link clicável no LinkedIn: `sistemas[.]procon[.]sp[.]gov[.]br`. O endereço oficial pode ficar normal.
-- Termine falando com o órgão imitado: o que ainda está no ar e o que pedimos (tirar do ar, avisar os usuários). O Emanuel marca o perfil do órgão editando o post no LinkedIn depois de publicado, porque o Buffer não faz a menção.
-- Sugira também o aviso direto ao órgão e ao CERT.br (cert@cert.br).
+- Abra com a quebra de expectativa em uma linha (ex.: "Era .gov.br. Era remetente do Procon-SP. E era golpe.").
+- Conte o caso em 2 parágrafos curtos, depois a lição geral (domínio certo não prova nada; download de executável para login é golpe).
+- **Desarme o endereço malicioso** para não virar link clicável no LinkedIn: `sistemas[.]procon[.]sp[.]gov[.]br`.
+- Fale com o órgão imitado: o que ainda está no ar e o que pedimos (tirar do ar, avisar os usuários). O Emanuel marca o perfil do órgão editando o post depois de publicado, porque o Buffer não faz a menção. Sem @ no meio do texto.
+- Feche com UMA pergunta curta para engajar ("Você teria clicado?").
+- Sugira ao Emanuel (na conversa, não no post) avisar o órgão e o CERT.br (cert@cert.br).
 
 ## 6. Publicação
 - A aprovação do Emanuel para "postar hoje" vale para a versão que ele viu. Se a peça mudou depois disso, mostre a nova versão e confirme antes de publicar.
