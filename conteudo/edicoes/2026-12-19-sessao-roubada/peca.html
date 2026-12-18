@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#0c0a16;--tinta:#f1effa;--apoio:#b5afd0;--roxo:#b49cff;--verm:#ff6b5e;--verde:#5ee0a4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:"Archivo",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 88% -8%,rgba(150,120,255,.28),transparent 70%)}
+.col{position:absolute;left:88px;right:88px;top:92px;bottom:64px;display:flex;flex-direction:column}
+.tag{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;letter-spacing:.05em;color:var(--roxo)}
+h1{margin-top:24px;font-size:104px;font-weight:900;letter-spacing:-.045em;line-height:.98}
+h1 span{color:var(--verm)}
+h2{margin-top:24px;font-size:68px;font-weight:800;letter-spacing:-.03em;line-height:1.06}
+h2 span{color:var(--roxo)}
+.lead{margin-top:28px;font-size:38px;font-weight:600;line-height:1.32;color:#dcd7ef}
+/* fluxo */
+.flow{margin-top:54px;display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:center}
+.nd{border-radius:24px;padding:26px 14px;text-align:center;font-size:32px;font-weight:800;line-height:1.15;border:2px solid rgba(181,175,208,.3);background:rgba(255,255,255,.05)}
+.nd small{display:block;margin-top:6px;font-size:30px;font-weight:600;color:var(--apoio)}
+.nd.mal{border-color:var(--verm);background:rgba(255,107,94,.12)}
+.ar{justify-self:center}
+.leak{margin-top:26px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;padding:10px 16px;border-radius:12px;background:rgba(255,107,94,.16);color:#ffc2bc;white-space:nowrap}
+.chip.k{background:var(--verm);color:#1a0705}
+.stat{margin-top:auto;display:flex;align-items:baseline;gap:22px}
+.stat b{font-size:92px;font-weight:900;letter-spacing:-.04em;color:var(--roxo)}
+.stat span{font-size:32px;font-weight:600;color:#dcd7ef;line-height:1.3}
+.hint{margin-top:22px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700;color:var(--roxo)}
+.rod{margin-top:22px;font-size:32px;font-weight:600;color:#9690b4}
+/* s2 */
+.cmp{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.bx{border-radius:28px;padding:40px 32px;min-height:600px;border:2px solid rgba(181,175,208,.25);background:rgba(255,255,255,.04)}
+.bx.ok{border-color:rgba(94,224,164,.55);background:rgba(94,224,164,.08)}
+.bx.no{border-color:rgba(255,107,94,.5);background:rgba(255,107,94,.07)}
+.bx svg{display:block}
+.bx h3{margin-top:28px;font-size:48px;font-weight:800;line-height:1.08}
+.bx p{margin-top:22px;font-size:36px;font-weight:600;line-height:1.35;color:#dcd7ef}
+.nota{margin-top:auto;font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.nota span{color:var(--verde)}
+/* s3 */
+.steps{margin-top:52px;display:flex;flex-direction:column;gap:52px}
+.st{display:grid;grid-template-columns:78px 1fr;gap:24px;align-items:start}
+.n{width:78px;height:78px;border-radius:20px;background:var(--roxo);color:#140d2c;font-size:44px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.st b{display:block;font-size:46px;font-weight:800;line-height:1.15}
+.st p{margin-top:12px;font-size:35px;font-weight:600;line-height:1.35;color:#dcd7ef}
+.st code{display:block;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:30px;color:var(--roxo)}
+.q{margin-top:auto;font-size:60px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.q span{color:var(--roxo)}
+</style></head><body>
+<section class="slide" id="s1" data-dur="6">
+  <div class="glow"></div>
+  <div class="col">
+    <div class="tag">MICROSOFT 365 · ROUBO DE SESSÃO</div>
+    <h1>Tinha MFA.<br><span>Levaram a sessão.</span></h1>
+    <div class="lead">A página falsa fica no meio: repassa sua senha e seu código para o site real. Você entra normal. Ela fica com o cookie.</div>
+    <div class="flow" id="fl">
+      <div class="nd">Você</div>
+      <svg class="ar" width="44" height="28" viewBox="0 0 44 28" fill="none" stroke="#b5afd0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h34M28 5l10 9-10 9"/></svg>
+      <div class="nd mal">Página falsa<small>no meio</small></div>
+      <svg class="ar" width="44" height="28" viewBox="0 0 44 28" fill="none" stroke="#b5afd0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h34M28 5l10 9-10 9"/></svg>
+      <div class="nd">Microsoft 365<small>de verdade</small></div>
+    </div>
+    <div class="leak" id="lk">
+      <svg width="28" height="44" viewBox="0 0 28 44" fill="none" stroke="#ff6b5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v34M5 28l9 10 9-10"/></svg>
+      <div class="chips"><span class="chip">senha</span><span class="chip">código</span><span class="chip k">cookie de sessão</span></div>
+    </div>
+    <div class="stat" id="stt"><b>+146%</b><span>de ataques desse tipo em um ano (Microsoft, relatório de 2024)</span></div>
+    <div class="hint">por que o código não salva <svg width="40" height="28" viewBox="0 0 40 28" fill="none" stroke="#b49cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h30M24 4l10 10-10 10"/></svg></div>
+  </div>
+</section>
+<section class="slide" id="s2" data-dur="7">
+  <div class="glow"></div>
+  <div class="col">
+    <div class="tag">O QUE MUDA O JOGO</div>
+    <h2>O código não sabe em que site você está. <span>A passkey sabe.</span></h2>
+    <div class="cmp">
+      <div class="bx no" id="b1">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>
+        <h3>Código, SMS, aprovar no app</h3>
+        <p>Você digita ou aprova na página falsa. Ela repassa e entra no seu lugar.</p>
+      </div>
+      <div class="bx ok" id="b2">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#5ee0a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        <h3>Passkey, chave FIDO2, Windows Hello</h3>
+        <p>Ficam presos ao site verdadeiro. Na página falsa, não respondem.</p>
+      </div>
+    </div>
+    <div class="nota" id="nt">A Microsoft chama isso de <span>MFA resistente a phishing.</span></div>
+    <div class="rod">fonte: Microsoft Learn (Entra ID)</div>
+  </div>
+</section>
+<section class="slide" id="s3" data-dur="7">
+  <div class="glow"></div>
+  <div class="col">
+    <div class="tag">SE VOCÊ ADMINISTRA O 365</div>
+    <div class="steps">
+      <div class="st" id="t1"><div class="n">1</div><div><b>Exija MFA resistente a phishing.</b><p>Comece pelos admins. <code>Conditional Access › Grant › Authentication strength › Phishing-resistant MFA</code></p></div></div>
+      <div class="st" id="t2"><div class="n">2</div><div><b>Caiu alguém? Senha nova e sessões revogadas.</b><p>A Microsoft manda fazer as duas coisas: trocar a senha e revogar os tokens.</p></div></div>
+      <div class="st" id="t3"><div class="n">3</div><div><b>Olhe as regras da caixa de entrada.</b><p>Regra nova que move e marca como lido é o que a Microsoft manda procurar.</p></div></div>
+    </div>
+    <div class="q" id="q">Seus admins já entram <span>com passkey?</span></div>
+    <div class="rod">fonte: Microsoft Learn e Defender XDR</div>
+  </div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=30){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+  if(id==='s1'){fade('fl',0.1,t);fade('lk',0.6,t,-20);fade('stt',1.0,t);}
+  if(id==='s2'){fade('b1',0.1,t);fade('b2',0.5,t);fade('nt',1.0,t);}
+  if(id==='s3'){['t1','t2','t3'].forEach((r,i)=>fade(r,0.1+i*0.35,t));fade('q',1.3,t);}
+}
+window.setT=setT;['s1','s2','s3'].forEach(i=>setT(i,99));
+</script>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#0b1210;--tinta:#eef6f1;--apoio:#a7bdb2;--menta:#5ee0a4;--ambar:#ffb547;--verm:#ff6b5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:"Space Grotesk",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 90% -5%,rgba(94,224,164,.20),transparent 70%)}
+.col{position:absolute;left:88px;right:88px;top:92px;bottom:64px;display:flex;flex-direction:column}
+.tag{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;letter-spacing:.05em;color:var(--menta)}
+h1{margin-top:26px;font-size:82px;font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h1 span{color:var(--menta)}
+.card{margin-top:52px;border:2px solid rgba(167,189,178,.22);background:rgba(255,255,255,.04);border-radius:30px;padding:16px 36px}
+.row{display:flex;align-items:center;gap:26px;padding:26px 0;border-bottom:2px solid rgba(167,189,178,.14)}
+.row:last-child{border-bottom:0}
+.dot{flex:none;width:22px;height:22px;border-radius:50%}
+.lb{flex:1}
+.lb b{display:block;font-size:42px;font-weight:700}
+.lb small{display:block;margin-top:4px;font-size:30px;font-weight:500;color:var(--apoio)}
+.q{flex:none;width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:700;background:rgba(255,255,255,.07)}
+.nw{white-space:nowrap}
+.caminho{margin-top:auto;font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;color:#d8ece2;line-height:1.45}
+.caminho em{font-style:normal;color:var(--menta)}
+.tese{margin-top:22px;font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.tese span{color:var(--apoio);font-weight:600}
+.rod{margin-top:26px;font-size:32px;font-weight:500;color:#8fa79b}
+</style></head><body>
+<section class="slide" id="s1" data-dur="6">
+  <div class="glow"></div>
+  <div class="col">
+    <div class="tag">CHECK-UP DE SENHA · GOOGLE</div>
+    <h1>Quantas das suas senhas já vazaram?<br><span>O Google te mostra.</span></h1>
+    <div class="card">
+      <div class="row" id="r1"><div class="dot" style="background:var(--verm)"></div><div class="lb"><b>Comprometidas</b><small>apareceram em vazamentos</small></div><div class="q" id="q1" style="color:var(--verm)">?</div></div>
+      <div class="row" id="r2"><div class="dot" style="background:var(--ambar)"></div><div class="lb"><b>Reutilizadas</b><small>a mesma senha em várias contas</small></div><div class="q" id="q2" style="color:var(--ambar)">?</div></div>
+      <div class="row" id="r3"><div class="dot" style="background:var(--menta)"></div><div class="lb"><b>Fracas</b><small>fáceis de adivinhar</small></div><div class="q" id="q3" style="color:var(--menta)">?</div></div>
+    </div>
+    <div class="caminho" id="cm"><span class="nw"><em>passwords.google.com</em> › Check-up</span><br><span class="nw">ou Chrome › Gerenciador de senhas</span></div>
+    <div class="tese" id="te">Troque primeiro as comprometidas. <span>Depois, as repetidas.</span></div>
+    <div class="rod">fonte: Ajuda do Google e do Chrome</div>
+  </div>
+</section>
+<script>
+const cl=x=>x<0?0:x>1?1:x,e=x=>1-Math.pow(1-cl(x),3),$=s=>document.getElementById(s);
+function fade(id,t0,t,dy=30){const k=e((t-t0)/0.5),el=$(id);el.style.opacity=k;el.style.translate=`0 ${(1-k)*dy}px`;}
+function setT(id,t){
+  ['r1','r2','r3'].forEach((r,i)=>fade(r,0.1+i*0.3,t));
+  ['q1','q2','q3'].forEach((q,i)=>{const p=(t<1.6||t>5.4)?0:Math.max(0,Math.sin((t-1.6-i*0.25)*Math.PI/1.2));$(q).style.transform=`scale(${1+0.12*p})`;});
+  fade('cm',1.0,t); fade('te',1.4,t);
+}
+window.setT=setT;setT('s1',99);
+</script>
+</body></html>
