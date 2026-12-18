@@ -39,5 +39,11 @@ Os números da auditoria de alcance ficam fora deste repositório público.
 - Pergunta final: "Que teste você exigiria antes de liberar uma skill nova pro time?"
 
 ## Registro do retorno (fora do repositório)
+As métricas ficam numa planilha privada no Google Drive do Emanuel, fora da pasta pública de mídia.
 Por post, em 48 h e em 7 dias: impressões, pessoas alcançadas, salvamentos, comentários relevantes (dúvida concreta, experiência ou contraponto), compartilhamentos e visitas ao perfil vindas do post. Métrica que faltar fica em branco, não zero.
 Ao fim: o que repetir, o que abandonar e a próxima hipótese. Com 4 posts, é sinal, não regra.
+
+## Estado em 18/12
+- Rotina diária de 2 posts no LinkedIn: pausada durante o piloto.
+- Rascunhos de 19/12 preservados no Buffer, sem agendar.
+- Purview: rascunho até o resultado do laboratório.
