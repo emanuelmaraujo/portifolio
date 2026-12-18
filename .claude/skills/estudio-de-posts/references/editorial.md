@@ -57,6 +57,7 @@ Entregue o roteiro/esboço como uma tabela curta antes de produzir quando o pedi
 Adapte sempre que elevar o resultado (evite copiar e colar texto idêntico sem ajustar contexto):
 - **LinkedIn:** pode carregar 1–2 parágrafos mais densos de bastidor técnico, link completo (`https://…`) clicável e uma pergunta final direta para colegas da área.
 - **Instagram:** texto mais enxuto e escaneável (até `tom.legenda_linhas_max` linhas quando possível), referência de link sem URL longa (`Acesse: emanuelaraujo.com.br/…` ou `github.com/emanuelmaraujo/skills`) e foco no impacto visual da peça/carrossel.
+- **Limite de linhas:** a regra geral é `tom.legenda_linhas_max` (7). Exceção só no LinkedIn, para **relato técnico com evidência própria** (algo que o Emanuel fez, testou, documentou ou decidiu): marque `<!-- excecao: relato-tecnico -->` na primeira linha da legenda e mantenha em `apuracao.md` uma tabela que liga cada número ou afirmação à evidência. Com isso, vale até 20 linhas e 1.900 caracteres, com o gancho na primeira linha em até 210 caracteres. Notícia, alerta e post leve não usam a exceção. O `checar_legenda.py` confere a marca e a tabela.
 
 Um esqueleto possível, quando não houver forma melhor. A legenda não repete o slide: ela conta o que não coube (o bastidor, a dúvida, a fonte). Varie a abertura e nem sempre termine em pergunta:
 ```

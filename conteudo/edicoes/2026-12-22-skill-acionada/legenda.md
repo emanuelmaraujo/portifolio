@@ -1,3 +1,4 @@
+<!-- excecao: relato-tecnico -->
 <!-- canal: linkedin -->
 Ter 90 skills na biblioteca não prova que o agente escolhe a certa.
 

@@ -6,6 +6,12 @@ Uso: python3 checar_legenda.py legenda.md [--perfil config/perfil.json]
 O arquivo pode ter blocos por canal separados por '<!-- canal: linkedin -->' e
 '<!-- canal: instagram -->'. Sem marcadores, o texto todo é tratado como LinkedIn.
 Sai com código 1 se houver ERRO (avisos não bloqueiam).
+
+Exceção para relato técnico com evidência (só LinkedIn): com
+'<!-- excecao: relato-tecnico -->' na legenda e uma tabela de evidências em
+apuracao.md na mesma pasta, o limite passa de 7 para 20 linhas e 1.900
+caracteres, e a primeira linha (o gancho) precisa caber em 210 caracteres.
+Sem a marca, ou sem a evidência, vale a regra das 7 linhas.
 """
 import json
 import os
@@ -13,6 +19,21 @@ import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+MARCA_EXCECAO = re.compile(r"<!--\s*excecao:\s*relato-tecnico\s*-->", re.I)
+EXCECAO_LINHAS_MAX = 20
+EXCECAO_CARACTERES_MAX = 1900
+GANCHO_MAX = 210
+
+
+def tem_evidencia(arq_legenda):
+    """apuracao.md da mesma pasta com pelo menos uma tabela (cabeçalho, separador e uma linha)."""
+    ap = os.path.join(os.path.dirname(os.path.abspath(arq_legenda)), "apuracao.md")
+    if not os.path.exists(ap):
+        return False
+    linhas = [l.strip() for l in open(ap, encoding="utf-8") if l.strip().startswith("|")]
+    return len(linhas) >= 3 and any(re.match(r"^\|[\s:|-]+\|$", l) for l in linhas)
+
 
 FRASES_DE_EFEITO = [r"\bnunca mais\b", r"100\s?% segur", r"\bresolve tudo\b", r"\bo segredo (é|para)\b", r"\bsimples assim\b"]
 
@@ -31,7 +52,7 @@ def blocos(txt):
     return {partes[i].lower(): partes[i + 1] for i in range(1, len(partes) - 1, 2)}
 
 
-def checar(canal, txt, tom):
+def checar(canal, txt, tom, excecao=None):
     erros, avisos = [], []
     linhas = [l for l in txt.strip().splitlines() if l.strip()]
     if not linhas:
@@ -55,9 +76,20 @@ def checar(canal, txt, tom):
         avisos.append(f"[{canal}] hashtags devem ficar na última linha")
 
     lim = tom.get("legenda_linhas_max", 7)
-    if len(corpo) > lim:
+    if excecao and canal == "linkedin":
+        if not excecao["evidencia"]:
+            erros.append("[linkedin] exceção de relato técnico sem evidência: falta tabela de evidências em apuracao.md na mesma pasta")
+        if len(corpo) > EXCECAO_LINHAS_MAX:
+            erros.append(f"[linkedin] {len(corpo)} linhas de texto (máximo {EXCECAO_LINHAS_MAX} na exceção de relato técnico)")
+        elif len(corpo) > lim:
+            avisos.append(f"[linkedin] {len(corpo)} linhas: acima de {lim}, aceito pela exceção de relato técnico com evidência")
+        if len(corpo_txt) > EXCECAO_CARACTERES_MAX:
+            erros.append(f"[linkedin] {len(corpo_txt)} caracteres (máximo {EXCECAO_CARACTERES_MAX} na exceção de relato técnico)")
+        if len(corpo[0].strip()) > GANCHO_MAX:
+            erros.append(f"[linkedin] primeira linha com {len(corpo[0].strip())} caracteres: o gancho precisa caber em {GANCHO_MAX} (corte do 'ver mais')")
+    elif len(corpo) > lim:
         erros.append(f"[{canal}] {len(corpo)} linhas de texto (máximo {lim}) — a profundidade vai no vídeo")
-    if len(corpo_txt) > 1300:
+    if len(corpo_txt) > 1300 and not (excecao and canal == "linkedin"):
         avisos.append(f"[{canal}] {len(corpo_txt)} caracteres: o LinkedIn corta em ~210 no 'ver mais'; garanta que o gancho está no início")
 
     tem_link = re.search(r"https?://\S+", txt)
@@ -84,10 +116,12 @@ def main():
     arq = sys.argv[1]
     p = perfil(sys.argv[sys.argv.index("--perfil") + 1] if "--perfil" in sys.argv else None)
     tom = p.get("tom", {})
-    txt = re.sub(r"<!--(?!\s*canal:).*?-->", "", open(arq, encoding="utf-8").read(), flags=re.S)
+    bruto = open(arq, encoding="utf-8").read()
+    excecao = {"evidencia": tem_evidencia(arq)} if MARCA_EXCECAO.search(bruto) else None
+    txt = re.sub(r"<!--(?!\s*canal:).*?-->", "", bruto, flags=re.S)
     E, A = [], []
     for canal, b in blocos(txt).items():
-        e, a = checar(canal, b, tom)
+        e, a = checar(canal, b, tom, excecao)
         E += e
         A += a
     for e in E:

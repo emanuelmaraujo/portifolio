@@ -1,6 +1,6 @@
 # Proposta: exceção à regra das 7 linhas para relato técnico com evidência
 
-Status: proposta, não aplicada. A regra global continua: legenda de LinkedIn com no máximo 7 linhas de texto (`checar_legenda.py`).
+Status: aplicada em 18/12/2026 no `checar_legenda.py` e em `references/editorial.md`. A regra geral continua sendo 7 linhas; a exceção só vale com a marca e a evidência.
 
 ## Quando vale a exceção
 Só quando as quatro condições forem verdadeiras:
@@ -17,6 +17,6 @@ Só quando as quatro condições forem verdadeiras:
 ## Sem a marca, ou sem evidência
 Volta a regra das 7 linhas. Notícia, alerta e post leve não usam a exceção.
 
-## Mudança no verificador (a fazer só com aprovação)
-Em `checar_legenda.py`: se a legenda tiver a marca e a `apuracao.md` da mesma pasta existir com uma tabela de evidências, o limite passa a 20 linhas e vira aviso, não erro. Sem isso, continua como hoje.
+## Mudança no verificador (aplicada)
+Em `checar_legenda.py`: se a legenda tiver a marca e a `apuracao.md` da mesma pasta existir com uma tabela de evidências, passar de 7 linhas vira aviso, e acima de 20 linhas, de 1.900 caracteres ou com gancho acima de 210 caracteres é erro. Marca sem tabela de evidências é erro. Sem a marca, continua como antes.
 Editar em `.agents/skills/estudio-de-posts/`, depois `npm run skills:sync` e `npm run skills:check`.
