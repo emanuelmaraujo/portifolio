@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--fundo:#0d0f14;--tinta:#eef1f6;--apoio:#a9b1c2;--azul:#7cb7ff;--ambar:#ffb547;--verde:#5ee0a4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:"Space Grotesk",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--fundo);color:var(--tinta)}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 95% -5%,rgba(124,183,255,.18),transparent 70%)}
+.col{position:absolute;left:80px;right:80px;top:84px;bottom:60px;display:flex;flex-direction:column}
+.tag{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;letter-spacing:.05em;color:var(--azul)}
+h1{margin-top:20px;font-size:70px;font-weight:700;letter-spacing:-.035em;line-height:1.03}
+h1 span{color:var(--apoio)}
+.etapa{margin-top:28px;border:2px solid rgba(169,177,194,.22);background:rgba(255,255,255,.04);border-radius:28px;padding:28px 34px}
+.cab{display:flex;align-items:baseline;gap:18px}
+.n{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700}
+.cab b{font-size:46px;font-weight:700;letter-spacing:-.02em}
+.cab i{font-style:normal;font-size:32px;color:var(--apoio);font-weight:500}
+.obs{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:500;line-height:1.42;color:#dfe5ef}
+.obs em{font-style:normal;font-weight:700}
+.rod{padding-top:20px;margin-top:auto;font-size:30px;font-weight:500;color:#8c95a8;line-height:1.35}
+</style></head><body>
+<section class="slide" id="s1">
+  <div class="glow"></div>
+  <div class="col">
+    <div class="tag">AGENT SKILLS · TESTE DE 12/12</div>
+    <h1>Estar na pasta não é ser escolhida.<br><span>São três coisas diferentes.</span></h1>
+    <div class="etapa"><div class="cab"><span class="n" style="color:var(--azul)">1</span><b>Instalada</b><i>a pasta está lá</i></div>
+      <div class="obs">84 skills da minha biblioteca</div></div>
+    <div class="etapa"><div class="cab"><span class="n" style="color:var(--ambar)">2</span><b>Descoberta</b><i>o agente vê o quê?</i></div>
+      <div class="obs">Claude Code: ~60 caracteres da descrição<br>Codex CLI: <em style="color:var(--ambar)">só nome e caminho</em><br>Antigravity: 79 de 84 com descrição</div></div>
+    <div class="etapa"><div class="cab"><span class="n" style="color:var(--verde)">3</span><b>Acionada</b><i>carregou a certa?</i></div>
+      <div class="obs">6 pedidos sem citar a skill<br><em style="color:var(--verde)">5 como esperado</em>, 1 escreveu direto sem ela<br>(1 rodada cada: observação, não taxa)</div></div>
+    <div class="rod">Teste meu, Windows 11, versões de 12/12/2026<br>github.com/emanuelmaraujo/skills</div>
+  </div>
+</section>
+</body></html>

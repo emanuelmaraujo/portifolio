@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Space Grotesk","JetBrains Mono"],"facts":["apuracao.md"],"must_say":["Instalada","Descoberta","Acionada"],"must_not_say":["sempre"],
+ "claims":[{"text":"84 skills instaladas no teste","status":"verified","source":"skills docs/evidence/2026-12-12-skill-discovery.md"},{"text":"Codex CLI lista só nome e caminho","status":"verified","source":"idem"},{"text":"Antigravity 79 de 84 com descrição","status":"verified","source":"idem"},{"text":"6 pedidos, 5 como esperado, 1 rodada","status":"verified","source":"idem"}],
+ "concept":{"thesis":"Skill instalada, descoberta e acionada são três verificações diferentes, com dados do meu próprio teste.","rejected":["robô","cadeado","print de terminal ilegível"],"specific_because":"cada etapa traz a observação real de um agente no teste de 12/12"}}
