@@ -1,6 +1,6 @@
 <!-- excecao: relato-tecnico -->
 <!-- canal: linkedin -->
-Vi esta semana um golpe que inverte a lógica de sempre: o golpista ligou para a empresa fingindo ser o cliente, com o número do próprio cliente aparecendo na tela.
+Vi na semana passada um golpe que inverte a lógica de sempre: o golpista ligou para a empresa fingindo ser o cliente, com o número do próprio cliente aparecendo na tela.
 
 O normal é o contrário, fingir ser a empresa para enganar o cliente. Aqui o alvo era quem atende. E o número na tela era falsificado, o que se chama spoofing.
 
