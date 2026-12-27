@@ -39,6 +39,29 @@
     }
   ],
   "production_tiers": {
+    "post_linkedin": {
+      "when": "Padrão: um post no LinkedIn com uma imagem (estática ou GIF) e texto autoral.",
+      "tools": [
+        "checar_legenda.py",
+        "HTML/CSS + Playwright (PNG) ou animar.cjs --gif",
+        "visual_gate.py"
+      ],
+      "central_skills": [
+        "social-content-production",
+        "visual-delivery-qa"
+      ],
+      "mandatory_references": [
+        "skills/social-content-production/SKILL.md",
+        "skills/social-content-production/references/editorial.md",
+        "skills/social-content-production/references/engagement.md",
+        "skills/social-content-production/references/social-art-direction.md",
+        "skills/social-content-production/references/brand-memory.md"
+      ],
+      "optional_references": [
+        "skills/agent-skill-quality-engineer/references/skill-intelligence-principles.md",
+        "skills/agent-skill-quality-engineer/references/evaluation.md"
+      ]
+    },
     "rapido_diario": {
       "when": "Cadência diária leve ou aviso rápido com tempo restrito.",
       "tools": [
@@ -54,8 +77,6 @@
         "skills/social-content-production/references/editorial.md",
         "skills/social-content-production/references/brand-memory.md",
         "skills/social-content-production/references/engagement.md",
-        "skills/social-content-production/references/creative-gates.md",
-        "skills/social-content-production/references/visual-thesis.md",
         "skills/social-content-production/references/carousel.md",
         "skills/social-content-production/references/reels.md",
         "skills/social-content-production/references/social-art-direction.md",
@@ -84,8 +105,6 @@
         "skills/social-content-production/references/editorial.md",
         "skills/social-content-production/references/brand-memory.md",
         "skills/social-content-production/references/engagement.md",
-        "skills/social-content-production/references/creative-gates.md",
-        "skills/social-content-production/references/visual-thesis.md",
         "skills/social-content-production/references/carousel.md",
         "skills/social-content-production/references/reels.md",
         "skills/social-content-production/references/social-art-direction.md",
@@ -131,8 +150,6 @@
       "skills/social-content-production/references/editorial.md",
       "skills/social-content-production/references/brand-memory.md",
       "skills/social-content-production/references/engagement.md",
-      "skills/social-content-production/references/creative-gates.md",
-      "skills/social-content-production/references/visual-thesis.md",
       "skills/social-content-production/references/carousel.md",
       "skills/social-content-production/references/reels.md",
       "skills/social-content-production/references/social-art-direction.md",
@@ -150,8 +167,6 @@
       "skills/social-content-production/references/editorial.md",
       "skills/social-content-production/references/brand-memory.md",
       "skills/social-content-production/references/engagement.md",
-      "skills/social-content-production/references/creative-gates.md",
-      "skills/social-content-production/references/visual-thesis.md",
       "skills/social-content-production/references/carousel.md",
       "skills/social-content-production/references/reels.md",
       "skills/social-content-production/references/social-art-direction.md",
@@ -176,6 +191,13 @@
     "marca_e_logo": [
       "skills/logo-design/references/critique-and-redesign.md",
       "skills/brand-identity-system/references/identity-architecture.md"
+    ],
+    "post_linkedin": [
+      "skills/social-content-production/SKILL.md",
+      "skills/social-content-production/references/editorial.md",
+      "skills/social-content-production/references/engagement.md",
+      "skills/social-content-production/references/social-art-direction.md",
+      "skills/social-content-production/references/brand-memory.md"
     ]
   }
 }

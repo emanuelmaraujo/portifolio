@@ -6,7 +6,7 @@
 >
 > **Regra de escopo (vale para o leve também):** todo post precisa caber num pilar do `perfil.json`: IA, cibersegurança, infra/cloud/redes, desenvolvimento/design/motion ou projetos próprios. Novidade de produto de consumo (celular, app, gadget) só entra se o ângulo for de segurança, IA ou técnico de verdade. Para variar, troque o **ângulo e o formato** dentro dos pilares, nunca saia deles. Exemplo rejeitado: "tocar para compartilhar" do Android (03/12), sem relação com segurança nem IA.
 
-## 1. Assunto do momento (primeira opção)
+## 1. Assunto do momento (só preso a algo dele)
 Procure o que está sendo discutido agora, nos últimos dias, nos pilares do perfil (IA, cibersegurança, infraestrutura, desenvolvimento/design/motion):
 - lançamentos e mudanças relevantes de ferramentas, modelos e plataformas;
 - vulnerabilidades exploradas, incidentes e golpes em circulação;
@@ -17,7 +17,7 @@ Um bom assunto do momento: aconteceu há pouco, afeta muita gente da área e dá
 
 Transforme a notícia em post respondendo: **o que aconteceu → por que importa → como funciona → o que fazer**. No peso leve, foque em "o que muda para mim"; no aprofundado, em "como funciona por dentro e onde falha".
 
-## 1b. Experiência própria e séries editoriais (preferidas no aprofundado)
+## 0. Experiência própria (primeira opção)
 O melhor post aprofundado nasce do que o Emanuel construiu, testou ou revisou de verdade: biblioteca `emanuelmaraujo/skills` (Agent Skills), design engineering, frontend, motion, identidade visual, segurança aplicada, automações, o `Radar` e experimentos com agentes. Conte como relato concreto com evidência visual real — o que testou, o que funcionou, o que quebrou e o que mudou — sem autopromoção vazia.
 
 **Séries editoriais opcionais (repertório, não grade fixa):**
