@@ -20,7 +20,7 @@ h1{margin-top:auto;font-size:92px;font-weight:800;letter-spacing:-.04em;line-hei
 h1 span{color:#c42620}
 .rod{margin-top:28px;font-size:34px;font-weight:500;color:#5e584d;line-height:1.35}
 </style></head><body>
-<section class="slide" id="s1" data-dur="6.5">
+<section class="slide" id="s1" data-dur="3.2">
  <div class="tag">SPOOFING · O GOLPE AO CONTRÁRIO</div>
  <div class="wrap"><div class="ring" id="r1"></div><div class="ring" id="r2"></div>
  <div class="tel" id="tel">
@@ -33,20 +33,26 @@ h1 span{color:#c42620}
  <h1><div id="h1a">O número é do cliente.</div><span id="h1b" style="display:block">Quem liga, não.</span></h1>
  <div class="rod" id="rod">E o pedido é trocar o telefone do cadastro.</div>
 </section><script>
-const $=i=>document.getElementById(i),cl=(x)=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
-function show(el,t,t0,dy){const p=ease((t-t0)/0.4);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;}
-function setT(id,t){
- const ring=t<2.0;
- $('tel').style.transform=ring?`rotate(${Math.sin(t*38)*2.2*(t%0.8<0.5?1:0)}deg)`:'none';
- [['r1',0],['r2',0.45]].forEach(([r,o])=>{const e=$(r);if(!ring){e.style.opacity=0;return}const ph=((t+o)%0.9)/0.9;e.style.opacity=(1-ph)*0.8;e.style.transform=`scale(${1+ph*0.16})`;});
- $('g').style.transform=ring?`scale(${1+0.08*Math.abs(Math.sin(t*6))})`:'none';
- $('k').textContent=t<2.6?'Ligação recebida':'Ligação falsificada';
- const ok=$('ok');ok.style.opacity=ease((t-0.7)/0.35);ok.style.transform=`scale(${0.85+0.15*ease((t-0.7)/0.35)})`;
- const bad=t>=2.6;ok.classList.toggle('bad',bad);
+const $=i=>document.getElementById(i),T=3.2,P=Math.PI*2;
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function setT(id,t0){
+ const fim=t0>=50, t=fim?2.6:((t0%T)+T)%T;
+ const bad=t>=T/2;
+ // toque: dois "buzz" por ciclo, sempre periódicos em T
+ const fase=t%(T/2), buzz=fase<0.9?Math.sin(Math.PI*fase/0.9):0;
+ $('tel').style.transform=`rotate(${Math.sin(P*16*t/T)*2.4*buzz}deg)`;
+ [['r1',0],['r2',0.5]].forEach(([r,o])=>{const e=$(r);const ph=((t/(T/4))+o)%1;e.style.borderColor=bad?'#c42620':'#2e8b57';e.style.opacity=(1-ph)*0.75;e.style.transform=`scale(${1+ph*0.15})`;});
+ $('g').style.transform=`scale(${1+0.07*(0.5-0.5*Math.cos(P*4*t/T))})`;
+ $('k').textContent=bad?'Ligação falsificada':'Ligação recebida';
+ const ok=$('ok');ok.classList.toggle('bad',bad);ok.style.opacity=1;
  $('okt').textContent=bad?'Número falsificado':'Número do cadastro';
  $('icp').setAttribute('d',bad?'M6 6l12 12M18 6L6 18':'M4 12.5l5 5L20 6.5');$('icp').setAttribute('stroke',bad?'#ffb3ab':'#9fe0b5');
- if(t>=2.6&&t<2.85){ok.style.transform=`translateX(${(Math.round(t*40)%2?1:-1)*10}px)`;}
- show($('h1a'),t,1.9,40);show($('h1b'),t,2.6,40);show($('rod'),t,3.2,24);
+ const dg=Math.min(Math.abs(t-T/2),t,T-t); // distância até uma troca
+ ok.style.transform=(dg<0.17)?`translateX(${(Math.floor(t*48)%2?1:-1)*9}px)`:'none';
+ // "Quem liga, não." acende na fase vermelha e apaga na verde, suave e periódico
+ const v=Math.min(sm((t-T/2)/0.3),sm((T-t)/0.25));
+ $('h1b').style.opacity=0.22+0.78*v;
+ $('h1a').style.opacity=1;$('rod').style.opacity=1;
 }
 setT('s1',99);
 </script></body></html>
