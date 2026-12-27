@@ -51,7 +51,6 @@
         "visual-delivery-qa"
       ],
       "mandatory_references": [
-        "skills/social-content-production/SKILL.md",
         "skills/social-content-production/references/editorial.md",
         "skills/social-content-production/references/engagement.md",
         "skills/social-content-production/references/social-art-direction.md",
@@ -193,7 +192,6 @@
       "skills/brand-identity-system/references/identity-architecture.md"
     ],
     "post_linkedin": [
-      "skills/social-content-production/SKILL.md",
       "skills/social-content-production/references/editorial.md",
       "skills/social-content-production/references/engagement.md",
       "skills/social-content-production/references/social-art-direction.md",
