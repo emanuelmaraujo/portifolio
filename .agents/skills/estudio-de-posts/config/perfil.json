@@ -7,7 +7,7 @@
     "site": "https://emanuelaraujo.com.br",
     "chamada_final": "Siga para mais"
   },
-  "foco": "Conhecimento técnico de verdade, sem foco em gestão: o que está acontecendo agora em IA, segurança, infraestrutura e desenvolvimento, explicado com profundidade ou de forma leve, alternando.",
+  "foco": "Como o Emanuel decide em infraestrutura, segurança, governança e automação, contado com evidência própria: o que ele fez, testou, documentou ou decidiu. Notícia só com recomendação concreta ou ponto de vista dele.",
   "pilares": [
     {
       "id": "ia",
@@ -33,18 +33,22 @@
       "id": "projetos",
       "nome": "Projetos próprios",
       "inclui": "Radar, portfólio, bastidores"
+    },
+    {
+      "id": "governanca",
+      "nome": "Liderança e governança para equipes pequenas",
+      "inclui": "critérios de decisão, aprovação, liberação de ferramentas e IA no time, sem dado da cooperativa"
     }
   ],
   "ritmo": {
-    "frequencia": "2 posts por dia, todos os dias",
+    "frequencia": "piloto: 2 posts por semana (terça e quarta); rotina diária de 2 posts pausada",
     "horarios": {
-      "09:30": "leve",
-      "14:30": "aprofundado"
+      "09:30": "post do piloto"
     },
     "canais": [
-      "linkedin",
-      "instagram"
-    ]
+      "linkedin"
+    ],
+    "formato_padrao": "uma imagem forte (estática ou GIF) + texto autoral que carrega o valor"
   },
   "tom": {
     "voz": "primeira pessoa, direto e profissional, com exemplos concretos",
@@ -96,7 +100,8 @@
     "instagram": {
       "id": "6afd3a44ece6dfde5f05d2b0",
       "nome": "@emanuelmaraujo_ia",
-      "tipo": "business"
+      "tipo": "business",
+      "observacao": "fora do ritmo: usar só se o Emanuel pedir"
     },
     "plano_buffer": "gratuito",
     "horarios_preferidos": [
@@ -120,7 +125,12 @@
     {
       "nome": "Agent Skills Open Source",
       "url": "https://github.com/emanuelmaraujo/skills",
-      "uso": "biblioteca open source de 67 Agent Skills para frontend, design engineering, motion, identidade visual, segurança e desenvolvimento"
+      "uso": "biblioteca open source de 90 Agent Skills (contagem de 18/12/2026) para segurança, operação, frontend, design e motion"
+    },
+    {
+      "nome": "Tilinto",
+      "url": "",
+      "uso": "projeto próprio; confirmar com o Emanuel o que pode ser mostrado antes de usar em post"
     }
   ]
 }

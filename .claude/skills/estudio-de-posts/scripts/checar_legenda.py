@@ -88,7 +88,7 @@ def checar(canal, txt, tom, excecao=None):
         if len(corpo[0].strip()) > GANCHO_MAX:
             erros.append(f"[linkedin] primeira linha com {len(corpo[0].strip())} caracteres: o gancho precisa caber em {GANCHO_MAX} (corte do 'ver mais')")
     elif len(corpo) > lim:
-        erros.append(f"[{canal}] {len(corpo)} linhas de texto (máximo {lim}) — a profundidade vai no vídeo")
+        erros.append(f"[{canal}] {len(corpo)} linhas de texto (máximo {lim}): corte, ou use a exceção de relato técnico com evidência")
     if len(corpo_txt) > 1300 and not (excecao and canal == "linkedin"):
         avisos.append(f"[{canal}] {len(corpo_txt)} caracteres: o LinkedIn corta em ~210 no 'ver mais'; garanta que o gancho está no início")
 

@@ -1,6 +1,8 @@
 # Como encontrar o tema
 
-> **Foco (04/12): segurança em primeiro lugar.** IA e agentes entram, mas sempre puxando para o ângulo de segurança (ataque com IA, agente de pentest, skill de segurança, risco de agente com permissão demais). Boas pautas: uma skill ou ferramenta de segurança explicada numa página, um número de relatório com o que fazer, um golpe real com o caminho dele.
+> **Foco atual (18/12): autoral primeiro.** A pauta nasce de algo que o Emanuel fez, testou, documentou ou decidiu, em três frentes: decisões de segurança e operação de TI; bastidores de software e automação que ele constrói; liderança e governança para equipes pequenas (sem dado da cooperativa). Notícia só com recomendação concreta ou ponto de vista dele. Plano e pautas abertas: `conteudo/piloto-linkedin.md`.
+>
+> **Segurança continua no centro (04/12).** IA e agentes entram, mas sempre puxando para o ângulo de segurança (ataque com IA, agente de pentest, skill de segurança, risco de agente com permissão demais). Boas pautas: uma skill ou ferramenta de segurança explicada numa página, um número de relatório com o que fazer, um golpe real com o caminho dele.
 >
 > **Regra de escopo (vale para o leve também):** todo post precisa caber num pilar do `perfil.json`: IA, cibersegurança, infra/cloud/redes, desenvolvimento/design/motion ou projetos próprios. Novidade de produto de consumo (celular, app, gadget) só entra se o ângulo for de segurança, IA ou técnico de verdade. Para variar, troque o **ângulo e o formato** dentro dos pilares, nunca saia deles. Exemplo rejeitado: "tocar para compartilhar" do Android (03/12), sem relação com segurança nem IA.
 
@@ -67,6 +69,6 @@ Conhecimentos que continuam importantes e rendem tanto um post leve quanto um ap
 - Git por dentro: commits, branches e rebase sem medo.
 
 ## 4. Evite
-- Temas de gestão (orçamento, contratos, indicadores de equipe, comitês).
+- Gestão genérica (orçamento, contratos, indicadores, comitês). Governança entra só como decisão concreta dele para equipe pequena, com critério e evidência.
 - Repetir o tema de um post recente (veja `historico.md`) sem um ângulo novo.
 - Notícia que não dá para confirmar numa fonte confiável.
