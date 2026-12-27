@@ -1,0 +1,4 @@
+{"level":"quick","kind":"post","size":[1080,1350],"files":["entrega/01-1.png"],"source":"peca.html","selector":".slide",
+ "fonts":["Inter","IBM Plex Mono"],"facts":["apuracao.md"],"must_say":["Quem liga, não"],"must_not_say":["sempre","100% seguro"],
+ "claims":[{"text":"golpista usa o número do cliente para ligar à empresa e pedir troca do telefone do cadastro","status":"verified","source":"relato do Emanuel, 27/12/2026"}],
+ "concept":{"thesis":"O número na tela é do cliente, mas quem liga não é: o golpe mira a empresa.","rejected":["hacker de capuz","cadeado","celular genérico com caveira"],"specific_because":"tela de ligação com o selo de número do cadastro, que é exatamente o que engana o atendente"}}
